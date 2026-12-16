@@ -276,7 +276,7 @@ section{margin-top:26px}
 
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#fff;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:none;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia su WhatsApp</button></div>
 </div>
-<div class="fab" id="fabBar"><a class="btn btn-light" href="#primi">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script><script>
+<div class="fab" id="fabBar"><a class="btn btn-light" href="#primi">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script>
 let sel=[];
 function prezzoTesto(el){return el.querySelector('.price')?el.querySelector('.price').textContent.trim().split(' ')[0]+' €':''}
 function nomePiatto(el){return el.querySelector('b')?el.querySelector('b').textContent.trim():''}
