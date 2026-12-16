@@ -52,7 +52,7 @@ section{margin-top:26px}
 
 .foot{margin-top:26px;background:#1E0FD6;border:3px solid #FFD400;border-radius:16px;padding:16px;color:#fff}
 .foot h3{margin:0 0 6px;color:#FFD400}.foot p{margin:4px 0;color:#fff;font-size:14px;line-height:1.5}.foot a{color:#FFD400}
-.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px;max-width:900px;margin:0 auto}
+.fab{transition:opacity .2s, transform .2s}.fab.fab-nascosto{opacity:0;pointer-events:none;transform:translateY(20px)}.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px;max-width:900px;margin:0 auto}
 .fab a,.fab button{flex:1;text-align:center;border:none;cursor:pointer}
 .cartbar{background:#111;color:#fff;border:2px solid #FFD400;border-radius:14px;padding:10px 12px;margin-bottom:8px;display:none;max-width:900px;margin-left:auto;margin-right:auto}
 .cartbar.show{display:block}
@@ -67,13 +67,12 @@ section{margin-top:26px}
 .row2{display:flex;gap:8px}.row2 .field{flex:1}
 
 .hidden{display:none!important}
-@media(min-width:700px){.hero h1{font-size:34px}html{scroll-padding-top:182px}}
+@media(min-width:700px){.hero h1{font-size:34px}html{scroll-padding-top:150px}}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><div class="logo">CAFFÈ MUSEO<span>Bar • Cucina • Pranzo</span></div><div class="badge">MENU • ORDINA</div></div><div class="hours">🕐 <b>LUN - VEN:</b> 6:00 - 15:30 &nbsp;•&nbsp; <b>SAB:</b> 6:00 - 13:00 &nbsp;•&nbsp; 📞 <b><a href="tel:+393479053477" style="color:#FFD400">347 905 3477</a></b></div>
-<div class="search"><input id="q" type="search" placeholder="Cerca... es. carbonara, salmone, toast, insalata" oninput="filtra()"></div>
+<div class="top"><div class="logo">CAFFÈ MUSEO</div><div class="badge">MENU • ORDINA</div></div><div class="search"><input id="q" type="search" placeholder="Cerca... es. carbonara, salmone, toast, insalata" oninput="filtra()"></div>
 <nav id="catnav">
 <a href="#primi" class="active">Primi</a><a href="#stagionali">Stagionali</a><a href="#secondi">Secondi</a><a href="#riso">Riso & Cous Cous</a><a href="#toast">Toast</a><a href="#wrap">Wrap</a><a href="#piadine">Piadine</a><a href="#panini">Focacce & Panini</a><a href="#insalatone">Insalatone</a><a href="#dolci">Dolci Nutella</a><a href="#club">Club Sandwich</a><a href="#bibite">Bibite</a><a href="#caffe">Caffetteria</a><a href="#brioche">Brioche</a>
 </nav>
@@ -274,12 +273,10 @@ section{margin-top:26px}
 <div class="field" id="fieldPersone"><label>N° persone *</label><select id="numPersone"><option value="1">1 persona</option><option value="2" selected>2 persone</option><option value="3">3 persone</option><option value="4">4 persone</option><option value="5">5 persone</option><option value="6">6 persone</option><option value="7">7 persone</option><option value="8">8 persone</option><option value="9">9 persone</option><option value="10">10+ persone</option></select></div></div>
 <div class="field"><label>Note (facoltative)</label><input id="noteOrdine" type="text" placeholder="Es. senza glutine, senza cipolla..."></div>
 </div>
-<div style="background:#FFF8D6;border-radius:10px;padding:10px;margin-top:10px;font-size:13px;line-height:1.5;color:#111">🔗 <b>Come funziona:</b> il cliente invia su WhatsApp. Tu tocchi il link <b>“Apri nel gestionale”</b> che c'è dentro il messaggio, controlli se hai il tavolo, scegli il tavolo e confermi. Se non hai posto, rispondi tu al cliente su WhatsApp.</div>
+
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#fff;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:none;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia su WhatsApp</button></div>
-<div style="display:flex;gap:8px;margin-top:8px"><button onclick="copiaLink()" style="background:#111;color:#FFD400;border:2px solid #111;border-radius:10px;padding:10px;font-weight:900;flex:1">📋 Copia link per gestionale</button></div>
-<div id="linkBox" style="display:none;background:#111;color:#fff;border-radius:10px;padding:10px;margin-top:8px;font-size:12px;word-break:break-all"></div></div>
-<div class="fab"><div class="fab"><a class="btn btn-light" href="#primi">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">Invia su WhatsApp + Link gestionale (<span id="fabcount">0</span>)</button></div>
-<script>
+</div>
+<div class="fab" id="fabBar"><a class="btn btn-light" href="#primi">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script><script>
 let sel=[];
 function prezzoTesto(el){return el.querySelector('.price')?el.querySelector('.price').textContent.trim().split(' ')[0]+' €':''}
 function nomePiatto(el){return el.querySelector('b')?el.querySelector('b').textContent.trim():''}
@@ -346,7 +343,44 @@ function inviaWA(){
   window.open('https://wa.me/393479053477?text='+encodeURIComponent(msg),'_blank');
 }
 function filtra(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.item').forEach(function(el){el.classList.toggle('hidden',q && !el.textContent.toLowerCase().includes(q))});document.querySelectorAll('section').forEach(function(s){var vis=[...s.querySelectorAll('.item')].some(i=>!i.classList.contains('hidden'));s.classList.toggle('hidden',q && !vis)})}
-document.querySelectorAll('#catnav a').forEach(a=>{a.addEventListener('click',()=>{document.querySelectorAll('#catnav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')})});
+// Menù categorie: segue la sezione dove sei (click e scroll)
+(function(){
+  var nav = document.getElementById('catnav'); if(!nav) return;
+  function attiva(a, scrollNav){
+    nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active')});
+    a.classList.add('active');
+    if(scrollNav){ try{ a.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); }catch(e){} }
+  }
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ attiva(a, true); });
+  });
+  // Quando scorri la pagina, la categoria attiva segue la sezione in vista (es. sei sulle Insalatone -> il menù va sulle Insalatone)
+  var secs = [];
+  nav.querySelectorAll('a').forEach(function(a){
+    var s = document.querySelector(a.getAttribute('href'));
+    if(s) secs.push({a:a, s:s});
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var hit = secs.find(function(x){ return x.s === en.target; });
+        if(hit) attiva(hit.a, true);
+      }
+    });
+  }, {rootMargin:'-160px 0px -60% 0px'});
+  secs.forEach(function(x){ io.observe(x.s); });
+  // Quando il modulo ordine è visibile, nascondi la barra fissa in basso così non copre Svuota / Invia
+  var fab = document.getElementById('fabBar');
+  var ordineBox = document.getElementById('ordineBox') || document.querySelector('.cart') || document.querySelector('[id*="ordine"]');
+  // trova il box con Svuota/Invia: è il contenitore del bottone Svuota
+  var svuotaBtn = Array.from(document.querySelectorAll('button')).find(function(b){ return b.textContent.trim()==='Svuota'; });
+  if(fab && svuotaBtn){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ fab.classList.toggle('fab-nascosto', en.isIntersecting); });
+    }, {rootMargin:'0px 0px -10% 0px'});
+    io2.observe(svuotaBtn.closest('div') || svuotaBtn);
+  }
+})();
 // Aggiungi bottoni a ogni piatto - gestione chiara Solo / + Patatine
 document.querySelectorAll('.item').forEach(el=>{
   if(el.querySelector('.add') || el.querySelector('.variant')) return;
