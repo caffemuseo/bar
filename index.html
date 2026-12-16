@@ -20,7 +20,7 @@ header{position:sticky;top:0;z-index:20;background:#2713E7;border-bottom:3px sol
 .search input{width:100%;padding:12px 14px;border:2px solid #FFD400;border-radius:12px;background:#fff;font-size:16px;outline:none;color:#111}
 nav{max-width:900px;margin:10px auto 0;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;text-decoration:none;color:#111;background:#FFD400;border:2px solid #FFD400;padding:9px 13px;border-radius:999px;font-size:14px;font-weight:800}
+nav a{flex:0 0 auto;text-decoration:none;color:#111;background:#FFD400;border:2px solid #111;padding:9px 13px;border-radius:999px;font-size:14px;font-weight:800}
 nav a.active,nav a:active{background:#111;color:#FFD400;border-color:#111}
 main{max-width:900px;margin:0 auto;padding:14px 14px 110px}
 .hero{background:#111;color:#fff;border:3px solid #FFD400;border-radius:18px;padding:18px}
@@ -28,7 +28,7 @@ main{max-width:900px;margin:0 auto;padding:14px 14px 110px}
 .hero p{margin:8px 0 0;color:#E8DDD0;font-size:14px;line-height:1.5}
 .hero .cta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .btn{display:inline-block;text-decoration:none;font-weight:900;padding:11px 14px;border-radius:12px;font-size:14px}
-.btn-light{background:#fff;color:#111}.btn-accent{background:#FFD400;color:#111}
+.btn-light{background:#2713E7;color:#fff;border:2px solid #FFD400}.btn-accent{background:#FFD400;color:#111;border:2px solid #111}
 .note{margin:14px 2px;color:#fff;font-size:13px;line-height:1.5;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px}
 section{margin-top:26px}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -45,8 +45,8 @@ section{margin-top:26px}
 .variant{margin-top:10px;background:#1E0FD6;border:2px solid #FFD400;border-radius:12px;padding:10px}
 .variant .vtitle{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#FFD400}
 .variant .vrow{display:flex;gap:8px;margin-top:8px}
-.variant .vrow button{flex:1;border:2px solid #111;border-radius:10px;padding:10px;font-weight:900;font-size:13px;cursor:pointer;background:#fff;color:#111}
-.variant .vrow button.pat{background:#FFD400}
+.variant .vrow button{flex:1;border:2px solid #FFD400;border-radius:10px;padding:10px;font-weight:900;font-size:13px;cursor:pointer;background:#2713E7;color:#fff}
+.variant .vrow button.pat{background:#FFD400;color:#111;border:2px solid #111}
 .variant .vrow button.selected{background:#111;color:#FFD400}
 .variant small{display:block;color:#E8E0FF;font-size:12px;margin-top:6px;line-height:1.4}
 
@@ -54,15 +54,16 @@ section{margin-top:26px}
 .foot h3{margin:0 0 6px;color:#FFD400}.foot p{margin:4px 0;color:#fff;font-size:14px;line-height:1.5}.foot a{color:#FFD400}
 .fab{transition:opacity .2s, transform .2s}.fab.fab-nascosto{opacity:0;pointer-events:none;transform:translateY(20px)}.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px;max-width:900px;margin:0 auto}
 .fab a,.fab button{flex:1;text-align:center;border:none;cursor:pointer}
+.fab a.btn-light,.fab button.btn-light{border:2px solid #FFD400}
 .cartbar{background:#111;color:#fff;border:2px solid #FFD400;border-radius:14px;padding:10px 12px;margin-bottom:8px;display:none;max-width:900px;margin-left:auto;margin-right:auto}
 .cartbar.show{display:block}
-.orderbox{background:#fff;color:#111;border-radius:12px;padding:12px;margin-top:10px}
-.orderbox h4{margin:0 0 10px;font-size:15px}
+.orderbox{background:#1E0FD6;color:#fff;border:2px solid #FFD400;border-radius:12px;padding:12px;margin-top:10px}
+.orderbox h4{margin:0 0 10px;font-size:15px;color:#fff}
 .tipo{display:flex;gap:8px;margin-bottom:10px}
-.tipo button{flex:1;border:2px solid #111;background:#fff;color:#111;font-weight:900;padding:11px;border-radius:10px;cursor:pointer;font-size:14px}
-.tipo button.on{background:#FFD400}
+.tipo button{flex:1;border:2px solid #FFD400;background:#2713E7;color:#fff;font-weight:900;padding:11px;border-radius:10px;cursor:pointer;font-size:14px}
+.tipo button.on{background:#FFD400;color:#111;border:2px solid #111}
 .field{margin-bottom:9px}
-.field label{font-size:12px;font-weight:800;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.field label{font-size:12px;font-weight:800;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;color:#fff}
 .field input,.field select{width:100%;padding:11px;border:2px solid #111;border-radius:10px;font-size:16px;background:#fff;color:#111}
 .row2{display:flex;gap:8px}.row2 .field{flex:1}
 
@@ -72,16 +73,16 @@ section{margin-top:26px}
 </head>
 <body>
 <header>
-<div class="top"><div class="logo">CAFFÈ MUSEO</div><div class="badge">MENU • ORDINA</div></div><div class="search"><input id="q" type="search" placeholder="Cerca... es. carbonara, salmone, toast, insalata" oninput="filtra()"></div>
+<div class="top"><div class="logo">CAFFÈ MUSEO</div><label style="display:flex;align-items:center;gap:6px;color:#FFD400;font-size:12px;font-weight:900">🌐 LANGUAGE <select id="selLingua" onchange="cambiaLinguaVetrina(this.value)" style="background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:10px;padding:7px 8px;font-weight:900;font-size:13px;cursor:pointer"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option></select></label></div><div class="search"><input id="q" type="search" placeholder="Cerca... es. carbonara, salmone, toast, insalata" oninput="filtra()"></div>
 <nav id="catnav">
-<a href="#primi" class="active">Primi</a><a href="#stagionali">Stagionali</a><a href="#secondi">Secondi</a><a href="#riso">Riso & Cous Cous</a><a href="#toast">Toast</a><a href="#wrap">Wrap</a><a href="#piadine">Piadine</a><a href="#panini">Focacce & Panini</a><a href="#insalatone">Insalatone</a><a href="#dolci">Dolci Nutella</a><a href="#club">Club Sandwich</a><a href="#bibite">Bibite</a><a href="#caffe">Caffetteria</a><a href="#brioche">Brioche</a>
+<a data-tr="cat_primi" href="#primi" class="active">Primi</a><a data-tr="cat_stagionali" href="#stagionali">Stagionali</a><a data-tr="cat_secondi" href="#secondi">Secondi</a><a data-tr="cat_riso" href="#riso">Riso & Cous Cous</a><a data-tr="cat_toast" href="#toast">Toast</a><a data-tr="cat_wrap" href="#wrap">Wrap</a><a data-tr="cat_piadine" href="#piadine">Piadine</a><a data-tr="cat_panini" href="#panini">Focacce & Panini</a><a data-tr="cat_insalatone" href="#insalatone">Insalatone</a><a data-tr="cat_dolci" href="#dolci">Dolci Nutella</a><a data-tr="cat_club" href="#club">Club Sandwich</a><a data-tr="cat_bibite" href="#bibite">Bibite</a><a data-tr="cat_caffe" href="#caffe">Caffetteria</a><a data-tr="cat_brioche" href="#brioche">Brioche</a>
 </nav>
 </header>
 <main>
-<div class="hero"><h1>Cosa mangi <em>oggi?</em></h1><p>Tocca una categoria in alto e vai subito al piatto. Tocca <b style="color:#FFD400">+ Aggiungi</b> sui piatti che vuoi e inviali tutti insieme su WhatsApp.</p><div class="cta"><a class="btn btn-light" href="#primi">Vedi i Primi →</a><a class="btn btn-accent" href="https://wa.me/393479053477?text=Ciao%20Caff%C3%A8%20Museo%2C%20vorrei%20ordinare">Ordina su WhatsApp</a></div></div>
+
 <p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Solo</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.</p>
 
-<section id="primi"><div class="sec-head"><h2>Primi piatti</h2><span>Classici</span></div><div class="card">
+<section id="primi"><div class="sec-head"><h2 data-tr="sec_primi">Primi piatti</h2><span>Classici</span></div><div class="card">
 <div class="item"><div><b>Lasagne ragù o ai funghi</b></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Pasta al ragù / pomodoro / pesto</b></div><div class="price">7 €</div></div>
 <div class="item"><div><b>Pasta cacio e pepe</b><small>oppure Pasta alle verdure</small></div><div class="price">8 €</div></div>
@@ -106,13 +107,13 @@ section{margin-top:26px}
 <div class="item"><div><b>Gnocchi alla sorrentina</b></div><div class="price">9 €</div></div>
 </div></section>
 
-<section id="secondi"><div class="sec-head"><h2>Secondi piatti</h2><span>Con contorno</span></div><div class="card">
+<section id="secondi"><div class="sec-head"><h2 data-tr="sec_secondi">Secondi piatti</h2><span>Con contorno</span></div><div class="card">
 <div class="item"><div><b>Secondo piatto con contorno</b><small>Petto di pollo, hamburger, cotoletta di pollo, alette di pollo, hamburger vegetale</small></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Solo contorno</b><small>Patate fritte, patate arrosto, insalata mista, erbette, peperonata, piselli</small></div><div class="price">4,50 €</div></div>
 <div class="item"><div><b>Disponibilità</b><small>Chiedere al banco per disponibilità del giorno</small></div><div class="price">—</div></div>
 </div></section>
 
-<section id="riso"><div class="sec-head"><h2>Riso & Cous Cous</h2><span>Freschi</span></div><div class="card">
+<section id="riso"><div class="sec-head"><h2 data-tr="sec_riso">Riso & Cous Cous</h2><span>Freschi</span></div><div class="card">
 <div class="item"><div><b>A. Riso piselli e basilico</b></div><div class="price">9 €</div></div>
 <div class="item"><div><b>B. Riso pollo, mais, pomodori</b></div><div class="price">9 €</div></div>
 <div class="item"><div><b>C. Riso pollo, mais, olive</b></div><div class="price">9 €</div></div>
@@ -126,7 +127,7 @@ section{margin-top:26px}
 <div class="item"><div><b>N. Cous cous pollo e verdure</b></div><div class="price">10 €</div></div>
 </div></section>
 
-<section id="toast"><div class="sec-head"><h2>Toast</h2><span>+ patatine = versione P</span></div><div class="card">
+<section id="toast"><div class="sec-head"><h2 data-tr="sec_toast">Toast</h2><span>+ patatine = versione P</span></div><div class="card">
 <div class="item"><div><b>1. Classico prosciutto e formaggio</b></div><div class="price">4,50 € <span class="pill">1P 6,50 €</span></div></div>
 <div class="item"><div><b>2. Cotto, philadelphia, pomodoro, salsa rosa</b></div><div class="price">6 € <span class="pill">2P 8 €</span></div></div>
 <div class="item"><div><b>3. Formaggio e verdure grigliate</b></div><div class="price">6 € <span class="pill">3P 8 €</span></div></div>
@@ -141,7 +142,7 @@ section{margin-top:26px}
 <div class="item"><div><b>12. Big toast prosciutto e formaggio</b></div><div class="price">6 € <span class="pill">12P 8 €</span></div></div>
 </div></section>
 
-<section id="wrap"><div class="sec-head"><h2>Wrap</h2><span>Con o senza patatine</span></div><div class="card">
+<section id="wrap"><div class="sec-head"><h2 data-tr="sec_wrap">Wrap</h2><span>Con o senza patatine</span></div><div class="card">
 <div class="item"><div><b>W1. Pollo, insalata, pomodoro, salsa club, grana</b></div><div class="price">9 € <span class="pill">W1P 11 €</span></div></div>
 <div class="item"><div><b>W2. Cotoletta, insalata, pomodoro, salsa rosa</b></div><div class="price">8 € <span class="pill">W2P 10 €</span></div></div>
 <div class="item"><div><b>W3. Kebab, insalata, pomodoro, salsa yogurt</b></div><div class="price">9 € <span class="pill">W3P 11 €</span></div></div>
@@ -151,7 +152,7 @@ section{margin-top:26px}
 <div class="item"><div><b>W7. Zucchine, melanzane, lattuga, formaggio, salsa yogurt</b></div><div class="price">8 € <span class="pill">W7P 10 €</span></div></div>
 </div></section>
 
-<section id="piadine"><div class="sec-head"><h2>Piadine</h2><span>Classiche</span></div><div class="card">
+<section id="piadine"><div class="sec-head"><h2 data-tr="sec_piadine">Piadine</h2><span>Classiche</span></div><div class="card">
 <div class="item"><div><b>13. Prosciutto crudo e formaggio</b></div><div class="price">7 € <span class="pill">13P 9 €</span></div></div>
 <div class="item"><div><b>14. Prosciutto cotto e formaggio</b></div><div class="price">6 € <span class="pill">14P 8 €</span></div></div>
 <div class="item"><div><b>15. Verdure grigliate, formaggio, pomodori</b></div><div class="price">6 € <span class="pill">15P 8 €</span></div></div>
@@ -161,7 +162,7 @@ section{margin-top:26px}
 <div class="item"><div><b>19. Kebab, formaggio, insalata, salsa club</b></div><div class="price">8 € <span class="pill">19P 10 €</span></div></div>
 </div></section>
 
-<section id="panini"><div class="sec-head"><h2>Focacce & Panini</h2><span>Dal 20 al 37</span></div><div class="card">
+<section id="panini"><div class="sec-head"><h2 data-tr="sec_panini">Focacce & Panini</h2><span>Dal 20 al 37</span></div><div class="card">
 <div class="item"><div><b>20. Cotto, robiola, pomodoro, salsa basilico</b></div><div class="price">6 € <span class="pill">20P 8 €</span></div></div>
 <div class="item"><div><b>21. Cotto, formaggio, pomodoro, insalata, salsa rosa</b></div><div class="price">6 € <span class="pill">21P 8 €</span></div></div>
 <div class="item"><div><b>22. Tacchino, insalata, pomodoro, philadelphia</b></div><div class="price">6 € <span class="pill">22P 8 €</span></div></div>
@@ -182,7 +183,7 @@ section{margin-top:26px}
 <div class="item"><div><b>37. Burrito di pollo</b></div><div class="price">6,50 € <span class="pill">37P 8,50 €</span></div></div>
 </div></section>
 
-<section id="insalatone"><div class="sec-head"><h2>Insalatone</h2><span>Fresche e complete</span></div><div class="card">
+<section id="insalatone"><div class="sec-head"><h2 data-tr="sec_insalatone">Insalatone</h2><span>Fresche e complete</span></div><div class="card">
 <div class="item"><div><b>45. Ceci, rucola, pomodori, grana, mais</b></div><div class="price">8 €</div></div>
 <div class="item"><div><b>46. Ceci, pollo, pomodoro, grana, mais</b></div><div class="price">10 €</div></div>
 <div class="item"><div><b>47. Ceci, avocado, carote, grana a scaglie</b></div><div class="price">10 €</div></div>
@@ -215,13 +216,13 @@ section{margin-top:26px}
 <div class="item"><div><b>Plumcake Nutella</b></div><div class="price">4 €</div></div>
 </div></section>
 
-<section id="club"><div class="sec-head"><h2>Club Sandwich</h2><span>Generosi</span></div><div class="card">
+<section id="club"><div class="sec-head"><h2 data-tr="sec_club">Club Sandwich</h2><span>Generosi</span></div><div class="card">
 <div class="item"><div><b>72. Tacchino, frittata, formaggio, bacon, salsa club</b></div><div class="price">10 € <span class="pill">72P 12 €</span></div></div>
 <div class="item"><div><b>73. Verdure grigliate, pomodori, insalata, formaggio, salsa club</b></div><div class="price">10 € <span class="pill">73P 12 €</span></div></div>
 <div class="item"><div><b>74. Salmone, avocado, philadelphia, insalata, pomodoro, salsa club</b></div><div class="price">11 € <span class="pill">74P 13 €</span></div></div>
 </div></section>
 
-<section id="bibite"><div class="sec-head"><h2>Bibite</h2><span>Bar</span></div><div class="card">
+<section id="bibite"><div class="sec-head"><h2 data-tr="sec_bibite">Bibite</h2><span>Bar</span></div><div class="card">
 <div class="item"><div><b>Lattine</b></div><div class="price">2,80 €</div></div>
 <div class="item"><div><b>Aperitivi: Gingerino, Crodino, Campari</b></div><div class="price">2,80 €</div></div>
 <div class="item"><div><b>Spritz: Aperol, Campari, Select, Hugo</b></div><div class="price">3,80 €</div></div>
@@ -236,7 +237,7 @@ section{margin-top:26px}
 <div class="item"><div><b>Acqua menta</b></div><div class="price">2,50 €</div></div>
 </div></section>
 
-<section id="caffe"><div class="sec-head"><h2>Caffetteria</h2><span>Al banco</span></div><div class="card">
+<section id="caffe"><div class="sec-head"><h2 data-tr="sec_caffe">Caffetteria</h2><span>Al banco</span></div><div class="card">
 <div class="item"><div><b>Caffè / Caffè macchiato</b></div><div class="price">1,30 €</div></div>
 <div class="item"><div><b>Caffè decaffeinato</b></div><div class="price">1,50 €</div></div>
 <div class="item"><div><b>Macchiatone</b></div><div class="price">1,60 €</div></div>
@@ -256,7 +257,7 @@ section{margin-top:26px}
 <div class="item"><div><b>Brullè caldo alle mele e spezie</b></div><div class="price">3 €</div></div>
 </div></section>
 
-<section id="brioche"><div class="sec-head"><h2>Brioche</h2><span>Colazione</span></div><div class="card">
+<section id="brioche"><div class="sec-head"><h2 data-tr="sec_brioche">Brioche</h2><span>Colazione</span></div><div class="card">
 <div class="item"><div><b>Brioche vuota / marmellata / crema / Nutella / pistacchio / frutti rossi / integrale / vegana</b></div><div class="price">1,60 €</div></div>
 <div class="item"><div><b>Treccia noci pecan e sciroppo d'acero</b></div><div class="price">1,60 €</div></div>
 <div class="item"><div><b>Krapfen crema o Nutella</b></div><div class="price">1,60 €</div></div>
@@ -274,7 +275,7 @@ section{margin-top:26px}
 <div class="field"><label>Note (facoltative)</label><input id="noteOrdine" type="text" placeholder="Es. senza glutine, senza cipolla..."></div>
 </div>
 
-<div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#fff;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:none;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia su WhatsApp</button></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#2713E7;color:#fff;border:2px solid #FFD400;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:2px solid #111;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia su WhatsApp</button></div>
 </div>
 <div class="fab" id="fabBar"><a class="btn btn-light" href="#cartbar" id="fabVaiOrdine" style="display:none">Vai al modulo ordine</a><a class="btn btn-light" href="#primi" id="fabTornaSu">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script>
 let sel=[];
@@ -347,13 +348,14 @@ function filtra(){var q=document.getElementById('q').value.toLowerCase();documen
 // Menù categorie: segue la sezione dove sei (click e scroll)
 (function(){
   var nav = document.getElementById('catnav'); if(!nav) return;
-  function attiva(a, scrollNav){
+  function attiva(a, scrollNav, liscio){
     nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active')});
     a.classList.add('active');
-    if(scrollNav){ try{ nav.scrollTo({left: a.offsetLeft - nav.clientWidth/2 + a.clientWidth/2, behavior:'smooth'}); }catch(e){ nav.scrollLeft = a.offsetLeft - nav.clientWidth/2 + a.clientWidth/2; } }
+    // Centra la categoria attiva nel menu ORIZZONTALE: sposta solo la riga del menu, mai la pagina su/giu'
+    if(scrollNav){ var _left = a.offsetLeft - nav.clientWidth/2 + a.clientWidth/2; try{ nav.scrollTo({left: _left, behavior: liscio ? 'smooth' : 'auto'}); }catch(e){ nav.scrollLeft = _left; } }
   }
   nav.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){ attiva(a, true); });
+    a.addEventListener('click', function(){ attiva(a, true, true); });
   });
   // Quando scorri la pagina, la categoria attiva segue la sezione in vista (es. sei sulle Insalatone -> il menù va sulle Insalatone)
   var secs = [];
@@ -365,7 +367,7 @@ function filtra(){var q=document.getElementById('q').value.toLowerCase();documen
     entries.forEach(function(en){
       if(en.isIntersecting){
         var hit = secs.find(function(x){ return x.s === en.target; });
-        if(hit) attiva(hit.a, false);
+        if(hit) attiva(hit.a, true, false);
       }
     });
   }, {rootMargin:'-160px 0px -60% 0px'});
@@ -412,5 +414,91 @@ document.querySelectorAll('.item').forEach(el=>{
 });
 aggiorna();
 </script>
+
+<script>
+/* ===== LINGUA VETRINA: IT / EN / FR ===== */
+var TR_VETRINA = {
+  cat_primi:{en:'First courses',fr:'Plats principaux'}, cat_stagionali:{en:'Seasonal',fr:'De saison'},
+  cat_secondi:{en:'Main courses',fr:'Plats'}, cat_riso:{en:'Rice & Cous Cous',fr:'Riz & Couscous'},
+  cat_toast:{en:'Toast',fr:'Toast'}, cat_wrap:{en:'Wraps',fr:'Wraps'}, cat_piadine:{en:'Piadine',fr:'Piadine'},
+  cat_panini:{en:'Focaccia & Sandwiches',fr:'Focaccia & Sandwichs'}, cat_insalatone:{en:'Big salads',fr:'Grandes salades'},
+  cat_dolci:{en:'Nutella desserts',fr:'Desserts Nutella'}, cat_club:{en:'Club Sandwich',fr:'Club Sandwich'},
+  cat_bibite:{en:'Drinks',fr:'Boissons'}, cat_caffe:{en:'Coffee bar',fr:'Café'}, cat_brioche:{en:'Croissants',fr:'Brioches'},
+  sec_primi:{en:'First courses',fr:'Plats principaux'}, sec_stagionali:{en:'Seasonal',fr:'De saison'},
+  sec_secondi:{en:'Main courses',fr:'Plats'}, sec_riso:{en:'Rice & Cous Cous',fr:'Riz & Couscous'},
+  sec_toast:{en:'Toast',fr:'Toast'}, sec_wrap:{en:'Wraps',fr:'Wraps'}, sec_piadine:{en:'Piadine',fr:'Piadine'},
+  sec_panini:{en:'Focaccia & Sandwiches',fr:'Focaccia & Sandwichs'}, sec_insalatone:{en:'Big salads',fr:'Grandes salades'},
+  sec_dolci:{en:'Nutella desserts',fr:'Desserts Nutella'}, sec_club:{en:'Club Sandwich',fr:'Club Sandwich'},
+  sec_bibite:{en:'Drinks',fr:'Boissons'}, sec_caffe:{en:'Coffee bar',fr:'Café'}, sec_brioche:{en:'Croissants',fr:'Brioches'}
+};
+var TR_TESTI = {
+  hero_h1:{it:'Cosa mangi <em>oggi?</em>', en:'What will you <em>eat today?</em>', fr:'Que mangez-vous <em>aujourd\u2019hui ?</em>'},
+  hero_p:{it:'Tocca una categoria in alto e vai subito al piatto. Tocca <b style="color:#FFD400">+ Aggiungi</b> sui piatti che vuoi e inviali tutti insieme su WhatsApp.',
+          en:'Tap a category above and go straight to the dish. Tap <b style="color:#FFD400">+ Add</b> on the dishes you want and send them all together on WhatsApp.',
+          fr:'Touchez une catégorie en haut et allez directement au plat. Touchez <b style="color:#FFD400">+ Ajouter</b> sur les plats souhaités et envoyez-les ensemble sur WhatsApp.'},
+  hero_vedi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →'},
+  hero_ordina:{it:'Ordina su WhatsApp', en:'Order on WhatsApp', fr:'Commander sur WhatsApp'},
+  come_ord:{it:'✅ <b>Come ordinare:</b> 1) Scegli <b>Solo</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.',
+           en:'✅ <b>How to order:</b> 1) Choose <b>Alone</b> or <b>+ Chips</b> &nbsp; 2) Choose Dine-in / Takeaway, name and time &nbsp; 3) Send on WhatsApp.',
+           fr:'✅ <b>Comment commander :</b> 1) Choisissez <b>Seul</b> ou <b>+ Frites</b> &nbsp; 2) Choisissez Sur place / À emporter, nom et heure &nbsp; 3) Envoyez sur WhatsApp.'},
+  cerca:{it:'Cerca... es. carbonara, salmone, toast, insalata', en:'Search... e.g. carbonara, salmon, toast, salad', fr:'Rechercher... ex. carbonara, saumon, toast, salade'},
+  ordine_h4:{it:'📋 Il tuo ordine', en:'📋 Your order', fr:'📋 Votre commande'},
+  locale:{it:'🍽️ Mangio nel locale', en:'🍽️ Dine in', fr:'🍽️ Sur place'},
+  asporto:{it:'🥡 Asporto', en:'🥡 Takeaway', fr:'🥡 À emporter'},
+  nome:{it:'Nome *', en:'Name *', fr:'Nom *'},
+  nome_ph:{it:'Es. Marco', en:'E.g. Marco', fr:'Ex. Marco'},
+  ora:{it:'Orario di arrivo *', en:'Arrival time *', fr:'Heure d\u2019arrivée *'},
+  persone:{it:'N° persone *', en:'No. of people *', fr:'Nb de personnes *'},
+  note:{it:'Note (facoltative)', en:'Notes (optional)', fr:'Notes (facultatives)'},
+  note_ph:{it:'Es. senza glutine, senza cipolla...', en:'E.g. gluten-free, no onion...', fr:'Ex. sans gluten, sans oignon...'},
+  svuota:{it:'Svuota', en:'Clear', fr:'Effacer'},
+  invia:{it:'📲 Invia su WhatsApp', en:'📲 Send on WhatsApp', fr:'📲 Envoyer sur WhatsApp'},
+  vai_ordine:{it:'Vai al modulo ordine', en:'Go to order form', fr:'Aller au formulaire'},
+  torna_su:{it:'↑ Torna su', en:'↑ Back to top', fr:'↑ Retour en haut'},
+  vedi_primi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →'}
+};
+function cambiaLinguaVetrina(lingua){
+  try{ localStorage.setItem('cm-lingua-vetrina', lingua); }catch(e){}
+  var sel = document.getElementById('selLingua'); if(sel) sel.value = lingua;
+  if(lingua === 'it'){ location.reload(); return; }
+  document.querySelectorAll('[data-tr]').forEach(function(el){
+    var d = TR_VETRINA[el.getAttribute('data-tr')];
+    if(d && d[lingua]) el.textContent = d[lingua];
+  });
+  function setTxt(id, key){ var el = document.getElementById(id); if(el && TR_TESTI[key] && TR_TESTI[key][lingua]) el.innerHTML = TR_TESTI[key][lingua]; }
+  // Hero / nota / ricerca: li aggancio ai selettori esistenti
+  var h1 = document.querySelector('.hero h1'); if(h1 && TR_TESTI.hero_h1[lingua]) h1.innerHTML = TR_TESTI.hero_h1[lingua];
+  var hp = document.querySelector('.hero p'); if(hp && TR_TESTI.hero_p[lingua]) hp.innerHTML = TR_TESTI.hero_p[lingua];
+  var note = document.querySelector('p.note'); if(note && TR_TESTI.come_ord[lingua]) note.innerHTML = TR_TESTI.come_ord[lingua];
+  var q = document.getElementById('q'); if(q && TR_TESTI.cerca[lingua]) q.placeholder = TR_TESTI.cerca[lingua];
+  var oh = document.querySelector('.orderbox h4'); if(oh && TR_TESTI.ordine_h4[lingua]) oh.textContent = TR_TESTI.ordine_h4[lingua];
+  var bl = document.getElementById('btnLocale'); if(bl && TR_TESTI.locale[lingua]) bl.textContent = TR_TESTI.locale[lingua];
+  var ba = document.getElementById('btnAsporto'); if(ba && TR_TESTI.asporto[lingua]) ba.textContent = TR_TESTI.asporto[lingua];
+  var nc = document.getElementById('nomeCliente'); if(nc && TR_TESTI.nome_ph[lingua]) nc.placeholder = TR_TESTI.nome_ph[lingua];
+  var no = document.getElementById('noteOrdine'); if(no && TR_TESTI.note_ph[lingua]) no.placeholder = TR_TESTI.note_ph[lingua];
+  document.querySelectorAll('.orderbox .field label').forEach(function(l){
+    var tx = l.textContent.trim();
+    if(tx.indexOf('Nome') === 0 && TR_TESTI.nome[lingua]) l.textContent = TR_TESTI.nome[lingua];
+    if(tx.indexOf('Orario') === 0 && TR_TESTI.ora[lingua]) l.textContent = TR_TESTI.ora[lingua];
+    if(tx.indexOf('persone') >= 0 && TR_TESTI.persone[lingua]) l.textContent = TR_TESTI.persone[lingua];
+    if(tx.indexOf('Note') === 0 && TR_TESTI.note[lingua]) l.textContent = TR_TESTI.note[lingua];
+  });
+  var vo = document.getElementById('fabVaiOrdine'); if(vo && TR_TESTI.vai_ordine[lingua]) vo.textContent = TR_TESTI.vai_ordine[lingua];
+  var ts = document.getElementById('fabTornaSu'); if(ts && TR_TESTI.torna_su[lingua]) ts.textContent = TR_TESTI.torna_su[lingua];
+  // Bottoni Invia / Svuota (quelli nel modulo e nella barra in basso): testo tradotto, funzione invariata
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.indexOf('Invia su WhatsApp') >= 0 && TR_TESTI.invia[lingua]) b.innerHTML = TR_TESTI.invia[lingua] + (b.querySelector('#fabcount') ? ' (<span id="fabcount">' + document.getElementById('fabcount').textContent + '</span>)' : '');
+    if(b.textContent.trim() === 'Svuota' && TR_TESTI.svuota[lingua]) b.textContent = TR_TESTI.svuota[lingua];
+  });
+  var cta = document.querySelector('.hero .cta a.btn-light'); if(cta && TR_TESTI.vedi_primi[lingua]) cta.textContent = TR_TESTI.vedi_primi[lingua];
+  var cta2 = document.querySelector('.hero .cta a.btn-accent'); if(cta2 && TR_TESTI.hero_ordina[lingua]) cta2.textContent = TR_TESTI.hero_ordina[lingua];
+}
+/* Ripristina la lingua scelta all'apertura */
+(function(){
+  var l = 'it'; try{ l = localStorage.getItem('cm-lingua-vetrina') || 'it'; }catch(e){}
+  if(l !== 'it'){ setTimeout(function(){ cambiaLinguaVetrina(l); }, 50); }
+})();
+</script>
+
 </body>
 </html>
