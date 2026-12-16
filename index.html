@@ -6,58 +6,81 @@
 <title>Caffè Museo - Menu</title>
 <meta name="description" content="Menu Caffè Museo - Primi, Secondi, Toast, Wrap, Piadine, Panini, Insalatone, Bibite, Caffetteria">
 <style>
-:root{--bg:#F7F1E8;--card:#FFFFFF;--ink:#2B2118;--muted:#7A6A5A;--accent:#8B5A2B;--accent2:#C69A5B;--line:#E8DDD0;--green:#2E7D32}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:118px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{position:sticky;top:0;z-index:20;background:rgba(247,241,232,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+:root{--bg:#2713E7;--card:#FFFFFF;--ink:#111111;--muted:#5A5A5A;--accent:#FFD400;--accent2:#111111;--line:#E8DDD0;--blue:#2713E7}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:172px}
+body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:20;background:#2713E7;border-bottom:3px solid #FFD400;padding:10px 14px 10px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:900px;margin:0 auto}
-.logo{font-weight:900;letter-spacing:.02em;font-size:22px;line-height:1}
-.logo span{color:var(--accent);display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-.badge{background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.logo{font-weight:900;letter-spacing:.02em;font-size:22px;line-height:1;color:#fff}
+.logo span{color:#FFD400;display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+.badge{background:#FFD400;color:#111;font-size:12px;font-weight:900;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.hours{max-width:900px;margin:8px auto 0;background:#111;color:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;text-align:center}
+.hours b{color:#FFD400}
 .search{max-width:900px;margin:10px auto 0}
-.search input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px;outline:none}
-.search input:focus{border-color:var(--accent)}
+.search input{width:100%;padding:12px 14px;border:2px solid #FFD400;border-radius:12px;background:#fff;font-size:16px;outline:none;color:#111}
 nav{max-width:900px;margin:10px auto 0;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
-nav a.active,nav a:active{background:var(--ink);color:#fff;border-color:var(--ink)}
-main{max-width:900px;margin:0 auto;padding:14px 14px 90px}
-.hero{background:#2B2118;color:#fff;border-radius:18px;padding:18px}
-.hero h1{margin:0;font-size:26px;line-height:1.05}
+nav a{flex:0 0 auto;text-decoration:none;color:#111;background:#FFD400;border:2px solid #FFD400;padding:9px 13px;border-radius:999px;font-size:14px;font-weight:800}
+nav a.active,nav a:active{background:#111;color:#FFD400;border-color:#111}
+main{max-width:900px;margin:0 auto;padding:14px 14px 110px}
+.hero{background:#111;color:#fff;border:3px solid #FFD400;border-radius:18px;padding:18px}
+.hero h1{margin:0;font-size:26px;line-height:1.05}.hero h1 em{color:#FFD400;font-style:normal}
 .hero p{margin:8px 0 0;color:#E8DDD0;font-size:14px;line-height:1.5}
 .hero .cta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.btn{display:inline-block;text-decoration:none;font-weight:800;padding:11px 14px;border-radius:12px;font-size:14px}
-.btn-light{background:#fff;color:#2B2118}.btn-accent{background:var(--accent);color:#fff}
-.note{margin:14px 2px;color:var(--muted);font-size:13px;line-height:1.5}
+.btn{display:inline-block;text-decoration:none;font-weight:900;padding:11px 14px;border-radius:12px;font-size:14px}
+.btn-light{background:#fff;color:#111}.btn-accent{background:#FFD400;color:#111}
+.note{margin:14px 2px;color:#fff;font-size:13px;line-height:1.5;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px}
 section{margin-top:26px}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:10px}
-.sec-head h2{margin:0;font-size:22px}.sec-head span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px}
-.item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.sec-head h2{margin:0;font-size:22px;color:#fff;background:#111;display:inline-block;padding:6px 12px;border-radius:999px;border:2px solid #FFD400}.sec-head span{font-size:12px;color:#FFD400;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.card{background:var(--card);border:3px solid #111;border-radius:16px;padding:6px 12px;color:#111}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed #DDD;align-items:flex-start}
 .item:last-child{border-bottom:none}
-.item b{font-size:15px;line-height:1.35;display:block}
+.item b{font-size:15px;line-height:1.35;display:block;color:#111}
 .item small{color:var(--muted);font-size:13px;line-height:1.4;display:block;margin-top:2px}
-.price{font-weight:900;white-space:nowrap;font-size:15px;color:var(--accent)}
-.pill{font-size:11px;background:#FFF3E0;color:#8B5A2B;padding:3px 7px;border-radius:999px;font-weight:800;display:inline-block;margin-top:5px}
-.foot{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
-.foot h3{margin:0 0 6px}.foot p{margin:4px 0;color:var(--muted);font-size:14px;line-height:1.5}
+.price{font-weight:900;white-space:nowrap;font-size:15px;color:#111;text-align:right}
+.pill{font-size:11px;background:#FFF3B0;color:#111;padding:3px 7px;border-radius:999px;font-weight:800;display:inline-block;margin-top:5px;border:1px solid #111}
+.add{margin-top:8px;border:2px solid #111;background:#FFD400;color:#111;font-weight:900;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.add.selected{background:#111;color:#FFD400}
+.variant{margin-top:10px;background:#FFF8D6;border:2px solid #111;border-radius:12px;padding:10px}
+.variant .vtitle{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.variant .vrow{display:flex;gap:8px;margin-top:8px}
+.variant .vrow button{flex:1;border:2px solid #111;border-radius:10px;padding:10px;font-weight:900;font-size:13px;cursor:pointer;background:#fff;color:#111}
+.variant .vrow button.pat{background:#FFD400}
+.variant .vrow button.selected{background:#111;color:#FFD400}
+.variant small{display:block;color:#444;font-size:12px;margin-top:6px;line-height:1.4}
+
+.foot{margin-top:26px;background:#fff;border:3px solid #111;border-radius:16px;padding:16px;color:#111}
+.foot h3{margin:0 0 6px}.foot p{margin:4px 0;color:#444;font-size:14px;line-height:1.5}
 .fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px;max-width:900px;margin:0 auto}
-.fab a{flex:1;text-align:center}
+.fab a,.fab button{flex:1;text-align:center;border:none;cursor:pointer}
+.cartbar{background:#111;color:#fff;border:2px solid #FFD400;border-radius:14px;padding:10px 12px;margin-bottom:8px;display:none;max-width:900px;margin-left:auto;margin-right:auto}
+.cartbar.show{display:block}
+.orderbox{background:#fff;color:#111;border-radius:12px;padding:12px;margin-top:10px}
+.orderbox h4{margin:0 0 10px;font-size:15px}
+.tipo{display:flex;gap:8px;margin-bottom:10px}
+.tipo button{flex:1;border:2px solid #111;background:#fff;color:#111;font-weight:900;padding:11px;border-radius:10px;cursor:pointer;font-size:14px}
+.tipo button.on{background:#FFD400}
+.field{margin-bottom:9px}
+.field label{font-size:12px;font-weight:800;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select{width:100%;padding:11px;border:2px solid #111;border-radius:10px;font-size:16px;background:#fff;color:#111}
+.row2{display:flex;gap:8px}.row2 .field{flex:1}
+
 .hidden{display:none!important}
-@media(min-width:700px){.hero h1{font-size:34px}html{scroll-padding-top:132px}}
+@media(min-width:700px){.hero h1{font-size:34px}html{scroll-padding-top:182px}}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><div class="logo">CAFFÈ MUSEO<span>Bar • Cucina • Pranzo</span></div><div class="badge">MENU DEL GIORNO</div></div>
+<div class="top"><div class="logo">CAFFÈ MUSEO<span>Bar • Cucina • Pranzo</span></div><div class="badge">MENU • ORDINA</div></div><div class="hours">🕐 <b>LUN - VEN:</b> 6:00 - 15:30 &nbsp;•&nbsp; <b>SAB:</b> 6:00 - 13:00 &nbsp;•&nbsp; 📞 <b><a href="tel:+393479053477" style="color:#FFD400">347 905 3477</a></b></div>
 <div class="search"><input id="q" type="search" placeholder="Cerca... es. carbonara, salmone, toast, insalata" oninput="filtra()"></div>
 <nav id="catnav">
 <a href="#primi" class="active">Primi</a><a href="#stagionali">Stagionali</a><a href="#secondi">Secondi</a><a href="#riso">Riso & Cous Cous</a><a href="#toast">Toast</a><a href="#wrap">Wrap</a><a href="#piadine">Piadine</a><a href="#panini">Focacce & Panini</a><a href="#insalatone">Insalatone</a><a href="#dolci">Dolci Nutella</a><a href="#club">Club Sandwich</a><a href="#bibite">Bibite</a><a href="#caffe">Caffetteria</a><a href="#brioche">Brioche</a>
 </nav>
 </header>
 <main>
-<div class="hero"><h1>Cosa mangi oggi?</h1><p>Tocca una categoria in alto e vai subito al piatto. Tutto pensato per il cellulare, a pranzo, in 2 tocchi.</p><div class="cta"><a class="btn btn-light" href="#primi">Vedi i Primi →</a><a class="btn btn-accent" href="https://wa.me/393000000000?text=Ciao%20Caff%C3%A8%20Museo%2C%20vorrei%20ordinare">Ordina su WhatsApp</a></div></div>
-<p class="note">💡 <b>Con patatine:</b> dove vedi la versione con la <b>P</b> (es. 1P, 2P, W1P) è la stessa ricetta + patate fritte. Prezzi già inclusi.</p>
+<div class="hero"><h1>Cosa mangi <em>oggi?</em></h1><p>Tocca una categoria in alto e vai subito al piatto. Tocca <b style="color:#FFD400">+ Aggiungi</b> sui piatti che vuoi e inviali tutti insieme su WhatsApp.</p><div class="cta"><a class="btn btn-light" href="#primi">Vedi i Primi →</a><a class="btn btn-accent" href="https://wa.me/393479053477?text=Ciao%20Caff%C3%A8%20Museo%2C%20vorrei%20ordinare">Ordina su WhatsApp</a></div></div>
+<p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Solo</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.</p>
 
 <section id="primi"><div class="sec-head"><h2>Primi piatti</h2><span>Classici</span></div><div class="card">
 <div class="item"><div><b>Lasagne ragù o ai funghi</b></div><div class="price">8 €</div></div>
@@ -241,12 +264,97 @@ section{margin-top:26px}
 <div class="item"><div><b>Ciambella</b></div><div class="price">1,60 €</div></div>
 </div></section>
 
-<div class="foot"><h3>Caffè Museo</h3><p>Per allergeni chiedi al banco. Prezzi e disponibilità possono variare in base alla giornata.</p><p><b>Allergeni:</b> consulta il libro allergeni in loco.</p></div>
+<div class="foot"><h3>Caffè Museo</h3><p><b>Orari:</b> Lun - Ven 6:00 - 15:30 • Sab 6:00 - 13:00 • Dom chiuso</p><p><b>Telefono / WhatsApp:</b> <a href="tel:+393479053477">347 905 3477</a></p><p>Per allergeni chiedi al banco. Prezzi e disponibilità possono variare in base alla giornata.</p><p><b>Allergeni:</b> consulta il libro allergeni in loco.</p></div>
 </main>
-<div class="fab"><a class="btn btn-light" href="#primi" style="border:1px solid #E8DDD0">↑ Torna su</a><a class="btn btn-accent" href="https://wa.me/393000000000">Ordina su WhatsApp</a></div>
+<div id="cartbar" class="cartbar"><b id="cartcount">0 piatti selezionati</b><div id="cartlist" style="font-size:13px;margin-top:6px;line-height:1.5"></div>
+<div class="orderbox"><h4>📋 Il tuo ordine</h4>
+<div class="tipo"><button type="button" id="btnLocale" class="on" onclick="setTipo('locale')">🍽️ Mangio nel locale</button><button type="button" id="btnAsporto" onclick="setTipo('asporto')">🥡 Asporto</button></div>
+<div class="field"><label>Nome *</label><input id="nomeCliente" type="text" placeholder="Es. Marco" autocomplete="name"></div>
+<div class="row2"><div class="field"><label>Orario di arrivo *</label><input id="orarioArrivo" type="time" value="12:30"></div>
+<div class="field" id="fieldPersone"><label>N° persone *</label><select id="numPersone"><option value="1">1 persona</option><option value="2" selected>2 persone</option><option value="3">3 persone</option><option value="4">4 persone</option><option value="5">5 persone</option><option value="6">6 persone</option><option value="7">7 persone</option><option value="8">8 persone</option><option value="9">9 persone</option><option value="10">10+ persone</option></select></div></div>
+<div class="field"><label>Note (facoltative)</label><input id="noteOrdine" type="text" placeholder="Es. senza glutine, senza cipolla..."></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#fff;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:none;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia ordine su WhatsApp</button></div></div>
+<div class="fab"><div class="fab"><a class="btn btn-light" href="#primi">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">Invia selezione su WhatsApp (<span id="fabcount">0</span>)</button></div>
 <script>
+let sel=[];
+function prezzoTesto(el){return el.querySelector('.price')?el.querySelector('.price').textContent.trim().split(' ')[0]+' €':''}
+function nomePiatto(el){return el.querySelector('b')?el.querySelector('b').textContent.trim():''}
+function aggiorna(){
+  document.getElementById('cartcount').textContent=sel.length+' piatt'+(sel.length==1?'o':'i')+' selezionat'+(sel.length==1?'o':'i');
+  document.getElementById('fabcount').textContent=sel.length;
+  document.getElementById('cartlist').innerHTML=sel.map((s,i)=> (i+1)+'. '+s.nome+' — '+s.prezzo).join('<br>');
+  document.getElementById('cartbar').classList.toggle('show',sel.length>0);
+  document.querySelectorAll('.item').forEach(el=>{
+    let n=nomePiatto(el); let btn=el.querySelector('.add');
+    if(btn){ btn.classList.toggle('selected', sel.some(s=>s.nome===n)); btn.textContent= sel.some(s=>s.nome===n) ? '✓ Selezionato — tocca per togliere' : '+ Aggiungi — Solo'; }
+  });
+  // Aggiorna bottoni varianti
+  document.querySelectorAll('.variant button').forEach(b=>{
+    let key=b.dataset.key; b.classList.toggle('selected', sel.some(s=>s.nome===key));
+    if(b.classList.contains('pat')) b.textContent = sel.some(s=>s.nome===key) ? '✓ Con patatine — togli' : '🥡 + Patatine — '+b.dataset.price;
+    else b.textContent = sel.some(s=>s.nome===key) ? '✓ Solo — togli' : 'Solo — '+b.dataset.price;
+  });
+}
+function toggleVariant(btn){
+  let key=btn.dataset.key; let price=btn.dataset.price;
+  let idx=sel.findIndex(s=>s.nome===key);
+  if(idx>=0) sel.splice(idx,1); else sel.push({nome:key,prezzo:price});
+  aggiorna();
+}
+function toggle(el){
+  let n=nomePiatto(el); let p=prezzoTesto(el);
+  let idx=sel.findIndex(s=>s.nome===n);
+  if(idx>=0) sel.splice(idx,1); else sel.push({nome:n,prezzo:p});
+  aggiorna();
+}
+let tipoOrdine='locale';
+function setTipo(tipo){tipoOrdine=tipo;document.getElementById('btnLocale').classList.toggle('on',tipo==='locale');document.getElementById('btnAsporto').classList.toggle('on',tipo==='asporto');document.getElementById('fieldPersone').style.display=tipo==='locale'?'block':'none';}
+function svuota(){sel=[];aggiorna();}
+function inviaWA(){
+  if(sel.length===0){alert('Seleziona almeno un piatto con + Aggiungi');return;}
+  let nome=document.getElementById('nomeCliente').value.trim();
+  let ora=document.getElementById('orarioArrivo').value;
+  let persone=document.getElementById('numPersone').value;
+  let note=document.getElementById('noteOrdine').value.trim();
+  if(!nome){alert('Inserisci il tuo nome');document.getElementById('nomeCliente').focus();return;}
+  if(!ora){alert('Inserisci l\'orario di arrivo');return;}
+  let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE' : '🥡 ASPORTO';
+  let righe = sel.map((s,i)=> (i+1)+'. '+s.nome+' — '+s.prezzo).join('\n');
+  let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\nGrazie!';
+  window.open('https://wa.me/393479053477?text='+encodeURIComponent(msg),'_blank');
+}
 function filtra(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.item').forEach(function(el){el.classList.toggle('hidden',q && !el.textContent.toLowerCase().includes(q))});document.querySelectorAll('section').forEach(function(s){var vis=[...s.querySelectorAll('.item')].some(i=>!i.classList.contains('hidden'));s.classList.toggle('hidden',q && !vis)})}
 document.querySelectorAll('#catnav a').forEach(a=>{a.addEventListener('click',()=>{document.querySelectorAll('#catnav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')})});
+// Aggiungi bottoni a ogni piatto - gestione chiara Solo / + Patatine
+document.querySelectorAll('.item').forEach(el=>{
+  if(el.querySelector('.add') || el.querySelector('.variant')) return;
+  let left=el.querySelector('div');
+  let pill=el.querySelector('.pill');
+  let baseName=nomePiatto(el);
+  let basePrice=prezzoTesto(el);
+  if(pill){
+    // Es. "1P 6,50 €" -> prezzo P = "6,50 €"
+    let txt=pill.textContent.trim();
+    let m=txt.match(/([0-9]+[.,]?[0-9]*)\s*€/);
+    let pPrice=m? m[1]+' €' : '';
+    // Rimuovi pill vecchia, sostituisci con box varianti chiaro
+    pill.remove();
+    let box=document.createElement('div'); box.className='variant';
+    box.innerHTML='<div class="vtitle">Scegli la versione:</div><div class="vrow"></div><small>🥡 <b>Con patatine fritte</b> = stesso piatto + porzione di patate fritte.</small>';
+    let row=box.querySelector('.vrow');
+    let b1=document.createElement('button'); b1.dataset.key=baseName; b1.dataset.price=basePrice; b1.textContent='Solo — '+basePrice; b1.onclick=()=>toggleVariant(b1);
+    let b2=document.createElement('button'); b2.className='pat'; b2.dataset.key=baseName+' + Patatine fritte'; b2.dataset.price=pPrice; b2.textContent='🥡 + Patatine — '+pPrice; b2.onclick=()=>toggleVariant(b2);
+    row.appendChild(b1); row.appendChild(b2);
+    left.appendChild(box);
+    // Aggiorna anche il prezzo in alto a destra per mostrare entrambi
+    let pr=el.querySelector('.price'); if(pr) pr.innerHTML='Solo <b>'+basePrice+'</b><br><span style="font-size:12px">+ Patatine '+pPrice+'</span>';
+  } else {
+    let b=document.createElement('button'); b.className='add'; b.textContent='+ Aggiungi — Solo'; b.onclick=()=>toggle(el);
+    left.appendChild(b);
+  }
+});
+aggiorna();
 </script>
 </body>
 </html>
