@@ -274,8 +274,11 @@ section{margin-top:26px}
 <div class="field" id="fieldPersone"><label>N° persone *</label><select id="numPersone"><option value="1">1 persona</option><option value="2" selected>2 persone</option><option value="3">3 persone</option><option value="4">4 persone</option><option value="5">5 persone</option><option value="6">6 persone</option><option value="7">7 persone</option><option value="8">8 persone</option><option value="9">9 persone</option><option value="10">10+ persone</option></select></div></div>
 <div class="field"><label>Note (facoltative)</label><input id="noteOrdine" type="text" placeholder="Es. senza glutine, senza cipolla..."></div>
 </div>
-<div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#fff;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:none;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia ordine su WhatsApp</button></div></div>
-<div class="fab"><div class="fab"><a class="btn btn-light" href="#primi">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">Invia selezione su WhatsApp (<span id="fabcount">0</span>)</button></div>
+<div style="background:#FFF8D6;border-radius:10px;padding:10px;margin-top:10px;font-size:13px;line-height:1.5;color:#111">🔗 <b>Come funziona:</b> il cliente invia su WhatsApp. Tu tocchi il link <b>“Apri nel gestionale”</b> che c'è dentro il messaggio, controlli se hai il tavolo, scegli il tavolo e confermi. Se non hai posto, rispondi tu al cliente su WhatsApp.</div>
+<div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#fff;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:none;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia su WhatsApp</button></div>
+<div style="display:flex;gap:8px;margin-top:8px"><button onclick="copiaLink()" style="background:#111;color:#FFD400;border:2px solid #111;border-radius:10px;padding:10px;font-weight:900;flex:1">📋 Copia link per gestionale</button></div>
+<div id="linkBox" style="display:none;background:#111;color:#fff;border-radius:10px;padding:10px;margin-top:8px;font-size:12px;word-break:break-all"></div></div>
+<div class="fab"><div class="fab"><a class="btn btn-light" href="#primi">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">Invia su WhatsApp + Link gestionale (<span id="fabcount">0</span>)</button></div>
 <script>
 let sel=[];
 function prezzoTesto(el){return el.querySelector('.price')?el.querySelector('.price').textContent.trim().split(' ')[0]+' €':''}
@@ -311,6 +314,23 @@ function toggle(el){
 let tipoOrdine='locale';
 function setTipo(tipo){tipoOrdine=tipo;document.getElementById('btnLocale').classList.toggle('on',tipo==='locale');document.getElementById('btnAsporto').classList.toggle('on',tipo==='asporto');document.getElementById('fieldPersone').style.display=tipo==='locale'?'block':'none';}
 function svuota(){sel=[];aggiorna();}
+function creaLinkGestionale(){
+  let nome=document.getElementById('nomeCliente').value.trim();
+  let ora=document.getElementById('orarioArrivo').value;
+  let persone=document.getElementById('numPersone').value;
+  let note=document.getElementById('noteOrdine').value.trim();
+  let dati={tipo:tipoOrdine,nome:nome,ora:ora,persone:tipoOrdine==='locale'?persone:'',note:note,piatti:sel,quando:new Date().toISOString()};
+  // Base64 URL-safe, così il link sta in WhatsApp
+  let json=JSON.stringify(dati);
+  let b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return 'https://caffemuseo.github.io/gestione/?import='+b64;
+}
+function copiaLink(){
+  if(sel.length===0){alert('Seleziona almeno un piatto');return;}
+  let link=creaLinkGestionale();
+  let box=document.getElementById('linkBox'); box.style.display='block'; box.innerHTML='Link creato — copialo e incollalo dove vuoi:<br><b>'+link+'</b>';
+  if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>alert('Link copiato!'));
+}
 function inviaWA(){
   if(sel.length===0){alert('Seleziona almeno un piatto con + Aggiungi');return;}
   let nome=document.getElementById('nomeCliente').value.trim();
@@ -321,7 +341,8 @@ function inviaWA(){
   if(!ora){alert('Inserisci l\'orario di arrivo');return;}
   let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE' : '🥡 ASPORTO';
   let righe = sel.map((s,i)=> (i+1)+'. '+s.nome+' — '+s.prezzo).join('\n');
-  let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\nGrazie!';
+  let link=creaLinkGestionale();
+  let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\n👉 APRI NEL GESTIONALE (per il bar):\n'+link+'\n\nGrazie!';
   window.open('https://wa.me/393479053477?text='+encodeURIComponent(msg),'_blank');
 }
 function filtra(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.item').forEach(function(el){el.classList.toggle('hidden',q && !el.textContent.toLowerCase().includes(q))});document.querySelectorAll('section').forEach(function(s){var vis=[...s.querySelectorAll('.item')].some(i=>!i.classList.contains('hidden'));s.classList.toggle('hidden',q && !vis)})}
