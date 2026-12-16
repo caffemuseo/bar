@@ -7,7 +7,7 @@
 <meta name="description" content="Menu Caffè Museo - Primi, Secondi, Toast, Wrap, Piadine, Panini, Insalatone, Bibite, Caffetteria">
 <style>
 :root{--bg:#2713E7;--card:#FFFFFF;--ink:#111111;--muted:#5A5A5A;--accent:#FFD400;--accent2:#111111;--line:#E8DDD0;--blue:#2713E7}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:172px}
+*{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:172px}
 body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{position:sticky;top:0;z-index:20;background:#2713E7;border-bottom:3px solid #FFD400;padding:10px 14px 10px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:900px;margin:0 auto}
@@ -276,7 +276,7 @@ section{margin-top:26px}
 
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#fff;color:#111;border:none;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:none;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia su WhatsApp</button></div>
 </div>
-<div class="fab" id="fabBar"><a class="btn btn-light" href="#primi">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script>
+<div class="fab" id="fabBar"><a class="btn btn-light" href="#cartbar" id="fabVaiOrdine" style="display:none">Vai al modulo ordine</a><a class="btn btn-light" href="#primi" id="fabTornaSu">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script>
 let sel=[];
 function prezzoTesto(el){return el.querySelector('.price')?el.querySelector('.price').textContent.trim().split(' ')[0]+' €':''}
 function nomePiatto(el){return el.querySelector('b')?el.querySelector('b').textContent.trim():''}
@@ -285,6 +285,7 @@ function aggiorna(){
   document.getElementById('fabcount').textContent=sel.length;
   document.getElementById('cartlist').innerHTML=sel.map((s,i)=> (i+1)+'. '+s.nome+' — '+s.prezzo).join('<br>');
   document.getElementById('cartbar').classList.toggle('show',sel.length>0);
+  var _vo=document.getElementById('fabVaiOrdine'), _ts=document.getElementById('fabTornaSu'); if(_vo) _vo.style.display = sel.length>0 ? '' : 'none'; if(_ts) _ts.style.display = sel.length>0 ? 'none' : '';
   document.querySelectorAll('.item').forEach(el=>{
     let n=nomePiatto(el); let btn=el.querySelector('.add');
     if(btn){ btn.classList.toggle('selected', sel.some(s=>s.nome===n)); btn.textContent= sel.some(s=>s.nome===n) ? '✓ Selezionato — tocca per togliere' : '+ Aggiungi — Solo'; }
@@ -334,8 +335,8 @@ function inviaWA(){
   let ora=document.getElementById('orarioArrivo').value;
   let persone=document.getElementById('numPersone').value;
   let note=document.getElementById('noteOrdine').value.trim();
-  if(!nome){alert('Inserisci il tuo nome');document.getElementById('nomeCliente').focus();return;}
-  if(!ora){alert('Inserisci l\'orario di arrivo');return;}
+  if(!nome){alert('Inserisci il tuo nome');var _cb=document.getElementById('cartbar'); if(_cb){ _cb.scrollIntoView({block:'start', behavior:'smooth'}); } setTimeout(function(){ document.getElementById('nomeCliente').focus(); }, 400); return;}
+  if(!ora){alert('Inserisci orario di arrivo');var _cb2=document.getElementById('cartbar'); if(_cb2){ _cb2.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
   let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE' : '🥡 ASPORTO';
   let righe = sel.map((s,i)=> (i+1)+'. '+s.nome+' — '+s.prezzo).join('\n');
   let link=creaLinkGestionale();
@@ -349,7 +350,7 @@ function filtra(){var q=document.getElementById('q').value.toLowerCase();documen
   function attiva(a, scrollNav){
     nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active')});
     a.classList.add('active');
-    if(scrollNav){ try{ a.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); }catch(e){} }
+    if(scrollNav){ try{ nav.scrollTo({left: a.offsetLeft - nav.clientWidth/2 + a.clientWidth/2, behavior:'smooth'}); }catch(e){ nav.scrollLeft = a.offsetLeft - nav.clientWidth/2 + a.clientWidth/2; } }
   }
   nav.querySelectorAll('a').forEach(function(a){
     a.addEventListener('click', function(){ attiva(a, true); });
@@ -364,7 +365,7 @@ function filtra(){var q=document.getElementById('q').value.toLowerCase();documen
     entries.forEach(function(en){
       if(en.isIntersecting){
         var hit = secs.find(function(x){ return x.s === en.target; });
-        if(hit) attiva(hit.a, true);
+        if(hit) attiva(hit.a, false);
       }
     });
   }, {rootMargin:'-160px 0px -60% 0px'});
