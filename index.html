@@ -17,7 +17,7 @@ header{position:sticky;top:0;z-index:20;background:#2713E7;border-bottom:3px sol
 .hours{max-width:900px;margin:8px auto 0;background:#111;color:#fff;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;text-align:center}
 .hours b{color:#FFD400}
 .search{max-width:900px;margin:10px auto 0}
-.search input{width:100%;padding:12px 14px;border:2px solid #FFD400;border-radius:12px;background:#fff;font-size:16px;outline:none;color:#111}
+.search input{width:100%;padding:12px 14px;border:2px solid #FFD400;border-radius:12px;background:#FFF3B0;font-size:16px;outline:none;color:#111}
 nav{max-width:900px;margin:10px auto 0;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:0 0 auto;text-decoration:none;color:#111;background:#FFD400;border:2px solid #111;padding:9px 13px;border-radius:999px;font-size:14px;font-weight:800}
@@ -49,6 +49,9 @@ section{margin-top:26px}
 .variant .vrow button.pat{background:#FFD400;color:#111;border:2px solid #111}
 .variant .vrow button.selected{background:#111;color:#FFD400}
 .variant small{display:block;color:#E8E0FF;font-size:12px;margin-top:6px;line-height:1.4}
+.variant-sel{width:100%;margin-top:8px;background:#FFD400;color:#111;border:2px solid #111;border-radius:10px;padding:11px 10px;font-weight:800;font-size:15px;cursor:pointer}.variant-sel option{background:#FFD400;color:#111}.nota-disp{display:block;color:#FFD400;font-size:12px;font-weight:800;margin-top:8px;line-height:1.4}
+.variant-sel:focus{outline:3px solid #FFD400}
+.variant .add{width:100%;margin-top:8px}
 
 .foot{margin-top:26px;background:#1E0FD6;border:3px solid #FFD400;border-radius:16px;padding:16px;color:#fff}
 .foot h3{margin:0 0 6px;color:#FFD400}.foot p{margin:4px 0;color:#fff;font-size:14px;line-height:1.5}.foot a{color:#FFD400}
@@ -64,7 +67,7 @@ section{margin-top:26px}
 .tipo button.on{background:#FFD400;color:#111;border:2px solid #111}
 .field{margin-bottom:9px}
 .field label{font-size:12px;font-weight:800;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;color:#fff}
-.field input,.field select{width:100%;padding:11px;border:2px solid #111;border-radius:10px;font-size:16px;background:#fff;color:#111}
+.field input,.field select{width:100%;padding:11px;border:2px solid #111;border-radius:10px;font-size:16px;background:#FFF3B0;color:#111}
 .row2{display:flex;gap:8px}.row2 .field{flex:1}
 
 .hidden{display:none!important}
@@ -80,18 +83,18 @@ section{margin-top:26px}
 </header>
 <main>
 
-<p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Solo</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.</p>
+<p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.</p>
 
 <section id="primi"><div class="sec-head"><h2 data-tr="sec_primi">Primi piatti</h2><span>Classici</span></div><div class="card">
-<div class="item"><div><b>Lasagne ragù o ai funghi</b></div><div class="price">8 €</div></div>
-<div class="item"><div><b>Pasta al ragù / pomodoro / pesto</b></div><div class="price">7 €</div></div>
+<div class="item"><div><b>Lasagne</b><small>Scegli le lasagne:</small><div class="variant"><select class="variant-sel" aria-label="Scegli le lasagne:"><option>ragù</option><option>ai funghi</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 €</div></div>
+<div class="item"><div><b>Pasta</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option>al ragù</option><option>al pomodoro</option><option>al pesto</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">7 €</div></div>
 <div class="item"><div><b>Pasta cacio e pepe</b><small>oppure Pasta alle verdure</small></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Pasta amatriciana</b><small>oppure Pasta carbonara</small></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Pasta salmone, philadelphia e zucchine</b></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Pasta tonno, olive, pomodoro crispy</b></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Pasta zucchine e speck</b></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Pasta gamberetti e zucchine</b></div><div class="price">9 €</div></div>
-<div class="item"><div><b>Gnocchi al ragù o pomodoro</b></div><div class="price">8 €</div></div>
+<div class="item"><div><b>Gnocchi</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option>al ragù</option><option>al pomodoro</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Gnocchi cacio e pepe</b></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Risotto con salsiccia</b></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Paccheri al ragù di seppia</b></div><div class="price">12 €</div></div>
@@ -102,14 +105,14 @@ section{margin-top:26px}
 <div class="item"><div><b>Pasta e fagioli</b></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Lasagne asparagi</b></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Zuppa toscana</b><small>oppure Zuppa cereali e legumi</small></div><div class="price">9 €</div></div>
-<div class="item"><div><b>Risotto radicchio / funghi / asparagi / zafferano</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Risotto</b><small>Scegli il risotto:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il risotto"><option>Radicchio</option><option>Funghi</option><option>Asparagi</option><option>Zafferano</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Melanzane parmigiana</b></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Gnocchi alla sorrentina</b></div><div class="price">9 €</div></div>
 </div></section>
 
 <section id="secondi"><div class="sec-head"><h2 data-tr="sec_secondi">Secondi piatti</h2><span>Con contorno</span></div><div class="card">
-<div class="item"><div><b>Secondo piatto con contorno</b><small>Petto di pollo, hamburger, cotoletta di pollo, alette di pollo, hamburger vegetale</small></div><div class="price">9 €</div></div>
-<div class="item"><div><b>Solo contorno</b><small>Patate fritte, patate arrosto, insalata mista, erbette, peperonata, piselli</small></div><div class="price">4,50 €</div></div>
+<div class="item"><div><b>Secondo</b><small>Scegli il secondo e il contorno:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il secondo"><option>Cotoletta</option><option>Hamburger</option><option>Petto di pollo</option><option>Alette di pollo</option><option>Hamburger vegetale</option></select><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate fritte</option><option>Patate arrosto</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiDoppiaVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Contorno</b><small>Scegli il contorno:</small><div class="variant"><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate fritte</option><option>Patate arrosto</option><option>Insalata mista</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">4,50 €</div></div>
 <div class="item"><div><b>Disponibilità</b><small>Chiedere al banco per disponibilità del giorno</small></div><div class="price">—</div></div>
 </div></section>
 
@@ -223,11 +226,11 @@ section{margin-top:26px}
 </div></section>
 
 <section id="bibite"><div class="sec-head"><h2 data-tr="sec_bibite">Bibite</h2><span>Bar</span></div><div class="card">
-<div class="item"><div><b>Lattine</b></div><div class="price">2,80 €</div></div>
+<div class="item"><div><b>Lattina</b><small>Scegli la lattina:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la lattina:"><option>Coca Cola</option><option>Coca Cola Zero</option><option>Fanta</option><option>Tonica</option><option>Lemonsoda</option><option>Thè pesca</option><option>Thè limone</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,80 €</div></div>
 <div class="item"><div><b>Aperitivi: Gingerino, Crodino, Campari</b></div><div class="price">2,80 €</div></div>
-<div class="item"><div><b>Spritz: Aperol, Campari, Select, Hugo</b></div><div class="price">3,80 €</div></div>
+<div class="item"><div><b>Spritz</b><small>Scegli lo spritz:</small><div class="variant"><select class="variant-sel" aria-label="Scegli lo spritz:"><option>Aperol</option><option>Campari</option><option>Select</option><option>Cynar</option><option>Hugo</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,80 €</div></div>
 <div class="item"><div><b>Prosecco calice DOCG</b></div><div class="price">2,80 €</div></div>
-<div class="item"><div><b>Vino bianco / rosso</b></div><div class="price">2,70 €</div></div>
+<div class="item"><div><b>Vino</b><small>Scegli il vino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il vino:"><option>Bianco</option><option>Rosso</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,70 €</div></div>
 <div class="item"><div><b>Spremuta di arancia</b></div><div class="price">4 €</div></div>
 <div class="item"><div><b>Succhi di frutta</b></div><div class="price">2,80 €</div></div>
 <div class="item"><div><b>Birra bottiglia: Ichnusa, Becks, Corona</b></div><div class="price">3,50 €</div></div>
@@ -258,9 +261,9 @@ section{margin-top:26px}
 </div></section>
 
 <section id="brioche"><div class="sec-head"><h2 data-tr="sec_brioche">Brioche</h2><span>Colazione</span></div><div class="card">
-<div class="item"><div><b>Brioche vuota / marmellata / crema / Nutella / pistacchio / frutti rossi / integrale / vegana</b></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Brioche</b><small>Scegli la farcitura:</small><div class="variant"><select class="variant-sel" aria-label="Farcitura brioche"><option>Vuota</option><option>Marmellata</option><option>Crema</option><option>Nutella</option><option>Pistacchio</option><option>Frutti rossi</option><option>Integrale</option><option>Vegana</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 €</div></div>
 <div class="item"><div><b>Treccia noci pecan e sciroppo d'acero</b></div><div class="price">1,60 €</div></div>
-<div class="item"><div><b>Krapfen crema o Nutella</b></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Krapfen</b><small>Scegli il ripieno:</small><div class="variant"><select class="variant-sel" aria-label="Ripieno krapfen"><option>Crema</option><option>Nutella</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 €</div></div>
 <div class="item"><div><b>Ciambella</b></div><div class="price">1,60 €</div></div>
 </div></section>
 
@@ -289,19 +292,39 @@ function aggiorna(){
   var _vo=document.getElementById('fabVaiOrdine'), _ts=document.getElementById('fabTornaSu'); if(_vo) _vo.style.display = sel.length>0 ? '' : 'none'; if(_ts) _ts.style.display = sel.length>0 ? 'none' : '';
   document.querySelectorAll('.item').forEach(el=>{
     let n=nomePiatto(el); let btn=el.querySelector('.add');
-    if(btn){ btn.classList.toggle('selected', sel.some(s=>s.nome===n)); btn.textContent= sel.some(s=>s.nome===n) ? '✓ Selezionato — tocca per togliere' : '+ Aggiungi — Solo'; }
+    if(btn && !el.querySelector('.variant-sel')){ btn.classList.toggle('selected', sel.some(s=>s.nome===n)); btn.textContent= sel.some(s=>s.nome===n) ? '✓ Aggiunto — tocca per togliere' : '+ Aggiungi'; }
   });
   // Aggiorna bottoni varianti
   document.querySelectorAll('.variant button').forEach(b=>{
     let key=b.dataset.key; b.classList.toggle('selected', sel.some(s=>s.nome===key));
-    if(b.classList.contains('pat')) b.textContent = sel.some(s=>s.nome===key) ? '✓ Con patatine — togli' : '🥡 + Patatine — '+b.dataset.price;
-    else b.textContent = sel.some(s=>s.nome===key) ? '✓ Solo — togli' : 'Solo — '+b.dataset.price;
+    if(b.classList.contains('pat')) b.textContent = sel.some(s=>s.nome===key) ? '✓ Aggiungi + Patatine — togli' : '🥡 Aggiungi + Patatine — '+(b.dataset.price || '');
+    else b.textContent = sel.some(s=>s.nome===key) ? '✓ Aggiungi — togli' : 'Aggiungi — '+(b.dataset.price || '');
   });
 }
 function toggleVariant(btn){
   let key=btn.dataset.key; let price=btn.dataset.price;
   let idx=sel.findIndex(s=>s.nome===key);
   if(idx>=0) sel.splice(idx,1); else sel.push({nome:key,prezzo:price});
+  aggiorna();
+}
+function aggiungiDoppiaVariante(btn){
+  var el = btn.closest('.item'); if(!el) return;
+  var sels = el.querySelectorAll('.variant-sel'); if(sels.length < 2) return;
+  var base = nomePiatto(el);
+  var nome = base + ' ' + sels[0].value + ' + ' + sels[1].value;
+  var prezzo = prezzoTesto(el);
+  var idx = sel.findIndex(function(x){ return x.nome === nome; });
+  if(idx >= 0) sel.splice(idx, 1); else sel.push({nome: nome, prezzo: prezzo});
+  aggiorna();
+}
+function aggiungiVariante(btn){
+  var el = btn.closest('.item'); if(!el) return;
+  var selBox = el.querySelector('.variant-sel'); if(!selBox) return;
+  var base = nomePiatto(el); var variante = selBox.value;
+  var nome = base + ' ' + variante;
+  var prezzo = prezzoTesto(el);
+  var idx = sel.findIndex(function(s){ return s.nome === nome; });
+  if(idx >= 0) sel.splice(idx, 1); else sel.push({nome: nome, prezzo: prezzo});
   aggiorna();
 }
 function toggle(el){
@@ -384,9 +407,10 @@ function filtra(){var q=document.getElementById('q').value.toLowerCase();documen
     io2.observe(svuotaBtn.closest('div') || svuotaBtn);
   }
 })();
-// Aggiungi bottoni a ogni piatto - gestione chiara Solo / + Patatine
+// Aggiungi bottoni a ogni piatto
 document.querySelectorAll('.item').forEach(el=>{
   if(el.querySelector('.add') || el.querySelector('.variant')) return;
+  if((el.querySelector('.price')||{}).textContent.trim() === '—') return; // riga informativa, non un piatto
   let left=el.querySelector('div');
   let pill=el.querySelector('.pill');
   let baseName=nomePiatto(el);
@@ -401,14 +425,14 @@ document.querySelectorAll('.item').forEach(el=>{
     let box=document.createElement('div'); box.className='variant';
     box.innerHTML='<div class="vtitle">Scegli la versione:</div><div class="vrow"></div><small>🥡 <b>Con patatine fritte</b> = stesso piatto + porzione di patate fritte.</small>';
     let row=box.querySelector('.vrow');
-    let b1=document.createElement('button'); b1.dataset.key=baseName; b1.dataset.price=basePrice; b1.textContent='Solo — '+basePrice; b1.onclick=()=>toggleVariant(b1);
-    let b2=document.createElement('button'); b2.className='pat'; b2.dataset.key=baseName+' + Patatine fritte'; b2.dataset.price=pPrice; b2.textContent='🥡 + Patatine — '+pPrice; b2.onclick=()=>toggleVariant(b2);
+    let b1=document.createElement('button'); b1.dataset.key=baseName; b1.dataset.price=basePrice; b1.textContent='Aggiungi — '+basePrice; b1.onclick=()=>toggleVariant(b1);
+    let b2=document.createElement('button'); b2.className='pat'; b2.dataset.key=baseName+' + Patatine fritte'; b2.dataset.price=pPrice; b2.textContent='🥡 Aggiungi + Patatine — '+pPrice; b2.onclick=()=>toggleVariant(b2);
     row.appendChild(b1); row.appendChild(b2);
     left.appendChild(box);
     // Aggiorna anche il prezzo in alto a destra per mostrare entrambi
-    let pr=el.querySelector('.price'); if(pr) pr.innerHTML='<span style="color:#fff;font-size:12px">Solo</span> <b>'+basePrice+'</b><br><span style="font-size:12px">+ Patatine '+pPrice+'</span>';
+    let pr=el.querySelector('.price'); if(pr) pr.innerHTML='<span style="color:#fff;font-size:12px">Aggiungi</span> <b>'+basePrice+'</b><br><span style="font-size:12px">+ Patatine '+pPrice+'</span>';
   } else {
-    let b=document.createElement('button'); b.className='add'; b.textContent='+ Aggiungi — Solo'; b.onclick=()=>toggle(el);
+    let b=document.createElement('button'); b.className='add'; b.textContent='+ Aggiungi'; b.onclick=()=>toggle(el);
     left.appendChild(b);
   }
 });
@@ -438,7 +462,7 @@ var TR_TESTI = {
           fr:'Touchez une catégorie en haut et allez directement au plat. Touchez <b style="color:#FFD400">+ Ajouter</b> sur les plats souhaités et envoyez-les ensemble sur WhatsApp.'},
   hero_vedi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →'},
   hero_ordina:{it:'Ordina su WhatsApp', en:'Order on WhatsApp', fr:'Commander sur WhatsApp'},
-  come_ord:{it:'✅ <b>Come ordinare:</b> 1) Scegli <b>Solo</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.',
+  come_ord:{it:'✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.',
            en:'✅ <b>How to order:</b> 1) Choose <b>Alone</b> or <b>+ Chips</b> &nbsp; 2) Choose Dine-in / Takeaway, name and time &nbsp; 3) Send on WhatsApp.',
            fr:'✅ <b>Comment commander :</b> 1) Choisissez <b>Seul</b> ou <b>+ Frites</b> &nbsp; 2) Choisissez Sur place / À emporter, nom et heure &nbsp; 3) Envoyez sur WhatsApp.'},
   cerca:{it:'Cerca... es. carbonara, salmone, toast, insalata', en:'Search... e.g. carbonara, salmon, toast, salad', fr:'Rechercher... ex. carbonara, saumon, toast, salade'},
