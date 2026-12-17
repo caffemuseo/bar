@@ -206,6 +206,7 @@ section{margin-top:26px}
 <div class="item"><div><b>Piadina alla Nutella</b></div><div class="price">4 €</div></div>
 <div class="item"><div><b>Crepe Nutella</b></div><div class="price">4 €</div></div>
 <div class="item"><div><b>Plumcake Nutella</b></div><div class="price">4 €</div></div>
+<div class="item"><div><b>Panino alla Nutella</b></div><div class="price">4 €</div></div>
 </div></section>
 
 <section id="club"><div class="sec-head"><h2 data-tr="sec_club">Club Sandwich</h2><span>Generosi</span></div><div class="card">
@@ -216,13 +217,13 @@ section{margin-top:26px}
 
 <section id="bibite"><div class="sec-head"><h2 data-tr="sec_bibite">Bibite</h2><span>Bar</span></div><div class="card">
 <div class="item"><div><b>Lattina</b><small>Scegli la lattina:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la lattina:"><option>Coca Cola</option><option>Coca Cola Zero</option><option>Fanta</option><option>Tonica</option><option>Lemonsoda</option><option>Thè pesca</option><option>Thè limone</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,80 €</div></div>
-<div class="item"><div><b>Aperitivi: Gingerino, Crodino, Campari</b></div><div class="price">2,80 €</div></div>
+<div class="item"><div><b>Aperitivi</b><small>Scegli l'aperitivo:</small><div class="variant"><select class="variant-sel" aria-label="Scegli l'aperitivo:"><option>Gingerino</option><option>Crodino</option><option>San Bitter</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,80 €</div></div>
 <div class="item"><div><b>Spritz</b><small>Scegli lo spritz:</small><div class="variant"><select class="variant-sel" aria-label="Scegli lo spritz:"><option>Aperol</option><option>Campari</option><option>Select</option><option>Cynar</option><option>Hugo</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,80 €</div></div>
 <div class="item"><div><b>Prosecco calice DOCG</b></div><div class="price">2,80 €</div></div>
 <div class="item"><div><b>Vino</b><small>Scegli il vino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il vino:"><option>Bianco</option><option>Rosso</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,70 €</div></div>
 <div class="item"><div><b>Spremuta di arancia</b></div><div class="price">4 €</div></div>
 <div class="item"><div><b>Succhi di frutta</b></div><div class="price">2,80 €</div></div>
-<div class="item"><div><b>Birra bottiglia: Ichnusa, Becks, Corona</b></div><div class="price">3,50 €</div></div>
+<div class="item"><div><b>Birra in bottiglia</b><small>Scegli la birra:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la birra:"><option>Becks</option><option>Peroni</option><option>Heineken</option><option>Leffe Rossa</option><option>Ichnusa</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,50 €</div></div>
 <div class="item"><div><b>Birra alla spina piccola</b></div><div class="price">3,50 €</div></div>
 <div class="item"><div><b>Birra alla spina media</b></div><div class="price">5 €</div></div>
 <div class="item"><div><b>Bottiglia acqua 1/2</b></div><div class="price">1,20 €</div></div>
@@ -230,18 +231,11 @@ section{margin-top:26px}
 </div></section>
 
 <section id="caffe"><div class="sec-head"><h2 data-tr="sec_caffe">Caffetteria</h2><span>Al banco</span></div><div class="card">
-<div class="item"><div><b>Caffè / Caffè macchiato</b></div><div class="price">1,30 €</div></div>
-<div class="item"><div><b>Caffè decaffeinato</b></div><div class="price">1,50 €</div></div>
-<div class="item"><div><b>Macchiatone</b></div><div class="price">1,60 €</div></div>
-<div class="item"><div><b>Macchiatone orzo / decaffeinato</b></div><div class="price">1,80 €</div></div>
-<div class="item"><div><b>Macchiatone ginseng</b></div><div class="price">1,90 €</div></div>
-<div class="item"><div><b>Cappuccino</b></div><div class="price">1,80 €</div></div>
-<div class="item"><div><b>Cappuccino decaffeinato / orzo</b></div><div class="price">2 €</div></div>
-<div class="item"><div><b>Cappuccino ginseng</b></div><div class="price">2,20 €</div></div>
+<div class="item"><div><b>Caffè</b><small>Scegli il caffè:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il caffè:"><option data-price="1,30 €">Caffè</option><option data-price="1,30 €">Caffè macchiato</option><option data-price="1,50 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,30 €</div></div>
+<div class="item"><div><b>Macchiatone</b><small>Scegli il macchiatone:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il macchiatone:"><option data-price="1,60 €">Macchiatone</option><option data-price="1,80 €">Orzo</option><option data-price="1,90 €">Ginseng</option><option data-price="1,80 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Cappuccino</b><small>Scegli il cappuccino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il cappuccino:"><option data-price="1,80 €">Cappuccino</option><option data-price="2 €">Orzo</option><option data-price="2,20 €">Ginseng</option><option data-price="2 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,80 €</div></div>
 <div class="item"><div><b>Latte macchiato</b></div><div class="price">2 €</div></div>
 <div class="item"><div><b>Americano</b></div><div class="price">1,50 €</div></div>
-<div class="item"><div><b>Orzo</b></div><div class="price">1,60 €</div></div>
-<div class="item"><div><b>Ginseng</b></div><div class="price">1,70 €</div></div>
 <div class="item"><div><b>Caffè corretto</b></div><div class="price">1,90 €</div></div>
 <div class="item"><div><b>Caffè shakerato</b></div><div class="price">3 €</div></div>
 <div class="item"><div><b>Cioccolata calda</b></div><div class="price">4 €</div></div>
@@ -250,10 +244,12 @@ section{margin-top:26px}
 </div></section>
 
 <section id="brioche"><div class="sec-head"><h2 data-tr="sec_brioche">Brioche</h2><span>Colazione</span></div><div class="card">
-<div class="item"><div><b>Brioche</b><small>Scegli la farcitura:</small><div class="variant"><select class="variant-sel" aria-label="Farcitura brioche"><option>Vuota</option><option>Marmellata</option><option>Crema</option><option>Nutella</option><option>Pistacchio</option><option>Frutti rossi</option><option>Integrale</option><option>Vegana</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 €</div></div>
-<div class="item"><div><b>Treccia noci pecan e sciroppo d'acero</b></div><div class="price">1,60 €</div></div>
-<div class="item"><div><b>Krapfen</b><small>Scegli il ripieno:</small><div class="variant"><select class="variant-sel" aria-label="Ripieno krapfen"><option>Crema</option><option>Nutella</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Brioche</b><small>Scegli la farcitura:</small><div class="variant"><select class="variant-sel" aria-label="Farcitura brioche"><option>Vuota</option><option>Marmellata</option><option>Crema</option><option>Nutella</option><option>Pistacchio</option><option>Frutti rossi</option><option>Integrale</option><option>Vegana</option><option>Treccia noci pecan</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Krapfen crema</b></div><div class="price">1,60 €</div></div>
 <div class="item"><div><b>Ciambella</b></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Muffin</b><small>Scegli il muffin:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il muffin:"><option>Cioccolato</option><option>Red Velvet</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3 €</div></div>
+<div class="item"><div><b>Tortino dal cuore caldo</b></div><div class="price">3 €</div></div>
+<div class="item"><div><b>Tortino</b><small>Scegli il tortino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il tortino:"><option>Mandorle</option><option>Riso</option><option>Mele</option><option>Strudel</option><option>Ricotta e cioccolato</option><option>Crostata cioccolato</option><option>Crostata marmellata</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3 €</div></div>
 </div></section>
 
 <div class="foot"><h3>Caffè Museo</h3><p><b>Orari:</b> Lun - Ven 6:00 - 15:30 • Sab 6:00 - 13:00 • Dom chiuso</p><p><b>Telefono / WhatsApp:</b> <a href="tel:+393479053477">347 905 3477</a></p><p>Per allergeni chiedi al banco. Prezzi e disponibilità possono variare in base alla giornata.</p><p><b>Allergeni:</b> consulta il libro allergeni in loco.</p></div>
@@ -261,6 +257,7 @@ section{margin-top:26px}
 <div id="cartbar" class="cartbar"><b id="cartcount">0 piatti selezionati</b><div id="cartlist" style="font-size:13px;margin-top:6px;line-height:1.5"></div>
 <div class="orderbox"><h4>📋 Il tuo ordine</h4>
 <div class="tipo"><button type="button" id="btnLocale" class="on" onclick="setTipo('locale')">🍽️ Mangio nel locale</button><button type="button" id="btnAsporto" onclick="setTipo('asporto')">🥡 Asporto</button></div>
+<div class="field" id="fieldPosto"><label>Dove mangi? *</label><div class="tipo"><button type="button" id="btnDentro" onclick="setPosto('dentro')">🏠 Dentro</button><button type="button" id="btnFuori" onclick="setPosto('fuori')">☀️ Fuori — plateatico</button></div></div>
 <div class="field"><label>Nome *</label><input id="nomeCliente" type="text" placeholder="Es. Marco" autocomplete="name"></div>
 <div class="row2"><div class="field"><label>Orario di arrivo *</label><input id="orarioArrivo" type="time" value="12:30"></div>
 <div class="field" id="fieldPersone"><label>N° persone *</label><select id="numPersone"><option value="1">1 persona</option><option value="2" selected>2 persone</option><option value="3">3 persone</option><option value="4">4 persone</option><option value="5">5 persone</option><option value="6">6 persone</option><option value="7">7 persone</option><option value="8">8 persone</option><option value="9">9 persone</option><option value="10">10+ persone</option></select></div></div>
@@ -333,14 +330,16 @@ function toggle(el){
   aggiorna();
 }
 let tipoOrdine='locale';
-function setTipo(tipo){tipoOrdine=tipo;document.getElementById('btnLocale').classList.toggle('on',tipo==='locale');document.getElementById('btnAsporto').classList.toggle('on',tipo==='asporto');document.getElementById('fieldPersone').style.display=tipo==='locale'?'block':'none';}
+var postoLocale='';
+function setPosto(p){postoLocale=p;document.getElementById('btnDentro').classList.toggle('on',p==='dentro');document.getElementById('btnFuori').classList.toggle('on',p==='fuori');}
+function setTipo(tipo){tipoOrdine=tipo;document.getElementById('btnLocale').classList.toggle('on',tipo==='locale');document.getElementById('btnAsporto').classList.toggle('on',tipo==='asporto');document.getElementById('fieldPersone').style.display=tipo==='locale'?'block':'none';document.getElementById('fieldPosto').style.display=tipo==='locale'?'block':'none';if(tipo!=='locale'){postoLocale='';document.getElementById('btnDentro').classList.remove('on');document.getElementById('btnFuori').classList.remove('on');}}
 function svuota(){sel=[];aggiorna();}
 function creaLinkGestionale(){
   let nome=document.getElementById('nomeCliente').value.trim();
   let ora=document.getElementById('orarioArrivo').value;
   let persone=document.getElementById('numPersone').value;
   let note=document.getElementById('noteOrdine').value.trim();
-  let dati={tipo:tipoOrdine,nome:nome,ora:ora,persone:tipoOrdine==='locale'?persone:'',note:note,piatti:sel,quando:new Date().toISOString()};
+  let dati={tipo:tipoOrdine,posto:tipoOrdine==='locale'?postoLocale:'',nome:nome,ora:ora,persone:tipoOrdine==='locale'?persone:'',note:note,piatti:sel,quando:new Date().toISOString()};
   // Base64 URL-safe, così il link sta in WhatsApp
   let json=JSON.stringify(dati);
   let b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -359,8 +358,9 @@ function inviaWA(){
   let persone=document.getElementById('numPersone').value;
   let note=document.getElementById('noteOrdine').value.trim();
   if(!nome){alert('Inserisci il tuo nome');var _cb=document.getElementById('cartbar'); if(_cb){ _cb.scrollIntoView({block:'start', behavior:'smooth'}); } setTimeout(function(){ document.getElementById('nomeCliente').focus(); }, 400); return;}
+  if(tipoOrdine==='locale' && !postoLocale){alert('Scegli se mangi dentro o fuori nel plateatico');var _cb3=document.getElementById('cartbar'); if(_cb3){ _cb3.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
   if(!ora){alert('Inserisci orario di arrivo');var _cb2=document.getElementById('cartbar'); if(_cb2){ _cb2.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
-  let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE' : '🥡 ASPORTO';
+  let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE — '+(postoLocale==='fuori' ? 'FUORI (PLATEATICO)' : 'DENTRO') : '🥡 ASPORTO';
   let righe = sel.map((s,i)=> (i+1)+'. '+s.nome+' — '+s.prezzo).join('\n');
   let link=creaLinkGestionale();
   let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\n👉 APRI NEL GESTIONALE (per il bar):\n'+link+'\n\nGrazie!';
