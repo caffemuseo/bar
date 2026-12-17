@@ -450,17 +450,33 @@ function filtra(){var q=document.getElementById('q').value.toLowerCase();documen
     io2.observe(svuotaBtn.closest('div') || svuotaBtn);
   }
 })();
-// Allergeni: numerini sulle righe (data-allergeni="1,3,7")
+// Allergeni: numerini sotto la riga. Se il piatto ha la tendina, i numeri sono QUELLI DELL'OPZIONE SCELTA
+// (es. Pasta al ragu' ha allergeni diversi dalla Pasta al pomodoro). Se l'opzione non ne ha, si usano quelli della riga.
+function allergeniSelezionati(el){
+  var sel = el.querySelector('select.variant-sel');
+  if(sel){
+    var o = sel.selectedOptions && sel.selectedOptions[0];
+    var a = o && o.getAttribute('data-allergeni');
+    if(a && a.trim()) return a.split(',').map(function(n){ return n.trim(); }).filter(Boolean);
+  }
+  var ra = el.getAttribute('data-allergeni');
+  if(ra && ra.trim()) return ra.split(',').map(function(n){ return n.trim(); }).filter(Boolean);
+  return [];
+}
 function mostraAllergeni(){
-  document.querySelectorAll('.item[data-allergeni]').forEach(function(el){
-    if(el.querySelector('.alg')) return;
-    var nums = el.getAttribute('data-allergeni').split(',').map(function(n){ return n.trim(); }).filter(Boolean);
-    if(!nums.length) return;
-    var span = document.createElement('a'); span.className = 'alg'; span.href = '#legenda';
+  document.querySelectorAll('.item').forEach(function(el){
+    var nums = allergeniSelezionati(el);
+    var span = el.querySelector('.alg');
+    if(!nums.length){ if(span) span.remove(); return; }
+    if(!span){
+      span = document.createElement('a'); span.className = 'alg'; span.href = '#legenda';
+      span.title = 'Tocca per vedere la legenda allergeni';
+      span.addEventListener('click', function(){ var d = document.getElementById('legenda'); if(d) d.open = true; });
+      var left = el.querySelector('div'); if(left) left.appendChild(span);
+    }
     span.title = 'Allergeni: ' + nums.join(', ') + ' — tocca per vedere la legenda';
-    span.addEventListener('click', function(){ var d = document.getElementById('legenda'); if(d) d.open = true; });
+    span.innerHTML = '';
     nums.forEach(function(n){ var i = document.createElement('i'); i.textContent = n; span.appendChild(i); });
-    var left = el.querySelector('div'); if(left) left.appendChild(span);
   });
 }
 mostraAllergeni();
@@ -524,6 +540,10 @@ function sistemaRigheTendine(){
     box.remove();
   });
 }
+// Quando cambi opzione (ragu' -> pomodoro) i numerini allergeni si aggiornano da soli
+document.querySelectorAll('select.variant-sel').forEach(function(s){
+  s.addEventListener('change', function(){ mostraAllergeni(); });
+});
 sistemaRigheTendine();
 </script>
 
