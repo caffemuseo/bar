@@ -40,14 +40,14 @@ section{margin-top:26px}
 .item small{color:#E8E0FF;font-size:13px;line-height:1.4;display:block;margin-top:2px}
 .price{font-weight:900;white-space:nowrap;font-size:15px;color:#FFD400;text-align:right}
 .pill{font-size:11px;background:#FFF3B0;color:#111;padding:3px 7px;border-radius:999px;font-weight:800;display:inline-block;margin-top:5px;border:1px solid #111}
-.add{margin-top:8px;border:2px solid #111;background:#FFD400;color:#111;font-weight:900;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
-.add.selected{background:#111;color:#FFD400}
+.add{margin-top:8px;border:2px solid #111;background:#FFE135;color:#111;font-weight:900;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.add.selected{background:#111;color:#FFE135}
 .variant{margin-top:10px;background:#1E0FD6;border:2px solid #FFD400;border-radius:12px;padding:10px}
 .variant .vtitle{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#FFD400}
 .variant .vrow{display:flex;gap:8px;margin-top:8px}
-.variant .vrow button{flex:1;border:2px solid #FFD400;border-radius:10px;padding:10px;font-weight:900;font-size:13px;cursor:pointer;background:#2713E7;color:#fff}
-.variant .vrow button.pat{background:#FFD400;color:#111;border:2px solid #111}
-.variant .vrow button.selected{background:#111;color:#FFD400}
+.variant .vrow button{flex:1;border:2px solid #111;border-radius:10px;padding:10px;font-weight:900;font-size:13px;cursor:pointer;background:#FFE135;color:#111}
+.variant .vrow button.pat{background:#FFE135;color:#111;border:2px solid #111}
+.variant .vrow button.selected{background:#111;color:#FFE135}
 .variant small{display:block;color:#E8E0FF;font-size:12px;margin-top:6px;line-height:1.4}
 .variant-sel{width:100%;margin-top:8px;background:#FFD400;color:#111;border:2px solid #111;border-radius:10px;padding:11px 10px;font-weight:800;font-size:15px;cursor:pointer}.variant-sel option{background:#FFD400;color:#111}.nota-disp{display:block;color:#FFD400;font-size:12px;font-weight:800;margin-top:8px;line-height:1.4}
 .variant-sel:focus{outline:3px solid #FFD400}
@@ -57,6 +57,7 @@ section{margin-top:26px}
 .foot h3{margin:0 0 6px;color:#FFD400}.foot p{margin:4px 0;color:#fff;font-size:14px;line-height:1.5}.foot a{color:#FFD400}
 .fab{transition:opacity .2s, transform .2s}.fab.fab-nascosto{opacity:0;pointer-events:none;transform:translateY(20px)}.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px;max-width:900px;margin:0 auto}
 .fab a,.fab button{flex:1;text-align:center;border:none;cursor:pointer}
+#fabTornaSu{background:#FFE135 !important;color:#111 !important;border:2px solid #111 !important}
 .fab a.btn-light,.fab button.btn-light{border:2px solid #FFD400}
 .cartbar{background:#111;color:#fff;border:2px solid #FFD400;border-radius:14px;padding:10px 12px;margin-bottom:8px;display:none;max-width:900px;margin-left:auto;margin-right:auto}
 .cartbar.show{display:block}
@@ -100,8 +101,8 @@ section{margin-top:26px}
 </div></section>
 
 <section id="secondi"><div class="sec-head"><h2 data-tr="sec_secondi">Secondi piatti</h2><span>Con contorno</span></div><div class="card">
-<div class="item"><div><b>Secondo</b><small>Scegli il secondo e il contorno:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il secondo"><option>Cotoletta</option><option>Hamburger</option><option>Petto di pollo</option><option>Alette di pollo</option><option>Hamburger vegetale</option></select><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate fritte</option><option>Patate arrosto</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiDoppiaVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
-<div class="item"><div><b>Contorno</b><small>Scegli il contorno:</small><div class="variant"><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate fritte</option><option>Patate arrosto</option><option>Insalata mista</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">4,50 €</div></div>
+<div class="item"><div><b>Secondo</b><small>Scegli il secondo e il contorno:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il secondo"><option>Cotoletta</option><option>Hamburger</option><option>Petto di pollo</option><option>Alette di pollo</option><option>Hamburger vegetale</option></select><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><small class="nota-disp">Patatine: martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate fritte</option><option>Patate arrosto</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiDoppiaVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Contorno</b><small>Scegli il contorno:</small><div class="variant"><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><small class="nota-disp">Patatine: martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate fritte</option><option>Patate arrosto</option><option>Insalata mista</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">4,50 €</div></div>
 </div></section>
 
 <section id="riso"><div class="sec-head"><h2 data-tr="sec_riso">Riso & Cous Cous</h2><span>Freschi</span></div><div class="card">
@@ -118,7 +119,7 @@ section{margin-top:26px}
 <div class="item"><div><b>N. Cous cous pollo e verdure</b></div><div class="price">10 €</div></div>
 </div></section>
 
-<section id="toast"><div class="sec-head"><h2 data-tr="sec_toast">Toast</h2><span>+ patatine = versione P</span></div><div class="card">
+<section id="toast"><div class="sec-head"><h2 data-tr="sec_toast">Toast</h2><span>Versione P = + mezza porzione patatine</span></div><div class="card">
 <div class="item"><div><b>1. Classico prosciutto e formaggio</b></div><div class="price">4,50 € <span class="pill">1P 6,50 €</span></div></div>
 <div class="item"><div><b>2. Cotto, philadelphia, pomodoro, salsa rosa</b></div><div class="price">6 € <span class="pill">2P 8 €</span></div></div>
 <div class="item"><div><b>3. Formaggio e verdure grigliate</b></div><div class="price">6 € <span class="pill">3P 8 €</span></div></div>
@@ -421,7 +422,7 @@ document.querySelectorAll('.item').forEach(el=>{
     // Rimuovi pill vecchia, sostituisci con box varianti chiaro
     pill.remove();
     let box=document.createElement('div'); box.className='variant';
-    box.innerHTML='<div class="vtitle">Scegli la versione:</div><div class="vrow"></div><small>🥡 <b>Con patatine fritte</b> = stesso piatto + porzione di patate fritte.</small>';
+    box.innerHTML='<div class="vtitle">Scegli la versione:</div><div class="vrow"></div><small>🥡 <b>Con patatine</b> = stesso piatto + <b>mezza porzione</b> di patate. Patatine: <b>martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</b>.</small>';
     let row=box.querySelector('.vrow');
     let b1=document.createElement('button'); b1.dataset.key=baseName; b1.dataset.price=basePrice; b1.textContent='Aggiungi — '+basePrice; b1.onclick=()=>toggleVariant(b1);
     let b2=document.createElement('button'); b2.className='pat'; b2.dataset.key=baseName+' + Patatine fritte'; b2.dataset.price=pPrice; b2.textContent='🥡 Aggiungi + Patatine — '+pPrice; b2.onclick=()=>toggleVariant(b2);
