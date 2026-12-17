@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="it"><head>
+<html lang="it">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caffè Museo - Menu</title>
@@ -104,9 +105,9 @@ section{margin-top:26px}
 </head>
 <body>
 <header>
-<div class="top"><div class="logo">CAFFÈ MUSEO</div><label style="display:flex;align-items:center;gap:6px;color:#FFD400;font-size:12px;font-weight:900">🌐 LANGUAGE <select id="selLingua" onchange="cambiaLinguaVetrina(this.value)" style="background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:10px;padding:7px 8px;font-weight:900;font-size:13px;cursor:pointer"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option></select></label></div><div class="search"><input id="q" type="search" placeholder="Cerca... es. carbonara, salmone, toast, insalata" oninput="filtra()"></div>
+<div class="top"><div class="logo">CAFFÈ MUSEO</div><label style="display:flex;align-items:center;gap:6px;color:#FFD400;font-size:12px;font-weight:900">🌐 LANGUAGE <select id="selLingua" onchange="cambiaLinguaVetrina(this.value)" style="background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:10px;padding:7px 8px;font-weight:900;font-size:13px;cursor:pointer"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></label></div><div class="search"><input id="q" type="search" placeholder="Cerca... es. carbonara, salmone, toast, insalata" oninput="filtra()"></div>
 <nav id="catnav">
-<a data-tr="cat_primi" href="#primi" class="active">Primi</a><a data-tr="cat_secondi" href="#secondi">Secondi</a><a data-tr="cat_riso" href="#riso">Riso &amp; Cous Cous</a><a data-tr="cat_toast" href="#toast">Toast</a><a data-tr="cat_wrap" href="#wrap">Wrap</a><a data-tr="cat_piadine" href="#piadine">Piadine</a><a data-tr="cat_panini" href="#panini">Focacce &amp; Panini</a><a data-tr="cat_insalatone" href="#insalatone">Insalatone</a><a data-tr="cat_dolci" href="#dolci">Dolci Nutella</a><a data-tr="cat_club" href="#club">Club Sandwich</a><a data-tr="cat_bibite" href="#bibite">Bibite</a><a data-tr="cat_caffe" href="#caffe">Caffetteria</a><a data-tr="cat_brioche" href="#brioche">Brioche</a>
+<a data-tr="cat_primi" href="#primi" class="active">Primi</a><a data-tr="cat_secondi" href="#secondi">Secondi</a><a data-tr="cat_riso" href="#riso">Riso & Cous Cous</a><a data-tr="cat_toast" href="#toast">Toast</a><a data-tr="cat_wrap" href="#wrap">Wrap</a><a data-tr="cat_piadine" href="#piadine">Piadine</a><a data-tr="cat_panini" href="#panini">Focacce & Panini</a><a data-tr="cat_insalatone" href="#insalatone">Insalatone</a><a data-tr="cat_dolci" href="#dolci">Dolci Nutella</a><a data-tr="cat_club" href="#club">Club Sandwich</a><a data-tr="cat_bibite" href="#bibite">Bibite</a><a data-tr="cat_caffe" href="#caffe">Caffetteria</a><a data-tr="cat_brioche" href="#brioche">Brioche</a>
 </nav>
 </header>
 <main>
@@ -123,36 +124,36 @@ section{margin-top:26px}
 <p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.</p>
 
 <section id="primi"><div class="sec-head"><h2 data-tr="sec_primi">Primi Piatti</h2><span>Alcuni prodotti sono stagionali, chiedere per la disponibilità</span></div><div class="card">
-<div class="item"><div><b>Lasagne</b><small>Scegli le lasagne:</small><div class="variant"><select class="variant-sel" aria-label="Scegli le lasagne:"><option data-price="8 €" data-allergeni="1,3,6,7,9,12">Ragù</option><option data-price="8 €" data-allergeni="1,3,6,7,8,10,12">Ai Funghi</option><option data-price="8 €">Radicchio</option><option data-price="8 €">Asparagi</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 € </div></div>
-<div class="item"><div><b>Pasta</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option data-price="7 €">Al Ragù</option><option data-price="7 €">Al Pomodoro</option><option data-price="7 €">Al Pesto</option><option data-price="8 €">Cacio E Pepe</option><option data-price="8 €">Amatriciana</option><option data-price="8 €">Alle Verdure</option><option data-price="8 €">Carbonara</option><option data-price="8 €">E Fagioli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">7 € </div></div>
-<div class="item"><div><b>Pasta Salmone, Philadelphia E Zucchine</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>Pasta Tonno, Olive, Pomodoro Crispy</b></div><div class="price">8 € </div></div>
-<div class="item"><div><b>Pasta Zucchine E Speck</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>Pasta Gamberetti E Zucchine</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>Gnocchi</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option data-price="8 €">Al Ragù</option><option data-price="8 €">Al Pomodoro</option><option data-price="9 €">Cacio E Pepe</option><option data-price="9 €">Alla Sorrentina</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 € </div></div>
-<div class="item"><div><b>Risotto</b><small>Scegli il risotto:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il risotto"><option data-price="9 €">Radicchio</option><option data-price="9 €">Funghi</option><option data-price="9 €">Asparagi</option><option data-price="9 €">Zafferano</option><option data-price="8 €">Con Salsiccia</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">9 € </div></div>
-<div class="item"><div><b>Zuppa</b><small>Scegli la zuppa:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la zuppa"><option data-price="9 €">Toscana</option><option data-price="9 €">Cereali E Legumi</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">9 € </div></div>
-<div class="item"><div><b>Melanzane Parmigiana</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>Paccheri Al Ragù Di Seppia</b></div><div class="price">12 € </div></div>
+<div class="item"><div><b>Lasagne</b><small>Scegli le lasagne:</small><div class="variant"><select class="variant-sel" aria-label="Scegli le lasagne:"><option data-price="8 €">Ragù</option><option data-price="8 €">Ai Funghi</option><option data-price="8 €">Radicchio</option><option data-price="8 €">Asparagi</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 €</div></div>
+<div class="item"><div><b>Pasta</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option data-price="7 €">Al Ragù</option><option data-price="7 €">Al Pomodoro</option><option data-price="7 €">Al Pesto</option><option data-price="8 €">Cacio E Pepe</option><option data-price="8 €">Amatriciana</option><option data-price="8 €">Alle Verdure</option><option data-price="8 €">Carbonara</option><option data-price="8 €">E Fagioli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">7 €</div></div>
+<div class="item"><div><b>Pasta Salmone, Philadelphia E Zucchine</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Pasta Tonno, Olive, Pomodoro Crispy</b></div><div class="price">8 €</div></div>
+<div class="item"><div><b>Pasta Zucchine E Speck</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Pasta Gamberetti E Zucchine</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Gnocchi</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option data-price="8 €">Al Ragù</option><option data-price="8 €">Al Pomodoro</option><option data-price="9 €">Cacio E Pepe</option><option data-price="9 €">Alla Sorrentina</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 €</div></div>
+<div class="item"><div><b>Risotto</b><small>Scegli il risotto:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il risotto"><option data-price="9 €">Radicchio</option><option data-price="9 €">Funghi</option><option data-price="9 €">Asparagi</option><option data-price="9 €">Zafferano</option><option data-price="8 €">Con Salsiccia</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Zuppa</b><small>Scegli la zuppa:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la zuppa"><option data-price="9 €">Toscana</option><option data-price="9 €">Cereali E Legumi</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Melanzane Parmigiana</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Paccheri Al Ragù Di Seppia</b></div><div class="price">12 €</div></div>
 </div></section>
 
 <section id="secondi"><div class="sec-head"><h2 data-tr="sec_secondi">Secondi Piatti</h2><span>Con contorno</span></div><div class="card">
-<div class="item"><div><b>Secondo</b><small>Scegli il secondo e il contorno:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il secondo"><option>Cotoletta</option><option>Hamburger</option><option>Petto Di Pollo</option><option>Alette Di Pollo</option><option>Hamburger Vegetale</option></select><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><small class="nota-disp">Patatine: martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate Fritte</option><option>Patate Arrosto</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiDoppiaVariante(this)">+ Aggiungi</button></div></div><div class="price">9 € </div></div>
-<div class="item"><div><b>Contorno</b><small>Scegli il contorno:</small><div class="variant"><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><small class="nota-disp">Patatine: martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate Fritte</option><option>Patate Arrosto</option><option>Insalata Mista</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">4,50 € </div></div>
+<div class="item"><div><b>Secondo</b><small>Scegli il secondo e il contorno:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il secondo"><option>Cotoletta</option><option>Hamburger</option><option>Petto Di Pollo</option><option>Alette Di Pollo</option><option>Hamburger Vegetale</option></select><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><small class="nota-disp">Patatine: martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate Fritte</option><option>Patate Arrosto</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiDoppiaVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Contorno</b><small>Scegli il contorno:</small><div class="variant"><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><small class="nota-disp">Patatine: martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate Fritte</option><option>Patate Arrosto</option><option>Insalata Mista</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">4,50 €</div></div>
 </div></section>
 
-<section id="riso"><div class="sec-head"><h2 data-tr="sec_riso">Riso &amp; Cous Cous</h2><span>Freschi</span></div><div class="card">
-<div class="item"><div><b>A. Riso Piselli E Basilico</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>B. Riso Pollo, Mais, Pomodori</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>C. Riso Pollo, Mais, Olive</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>D. Riso Philadelphia, Salmone, Edamame</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>E. Riso Tonno, Avocado Crispy, Mandorle</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>F. Riso Pollo, Zucchine, Mais</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>G. Riso Nero Salmone, Edamame Crispy</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>H. Riso Nero Salmone, Zucchine, Pomodori</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>I. Riso Nero Zucchine, Pomodori, Grana Crispy, Olive</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>M. Cous Cous Verdure, Salmone O Pomodori</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>N. Cous Cous Pollo E Verdure</b></div><div class="price">10 € </div></div>
+<section id="riso"><div class="sec-head"><h2 data-tr="sec_riso">Riso & Cous Cous</h2><span>Freschi</span></div><div class="card">
+<div class="item"><div><b>A. Riso Piselli E Basilico</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>B. Riso Pollo, Mais, Pomodori</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>C. Riso Pollo, Mais, Olive</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>D. Riso Philadelphia, Salmone, Edamame</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>E. Riso Tonno, Avocado Crispy, Mandorle</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>F. Riso Pollo, Zucchine, Mais</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>G. Riso Nero Salmone, Edamame Crispy</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>H. Riso Nero Salmone, Zucchine, Pomodori</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>I. Riso Nero Zucchine, Pomodori, Grana Crispy, Olive</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>M. Cous Cous Verdure, Salmone O Pomodori</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>N. Cous Cous Pollo E Verdure</b></div><div class="price">10 €</div></div>
 </div></section>
 
 <section id="toast"><div class="sec-head"><h2 data-tr="sec_toast">Toast</h2><span>Versione P = + mezza porzione patatine</span></div><div class="card">
@@ -190,7 +191,7 @@ section{margin-top:26px}
 <div class="item"><div><b>19. Kebab, Formaggio, Insalata, Salsa Club</b></div><div class="price">8 € <span class="pill">19P 10 €</span></div></div>
 </div></section>
 
-<section id="panini"><div class="sec-head"><h2 data-tr="sec_panini">Focacce &amp; Panini</h2><span>Dal 20 al 37</span></div><div class="card">
+<section id="panini"><div class="sec-head"><h2 data-tr="sec_panini">Focacce & Panini</h2><span>Dal 20 al 37</span></div><div class="card">
 <div class="item"><div><b>20. Cotto, Robiola, Pomodoro, Salsa Basilico</b></div><div class="price">6 € <span class="pill">20P 8 €</span></div></div>
 <div class="item"><div><b>21. Cotto, Formaggio, Pomodoro, Insalata, Salsa Rosa</b></div><div class="price">6 € <span class="pill">21P 8 €</span></div></div>
 <div class="item"><div><b>22. Tacchino, Insalata, Pomodoro, Philadelphia</b></div><div class="price">6 € <span class="pill">22P 8 €</span></div></div>
@@ -212,37 +213,37 @@ section{margin-top:26px}
 </div></section>
 
 <section id="insalatone"><div class="sec-head"><h2 data-tr="sec_insalatone">Insalatone</h2><span>Fresche e complete</span></div><div class="card">
-<div class="item"><div><b>45. Ceci, Rucola, Pomodori, Grana, Mais</b></div><div class="price">8 € </div></div>
-<div class="item"><div><b>46. Ceci, Pollo, Pomodoro, Grana, Mais</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>47. Ceci, Avocado, Carote, Grana A Scaglie</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>48. Fagioli, Pomodoro, Tonno, Olive</b></div><div class="price">8 € </div></div>
-<div class="item"><div><b>50. Carote, Pomodoro, Olive, Semi, Salsa Yogurt</b></div><div class="price">8 € </div></div>
-<div class="item"><div><b>51. Rucola, Ricotta, Mais, Pomodori, Salsa Yogurt</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>52. Rucola, Pomodori, Tonno, Avocado, Crostini Di Pane</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>53. Pomodoro, Tonno, Uova, Capperi, Yogurt</b></div><div class="price">8 € </div></div>
-<div class="item"><div><b>54. Ricotta, Noci, Mele, Grana A Scaglie</b></div><div class="price">8 € </div></div>
-<div class="item"><div><b>55. Pomodoro, Mozzarella, Carote, Mais</b></div><div class="price">8 € </div></div>
-<div class="item"><div><b>56. Rucola, Kebab, Mais, Carote, Pomodoro</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>57. Carote, Pollo, Olive, Scaglie Di Grana</b></div><div class="price">9 € </div></div>
-<div class="item"><div><b>58. Caesar: Insalata, Pollo, Grana, Crostini, Salsa</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>59. Salmone, Avocado, Noci, Yogurt, Sesamo</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>60. Salmone, Ricotta, Noci, Sesamo</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>61. Pulled Pork, Pomodori, Mais, Olive</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>62. Pomodoro, Kebab, Olive, Crispy</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>63. Pollo, Philadelphia, Pomodori, Crispy</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>64. Pomodori, Avocado, Semi Di Zucca, Crispy, Yogurt</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>65. Mango, Pomodori, Carote, Noci, Cipolla Croccante</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>69. Avocado, Uova, Grana, Mandorle</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>70. Kebab, Mango, Pomodori, Crispy</b></div><div class="price">10 € </div></div>
-<div class="item"><div><b>71. Salmone, Ricotta, Noci, Sesamo</b></div><div class="price">10 € </div></div>
+<div class="item"><div><b>45. Ceci, Rucola, Pomodori, Grana, Mais</b></div><div class="price">8 €</div></div>
+<div class="item"><div><b>46. Ceci, Pollo, Pomodoro, Grana, Mais</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>47. Ceci, Avocado, Carote, Grana A Scaglie</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>48. Fagioli, Pomodoro, Tonno, Olive</b></div><div class="price">8 €</div></div>
+<div class="item"><div><b>50. Carote, Pomodoro, Olive, Semi, Salsa Yogurt</b></div><div class="price">8 €</div></div>
+<div class="item"><div><b>51. Rucola, Ricotta, Mais, Pomodori, Salsa Yogurt</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>52. Rucola, Pomodori, Tonno, Avocado, Crostini Di Pane</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>53. Pomodoro, Tonno, Uova, Capperi, Yogurt</b></div><div class="price">8 €</div></div>
+<div class="item"><div><b>54. Ricotta, Noci, Mele, Grana A Scaglie</b></div><div class="price">8 €</div></div>
+<div class="item"><div><b>55. Pomodoro, Mozzarella, Carote, Mais</b></div><div class="price">8 €</div></div>
+<div class="item"><div><b>56. Rucola, Kebab, Mais, Carote, Pomodoro</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>57. Carote, Pollo, Olive, Scaglie Di Grana</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>58. Caesar: Insalata, Pollo, Grana, Crostini, Salsa</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>59. Salmone, Avocado, Noci, Yogurt, Sesamo</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>60. Salmone, Ricotta, Noci, Sesamo</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>61. Pulled Pork, Pomodori, Mais, Olive</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>62. Pomodoro, Kebab, Olive, Crispy</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>63. Pollo, Philadelphia, Pomodori, Crispy</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>64. Pomodori, Avocado, Semi Di Zucca, Crispy, Yogurt</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>65. Mango, Pomodori, Carote, Noci, Cipolla Croccante</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>69. Avocado, Uova, Grana, Mandorle</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>70. Kebab, Mango, Pomodori, Crispy</b></div><div class="price">10 €</div></div>
+<div class="item"><div><b>71. Salmone, Ricotta, Noci, Sesamo</b></div><div class="price">10 €</div></div>
 </div></section>
 
 <section id="dolci"><div class="sec-head"><h2>Nutella Ready</h2><span>Dolci</span></div><div class="card">
-<div class="item"><div><b>Pancake Alla Nutella</b></div><div class="price">4 € </div></div>
-<div class="item"><div><b>Piadina Alla Nutella</b></div><div class="price">4 € </div></div>
-<div class="item"><div><b>Crepe Nutella</b></div><div class="price">4 € </div></div>
-<div class="item"><div><b>Plumcake Nutella</b></div><div class="price">4 € </div></div>
-<div class="item"><div><b>Panino Alla Nutella</b></div><div class="price">4 € </div></div>
+<div class="item"><div><b>Pancake Alla Nutella</b></div><div class="price">4 €</div></div>
+<div class="item"><div><b>Piadina Alla Nutella</b></div><div class="price">4 €</div></div>
+<div class="item"><div><b>Crepe Nutella</b></div><div class="price">4 €</div></div>
+<div class="item"><div><b>Plumcake Nutella</b></div><div class="price">4 €</div></div>
+<div class="item"><div><b>Panino Alla Nutella</b></div><div class="price">4 €</div></div>
 </div></section>
 
 <section id="club"><div class="sec-head"><h2 data-tr="sec_club">Club Sandwich</h2><span>Generosi</span></div><div class="card">
@@ -252,40 +253,40 @@ section{margin-top:26px}
 </div></section>
 
 <section id="bibite"><div class="sec-head"><h2 data-tr="sec_bibite">Bibite</h2><span>Bar</span></div><div class="card">
-<div class="item"><div><b>Lattina</b><small>Scegli la lattina:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la lattina:"><option>Coca Cola</option><option>Coca Cola Zero</option><option>Fanta</option><option>Tonica</option><option>Lemonsoda</option><option>Thè Pesca</option><option>Thè Limone</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,80 € </div></div>
-<div class="item"><div><b>Aperitivi</b><small>Scegli l'aperitivo:</small><div class="variant"><select class="variant-sel" aria-label="Scegli l'aperitivo:"><option>Gingerino</option><option>Crodino</option><option>San Bitter</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,80 € </div></div>
-<div class="item"><div><b>Spritz</b><small>Scegli lo spritz:</small><div class="variant"><select class="variant-sel" aria-label="Scegli lo spritz:"><option>Aperol</option><option>Campari</option><option>Select</option><option>Cynar</option><option>Hugo</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,80 € </div></div>
-<div class="item"><div><b>Prosecco Calice Docg</b></div><div class="price">2,80 € </div></div>
-<div class="item"><div><b>Vino</b><small>Scegli il vino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il vino:"><option>Bianco</option><option>Rosso</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,70 € </div></div>
-<div class="item"><div><b>Spremuta Di Arancia</b></div><div class="price">4 € </div></div>
-<div class="item"><div><b>Succhi Di Frutta</b></div><div class="price">2,80 € </div></div>
-<div class="item"><div><b>Birra In Bottiglia</b><small>Scegli la birra:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la birra:"><option>Becks</option><option>Peroni</option><option>Heineken</option><option>Leffe Rossa</option><option>Ichnusa</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,50 € </div></div>
-<div class="item"><div><b>Birra Alla Spina Piccola</b></div><div class="price">3,50 € </div></div>
-<div class="item"><div><b>Birra Alla Spina Media</b></div><div class="price">5 € </div></div>
-<div class="item"><div><b>Bottiglia Acqua 1/2</b></div><div class="price">1,20 € </div></div>
-<div class="item"><div><b>Acqua Menta</b></div><div class="price">2,50 € </div></div>
+<div class="item"><div><b>Lattina</b><small>Scegli la lattina:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la lattina:"><option>Coca Cola</option><option>Coca Cola Zero</option><option>Fanta</option><option>Tonica</option><option>Lemonsoda</option><option>Thè Pesca</option><option>Thè Limone</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,80 €</div></div>
+<div class="item"><div><b>Aperitivi</b><small>Scegli l'aperitivo:</small><div class="variant"><select class="variant-sel" aria-label="Scegli l'aperitivo:"><option>Gingerino</option><option>Crodino</option><option>San Bitter</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,80 €</div></div>
+<div class="item"><div><b>Spritz</b><small>Scegli lo spritz:</small><div class="variant"><select class="variant-sel" aria-label="Scegli lo spritz:"><option>Aperol</option><option>Campari</option><option>Select</option><option>Cynar</option><option>Hugo</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,80 €</div></div>
+<div class="item"><div><b>Prosecco Calice Docg</b></div><div class="price">2,80 €</div></div>
+<div class="item"><div><b>Vino</b><small>Scegli il vino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il vino:"><option>Bianco</option><option>Rosso</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,70 €</div></div>
+<div class="item"><div><b>Spremuta Di Arancia</b></div><div class="price">4 €</div></div>
+<div class="item"><div><b>Succhi Di Frutta</b></div><div class="price">2,80 €</div></div>
+<div class="item"><div><b>Birra In Bottiglia</b><small>Scegli la birra:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la birra:"><option>Becks</option><option>Peroni</option><option>Heineken</option><option>Leffe Rossa</option><option>Ichnusa</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,50 €</div></div>
+<div class="item"><div><b>Birra Alla Spina Piccola</b></div><div class="price">3,50 €</div></div>
+<div class="item"><div><b>Birra Alla Spina Media</b></div><div class="price">5 €</div></div>
+<div class="item"><div><b>Bottiglia Acqua 1/2</b></div><div class="price">1,20 €</div></div>
+<div class="item"><div><b>Acqua Menta</b></div><div class="price">2,50 €</div></div>
 </div></section>
 
 <section id="caffe"><div class="sec-head"><h2 data-tr="sec_caffe">Caffetteria</h2><span>Al banco</span></div><div class="card">
-<div class="item"><div><b>Caffè</b><small>Scegli il caffè:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il caffè:"><option data-price="1,30 €">Caffè</option><option data-price="1,30 €">Caffè Macchiato</option><option data-price="1,50 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,30 € </div></div>
-<div class="item"><div><b>Macchiatone</b><small>Scegli il macchiatone:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il macchiatone:"><option data-price="1,60 €">Macchiatone</option><option data-price="1,80 €">Orzo</option><option data-price="1,90 €">Ginseng</option><option data-price="1,80 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 € </div></div>
-<div class="item"><div><b>Cappuccino</b><small>Scegli il cappuccino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il cappuccino:"><option data-price="1,80 €">Cappuccino</option><option data-price="2 €">Orzo</option><option data-price="2,20 €">Ginseng</option><option data-price="2 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,80 € </div></div>
-<div class="item"><div><b>Latte Macchiato</b></div><div class="price">2 € </div></div>
-<div class="item"><div><b>Americano</b></div><div class="price">1,50 € </div></div>
-<div class="item"><div><b>Caffè Corretto</b></div><div class="price">1,90 € </div></div>
-<div class="item"><div><b>Caffè Shakerato</b></div><div class="price">3 € </div></div>
-<div class="item"><div><b>Cioccolata Calda</b></div><div class="price">4 € </div></div>
-<div class="item"><div><b>Thè / Tisane</b></div><div class="price">2,80 € </div></div>
-<div class="item"><div><b>Brullè Caldo Alle Mele E Spezie</b></div><div class="price">3 € </div></div>
+<div class="item"><div><b>Caffè</b><small>Scegli il caffè:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il caffè:"><option data-price="1,30 €">Caffè</option><option data-price="1,30 €">Caffè Macchiato</option><option data-price="1,50 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,30 €</div></div>
+<div class="item"><div><b>Macchiatone</b><small>Scegli il macchiatone:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il macchiatone:"><option data-price="1,60 €">Macchiatone</option><option data-price="1,80 €">Orzo</option><option data-price="1,90 €">Ginseng</option><option data-price="1,80 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Cappuccino</b><small>Scegli il cappuccino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il cappuccino:"><option data-price="1,80 €">Cappuccino</option><option data-price="2 €">Orzo</option><option data-price="2,20 €">Ginseng</option><option data-price="2 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,80 €</div></div>
+<div class="item"><div><b>Latte Macchiato</b></div><div class="price">2 €</div></div>
+<div class="item"><div><b>Americano</b></div><div class="price">1,50 €</div></div>
+<div class="item"><div><b>Caffè Corretto</b></div><div class="price">1,90 €</div></div>
+<div class="item"><div><b>Caffè Shakerato</b></div><div class="price">3 €</div></div>
+<div class="item"><div><b>Cioccolata Calda</b></div><div class="price">4 €</div></div>
+<div class="item"><div><b>Thè / Tisane</b></div><div class="price">2,80 €</div></div>
+<div class="item"><div><b>Brullè Caldo Alle Mele E Spezie</b></div><div class="price">3 €</div></div>
 </div></section>
 
 <section id="brioche"><div class="sec-head"><h2 data-tr="sec_brioche">Brioche</h2><span>Colazione</span></div><div class="card">
-<div class="item"><div><b>Brioche</b><small>Scegli la farcitura:</small><div class="variant"><select class="variant-sel" aria-label="Farcitura brioche"><option>Vuota</option><option>Marmellata</option><option>Crema</option><option>Nutella</option><option>Pistacchio</option><option>Frutti Rossi</option><option>Integrale</option><option>Vegana</option><option>Treccia Noci Pecan</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 € </div></div>
-<div class="item"><div><b>Krapfen Crema</b></div><div class="price">1,60 € </div></div>
-<div class="item"><div><b>Ciambella</b></div><div class="price">1,60 € </div></div>
-<div class="item"><div><b>Muffin</b><small>Scegli il muffin:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il muffin:"><option>Cioccolato</option><option>Red Velvet</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3 € </div></div>
-<div class="item"><div><b>Tortino Dal Cuore Caldo</b></div><div class="price">3 € </div></div>
-<div class="item"><div><b>Tortino</b><small>Scegli il tortino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il tortino:"><option>Mandorle</option><option>Riso</option><option>Mele</option><option>Strudel</option><option>Ricotta E Cioccolato</option><option>Crostata Cioccolato</option><option>Crostata Marmellata</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3 € </div></div>
+<div class="item"><div><b>Brioche</b><small>Scegli la farcitura:</small><div class="variant"><select class="variant-sel" aria-label="Farcitura brioche"><option>Vuota</option><option>Marmellata</option><option>Crema</option><option>Nutella</option><option>Pistacchio</option><option>Frutti Rossi</option><option>Integrale</option><option>Vegana</option><option>Treccia Noci Pecan</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Krapfen Crema</b></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Ciambella</b></div><div class="price">1,60 €</div></div>
+<div class="item"><div><b>Muffin</b><small>Scegli il muffin:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il muffin:"><option>Cioccolato</option><option>Red Velvet</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3 €</div></div>
+<div class="item"><div><b>Tortino Dal Cuore Caldo</b></div><div class="price">3 €</div></div>
+<div class="item"><div><b>Tortino</b><small>Scegli il tortino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il tortino:"><option>Mandorle</option><option>Riso</option><option>Mele</option><option>Strudel</option><option>Ricotta E Cioccolato</option><option>Crostata Cioccolato</option><option>Crostata Marmellata</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3 €</div></div>
 </div></section>
 
 <details class="legenda" id="legenda-fondo"><summary>⚠️ Allergeni — legenda numeri 1-14 (stessa di sopra)</summary><div class="leg-grid">
@@ -306,7 +307,7 @@ section{margin-top:26px}
 <div class="field" id="fieldPosto"><label>Dove mangi? *</label><div class="tipo"><button type="button" id="btnDentro" onclick="setPosto('dentro')">🏠 Dentro</button><button type="button" id="btnFuori" onclick="setPosto('fuori')">☀️ Fuori — plateatico</button></div></div>
 <div class="field"><label>Nome *</label><input id="nomeCliente" type="text" placeholder="Es. Marco" autocomplete="name"></div>
 <div class="row2"><div class="field"><label>Orario di arrivo *</label><input id="orarioArrivo" type="time" value="12:30"></div>
-<div class="field" id="fieldPersone"><label>N° persone *</label><select id="numPersone"><option value="1">1 Persona</option><option value="2" selected="">2 Persone</option><option value="3">3 Persone</option><option value="4">4 Persone</option><option value="5">5 Persone</option><option value="6">6 Persone</option><option value="7">7 Persone</option><option value="8">8 Persone</option><option value="9">9 Persone</option><option value="10">10+ Persone</option></select></div></div>
+<div class="field" id="fieldPersone"><label>N° persone *</label><select id="numPersone"><option value="1">1 Persona</option><option value="2" selected>2 Persone</option><option value="3">3 Persone</option><option value="4">4 Persone</option><option value="5">5 Persone</option><option value="6">6 Persone</option><option value="7">7 Persone</option><option value="8">8 Persone</option><option value="9">9 Persone</option><option value="10">10+ Persone</option></select></div></div>
 <div class="field"><label>Note (facoltative)</label><input id="noteOrdine" type="text" placeholder="Es. senza glutine, senza cipolla..."></div>
 </div>
 
@@ -571,269 +572,274 @@ sistemaRigheSingole();
 <script>
 /* ===== LINGUA VETRINA: IT / EN / FR ===== */
 var TR_VETRINA = {
-  alg_1:{en:'Gluten',fr:'Gluten'}, alg_2:{en:'Crustaceans',fr:'Crustacés'}, alg_3:{en:'Eggs',fr:'Œufs'}, alg_4:{en:'Fish',fr:'Poisson'},
-  alg_5:{en:'Peanuts',fr:'Arachides'}, alg_6:{en:'Soy',fr:'Soja'}, alg_7:{en:'Milk',fr:'Lait'}, alg_8:{en:'Tree nuts',fr:'Fruits à coque'},
-  alg_9:{en:'Celery',fr:'Céleri'}, alg_10:{en:'Mustard',fr:'Moutarde'}, alg_11:{en:'Sesame seeds',fr:'Graines de sésame'},
-  alg_12:{en:'Sulphur dioxide / Sulphites',fr:'Anhydride sulfureux / Sulfites'}, alg_13:{en:'Lupin',fr:'Lupin'}, alg_14:{en:'Molluscs',fr:'Mollusques'},
-  cat_primi:{en:'First courses',fr:'Plats principaux'}, cat_stagionali:{en:'Seasonal',fr:'De saison'},
-  cat_secondi:{en:'Main courses',fr:'Plats'}, cat_riso:{en:'Rice & Cous Cous',fr:'Riz & Couscous'},
-  cat_toast:{en:'Toast',fr:'Toast'}, cat_wrap:{en:'Wraps',fr:'Wraps'}, cat_piadine:{en:'Piadine',fr:'Piadine'},
-  cat_panini:{en:'Focaccia & Sandwiches',fr:'Focaccia & Sandwichs'}, cat_insalatone:{en:'Big salads',fr:'Grandes salades'},
-  cat_dolci:{en:'Nutella desserts',fr:'Desserts Nutella'}, cat_club:{en:'Club Sandwich',fr:'Club Sandwich'},
-  cat_bibite:{en:'Drinks',fr:'Boissons'}, cat_caffe:{en:'Coffee bar',fr:'Café'}, cat_brioche:{en:'Croissants',fr:'Brioches'},
-  sec_primi:{en:'First courses',fr:'Plats principaux'}, sec_stagionali:{en:'Seasonal',fr:'De saison'},
-  sec_secondi:{en:'Main courses',fr:'Plats'}, sec_riso:{en:'Rice & Cous Cous',fr:'Riz & Couscous'},
-  sec_toast:{en:'Toast',fr:'Toast'}, sec_wrap:{en:'Wraps',fr:'Wraps'}, sec_piadine:{en:'Piadine',fr:'Piadine'},
-  sec_panini:{en:'Focaccia & Sandwiches',fr:'Focaccia & Sandwichs'}, sec_insalatone:{en:'Big salads',fr:'Grandes salades'},
-  sec_dolci:{en:'Nutella desserts',fr:'Desserts Nutella'}, sec_club:{en:'Club Sandwich',fr:'Club Sandwich'},
-  sec_bibite:{en:'Drinks',fr:'Boissons'}, sec_caffe:{en:'Coffee bar',fr:'Café'}, sec_brioche:{en:'Croissants',fr:'Brioches'}
+  alg_1:{en:'Gluten',fr:'Gluten',de:'Gluten'}, alg_2:{en:'Crustaceans',fr:'Crustacés',de:'Krebstiere'}, alg_3:{en:'Eggs',fr:'Œufs',de:'Eier'}, alg_4:{en:'Fish',fr:'Poisson',de:'Fisch'},
+  alg_5:{en:'Peanuts',fr:'Arachides',de:'Erdnüsse'}, alg_6:{en:'Soy',fr:'Soja',de:'Soja'}, alg_7:{en:'Milk',fr:'Lait',de:'Milch'}, alg_8:{en:'Tree nuts',fr:'Fruits à coque',de:'Schalenfrüchte'},
+  alg_9:{en:'Celery',fr:'Céleri',de:'Sellerie'}, alg_10:{en:'Mustard',fr:'Moutarde',de:'Senf'}, alg_11:{en:'Sesame seeds',fr:'Graines de sésame',de:'Sesamsamen'},
+  alg_12:{en:'Sulphur dioxide / Sulphites',fr:'Anhydride sulfureux / Sulfites',de:'Schwefeldioxid / Sulfite'}, alg_13:{en:'Lupin',fr:'Lupin',de:'Lupinen'}, alg_14:{en:'Molluscs',fr:'Mollusques',de:'Weichtiere'},
+  cat_primi:{en:'First courses',fr:'Plats principaux',de:'Erste Gerichte'}, cat_stagionali:{en:'Seasonal',fr:'De saison',de:'Saisonale'},
+  cat_secondi:{en:'Main courses',fr:'Plats',de:'Hauptgerichte'}, cat_riso:{en:'Rice & Cous Cous',fr:'Riz & Couscous',de:'Reis & Couscous'},
+  cat_toast:{en:'Toast',fr:'Toast',de:'Toast'}, cat_wrap:{en:'Wraps',fr:'Wraps',de:'Wraps'}, cat_piadine:{en:'Piadine',fr:'Piadine',de:'Piadine'},
+  cat_panini:{en:'Focaccia & Sandwiches',fr:'Focaccia & Sandwichs',de:'Focaccia & Sandwiches'}, cat_insalatone:{en:'Big salads',fr:'Grandes salades',de:'Große Salate'},
+  cat_dolci:{en:'Nutella desserts',fr:'Desserts Nutella',de:'Nutella-Desserts'}, cat_club:{en:'Club Sandwich',fr:'Club Sandwich',de:'Club Sandwich'},
+  cat_bibite:{en:'Drinks',fr:'Boissons',de:'Getränke'}, cat_caffe:{en:'Coffee bar',fr:'Café',de:'Kaffee'}, cat_brioche:{en:'Croissants',fr:'Brioches',de:'Brioche'},
+  sec_primi:{en:'First courses',fr:'Plats principaux',de:'Erste Gerichte'}, sec_stagionali:{en:'Seasonal',fr:'De saison',de:'Saisonale Gerichte'},
+  sec_secondi:{en:'Main courses',fr:'Plats',de:'Hauptgerichte'}, sec_riso:{en:'Rice & Cous Cous',fr:'Riz & Couscous',de:'Reis & Couscous'},
+  sec_toast:{en:'Toast',fr:'Toast',de:'Toast'}, sec_wrap:{en:'Wraps',fr:'Wraps',de:'Wraps'}, sec_piadine:{en:'Piadine',fr:'Piadine',de:'Piadine'},
+  sec_panini:{en:'Focaccia & Sandwiches',fr:'Focaccia & Sandwichs',de:'Focaccia & Sandwiches'}, sec_insalatone:{en:'Big salads',fr:'Grandes salades',de:'Große Salate'},
+  sec_dolci:{en:'Nutella desserts',fr:'Desserts Nutella',de:'Nutella-Desserts'}, sec_club:{en:'Club Sandwich',fr:'Club Sandwich',de:'Club Sandwich'},
+  sec_bibite:{en:'Drinks',fr:'Boissons',de:'Getränke'}, sec_caffe:{en:'Coffee bar',fr:'Café',de:'Kaffee'}, sec_brioche:{en:'Croissants',fr:'Brioches',de:'Brioche'}
 };
 var TR_TESTI = {
-  hero_h1:{it:'Cosa mangi <em>oggi?</em>', en:'What will you <em>eat today?</em>', fr:'Que mangez-vous <em>aujourd\u2019hui ?</em>'},
+  hero_h1:{it:'Cosa mangi <em>oggi?</em>', en:'What will you <em>eat today?</em>', fr:'Que mangez-vous <em>aujourd\u2019hui ?</em>', de:'Was isst du <em>heute?</em>'},
   hero_p:{it:'Tocca una categoria in alto e vai subito al piatto. Tocca <b style="color:#FFD400">+ Aggiungi</b> sui piatti che vuoi e inviali tutti insieme su WhatsApp.',
           en:'Tap a category above and go straight to the dish. Tap <b style="color:#FFD400">+ Add</b> on the dishes you want and send them all together on WhatsApp.',
-          fr:'Touchez une catégorie en haut et allez directement au plat. Touchez <b style="color:#FFD400">+ Ajouter</b> sur les plats souhaités et envoyez-les ensemble sur WhatsApp.'},
-  hero_vedi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →'},
-  hero_ordina:{it:'Ordina su WhatsApp', en:'Order on WhatsApp', fr:'Commander sur WhatsApp'},
+          fr:'Touchez une catégorie en haut et allez directement au plat. Touchez <b style="color:#FFD400">+ Ajouter</b> sur les plats souhaités et envoyez-les ensemble sur WhatsApp.', de:'Tippe oben auf eine Kategorie und gehe direkt zum Gericht. Tippe auf <b style="color:#FFD400">+ Hinzufügen</b> bei den Gerichten, die du möchtest, und sende sie alle zusammen per WhatsApp.'},
+  hero_vedi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →', de:'Erste Gerichte ansehen →'},
+  hero_ordina:{it:'Ordina su WhatsApp', en:'Order on WhatsApp', fr:'Commander sur WhatsApp', de:'Per WhatsApp bestellen'},
   come_ord:{it:'✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.',
            en:'✅ <b>How to order:</b> 1) Choose <b>Alone</b> or <b>+ Chips</b> &nbsp; 2) Choose Dine-in / Takeaway, name and time &nbsp; 3) Send on WhatsApp.',
-           fr:'✅ <b>Comment commander :</b> 1) Choisissez <b>Seul</b> ou <b>+ Frites</b> &nbsp; 2) Choisissez Sur place / À emporter, nom et heure &nbsp; 3) Envoyez sur WhatsApp.'},
-  cerca:{it:'Cerca... es. carbonara, salmone, toast, insalata', en:'Search... e.g. carbonara, salmon, toast, salad', fr:'Rechercher... ex. carbonara, saumon, toast, salade'},
-  ordine_h4:{it:'📋 Il tuo ordine', en:'📋 Your order', fr:'📋 Votre commande'},
-  locale:{it:'🍽️ Mangio nel locale', en:'🍽️ Dine in', fr:'🍽️ Sur place'},
-  asporto:{it:'🥡 Asporto', en:'🥡 Takeaway', fr:'🥡 À emporter'},
-  nome:{it:'Nome *', en:'Name *', fr:'Nom *'},
-  nome_ph:{it:'Es. Marco', en:'E.g. Marco', fr:'Ex. Marco'},
-  ora:{it:'Orario di arrivo *', en:'Arrival time *', fr:'Heure d\u2019arrivée *'},
-  persone:{it:'N° persone *', en:'No. of people *', fr:'Nb de personnes *'},
-  note:{it:'Note (facoltative)', en:'Notes (optional)', fr:'Notes (facultatives)'},
-  note_ph:{it:'Es. senza glutine, senza cipolla...', en:'E.g. gluten-free, no onion...', fr:'Ex. sans gluten, sans oignon...'},
-  svuota:{it:'Svuota', en:'Clear', fr:'Effacer'},
-  invia:{it:'📲 Invia su WhatsApp', en:'📲 Send on WhatsApp', fr:'📲 Envoyer sur WhatsApp'},
-  vai_ordine:{it:'Vai al modulo ordine', en:'Go to order form', fr:'Aller au formulaire'},
-  torna_su:{it:'↑ Torna su', en:'↑ Back to top', fr:'↑ Retour en haut'},
-  vedi_primi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →'}
+           fr:'✅ <b>Comment commander :</b> 1) Choisissez <b>Seul</b> ou <b>+ Frites</b> &nbsp; 2) Choisissez Sur place / À emporter, nom et heure &nbsp; 3) Envoyez sur WhatsApp.', de:'✅ <b>So bestellst du:</b> 1) Wähle <b>Allein</b> oder <b>+ Pommes</b> &nbsp; 2) Wähle Im Lokal / Zum Mitnehmen, Name und Uhrzeit &nbsp; 3) Sende per WhatsApp.'},
+  cerca:{it:'Cerca... es. carbonara, salmone, toast, insalata', en:'Search... e.g. carbonara, salmon, toast, salad', fr:'Rechercher... ex. carbonara, saumon, toast, salade', de:'Suchen... z. B. Carbonara, Lachs, Toast, Salat'},
+  ordine_h4:{it:'📋 Il tuo ordine', en:'📋 Your order', fr:'📋 Votre commande', de:'📋 Deine Bestellung'},
+  locale:{it:'🍽️ Mangio nel locale', en:'🍽️ Dine in', fr:'🍽️ Sur place', de:'🍽️ Im Lokal essen'},
+  asporto:{it:'🥡 Asporto', en:'🥡 Takeaway', fr:'🥡 À emporter', de:'🥡 Zum Mitnehmen'},
+  nome:{it:'Nome *', en:'Name *', fr:'Nom *', de:'Name *'},
+  nome_ph:{it:'Es. Marco', en:'E.g. Marco', fr:'Ex. Marco', de:'Z. B. Marco'},
+  ora:{it:'Orario di arrivo *', en:'Arrival time *', fr:'Heure d\u2019arrivée *', de:'Ankunftszeit *'},
+  persone:{it:'N° persone *', en:'No. of people *', fr:'Nb de personnes *', de:'Anzahl Personen *'},
+  note:{it:'Note (facoltative)', en:'Notes (optional)', fr:'Notes (facultatives)', de:'Anmerkungen (optional)'},
+  note_ph:{it:'Es. senza glutine, senza cipolla...', en:'E.g. gluten-free, no onion...', fr:'Ex. sans gluten, sans oignon...', de:'Z. B. glutenfrei, ohne Zwiebel...'},
+  svuota:{it:'Svuota', en:'Clear', fr:'Effacer', de:'Leeren'},
+  invia:{it:'📲 Invia su WhatsApp', en:'📲 Send on WhatsApp', fr:'📲 Envoyer sur WhatsApp', de:'📲 Per WhatsApp senden'},
+  vai_ordine:{it:'Vai al modulo ordine', en:'Go to order form', fr:'Aller au formulaire', de:'Zum Bestellformular'},
+  torna_su:{it:'↑ Torna su', en:'↑ Back to top', fr:'↑ Retour en haut', de:'↑ Nach oben'},
+  vedi_primi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →', de:'Erste Gerichte ansehen →'},
+  legenda_sum:{it:'⚠️ Allergeni — tocca per vedere a cosa corrispondono i numeri 1-14', en:'⚠️ Allergens — tap to see what numbers 1-14 mean', fr:'⚠️ Allergènes — touchez pour voir à quoi correspondent les numéros 1-14', de:'⚠️ Allergene — tippen, um zu sehen, was die Zahlen 1-14 bedeuten'},
+  legenda_sum2:{it:'⚠️ Allergeni — legenda numeri 1-14 (stessa di sopra)', en:'⚠️ Allergens — legend for numbers 1-14 (same as above)', fr:'⚠️ Allergènes — légende des numéros 1-14 (même que ci-dessus)', de:'⚠️ Allergene — Legende der Zahlen 1-14 (wie oben)'},
+  legenda_nota:{it:'👆 Tocca un numerino su un piatto per tornare qui e vedere cosa significa. Su ogni riga trovi i numeri degli allergeni presenti. Se su una riga non ci sono numeri, chiedi al banco. Per il libro allergeni completo chiedi al banco.', en:'👆 Tap a number on a dish to come back here and see what it means. Each row shows the allergens present. If a row has no numbers, ask at the counter. For the full allergen book, ask at the counter.', fr:'👆 Touchez un numéro sur un plat pour revenir ici et voir ce qu\u2019il signifie. Chaque ligne indique les allergènes présents. Si une ligne n\u2019a pas de numéros, demandez au comptoir. Pour le livre des allergènes complet, demandez au comptoir.', de:'👆 Tippe auf eine Zahl bei einem Gericht, um hierher zurückzukommen und zu sehen, was sie bedeutet. Jede Zeile zeigt die vorhandenen Allergene. Wenn eine Zeile keine Zahlen hat, frage an der Theke. Für das vollständige Allergiebuch frage an der Theke.'},
+  legenda_nota2:{it:'Su ogni riga trovi i numeri degli allergeni presenti. Se su una riga non ci sono numeri, chiedi al banco. Per il libro allergeni completo chiedi al banco.', en:'Each row shows the allergens present. If a row has no numbers, ask at the counter. For the full allergen book, ask at the counter.', fr:'Chaque ligne indique les allergènes présents. Si une ligne n\u2019a pas de numéros, demandez au comptoir. Pour le livre des allergènes complet, demandez au comptoir.', de:'Jede Zeile zeigt die vorhandenen Allergene. Wenn eine Zeile keine Zahlen hat, frage an der Theke. Für das vollständige Allergiebuch frage an der Theke.'}
+
 };
 
 /* Traduzione nomi piatti e opzioni: in vetrina si traduce, nell'ordine resta italiano */
 var TR_NOMI = [
-{it:"Glutine",en:"Gluten",fr:"Gluten"},
-{it:"Crostacei",en:"Crustaceans",fr:"Crustacés"},
-{it:"Uova",en:"Eggs",fr:"Œufs"},
-{it:"Pesce",en:"Fish",fr:"Poisson"},
-{it:"Arachidi",en:"Peanuts",fr:"Arachides"},
-{it:"Soia",en:"Soy",fr:"Soja"},
-{it:"Latte",en:"Milk",fr:"Lait"},
-{it:"Frutta A Guscio",en:"Nuts",fr:"Fruits À Coque"},
-{it:"Sedano",en:"Celery",fr:"Céleri"},
-{it:"Senape",en:"Mustard",fr:"Moutarde"},
-{it:"Semi Di Sesamo",en:"Sesame Seeds",fr:"Graines De Sésame"},
-{it:"Anidride Solforosa / Solfiti",en:"Sulphur Dioxide / Sulphites",fr:"Anhydride Sulfureux / Sulfites"},
-{it:"Lupini",en:"Lupin",fr:"Lupins"},
-{it:"Molluschi",en:"Molluscs",fr:"Mollusques"},{it:"Prosciutto Crudo",en:"Raw Ham",fr:"Jambon Cru"},
-{it:"Prosciutto Cotto",en:"Cooked Ham",fr:"Jambon Cuit"},
-{it:"Salsa Rosa",en:"Pink Sauce",fr:"Sauce Rose"},
-{it:"Salsa Club",en:"Club Sauce",fr:"Sauce Club"},
-{it:"Salsa Yogurt",en:"Yoghurt Sauce",fr:"Sauce Yaourt"},
-{it:"Salsa Basilico",en:"Basil Sauce",fr:"Sauce Basilic"},
-{it:"Verdure Grigliate",en:"Grilled Vegetables",fr:"Légumes Grillés"},
-{it:"Patate Fritte",en:"Chips",fr:"Frites"},
-{it:"Patate Arrosto",en:"Roast Potatoes",fr:"Pommes Au Four"},
-{it:"Crostini Di Pane",en:"Bread Croutons",fr:"Croûtons De Pain"},
-{it:"Semi Di Zucca",en:"Pumpkin Seeds",fr:"Graines De Courge"},
-{it:"Cipolla Croccante",en:"Crispy Onion",fr:"Oignon Croustillant"},
-{it:"Crispy Onion",en:"Crispy Onion",fr:"Oignon Croustillant"},
-{it:"Scaglie Di Grana",en:"Grana Shavings",fr:"Copeaux De Grana"},
-{it:"Grana A Scaglie",en:"Grana Shavings",fr:"Copeaux De Grana"},
-{it:"Spremuta Di Arancia",en:"Freshly Squeezed Orange Juice",fr:"Jus D'Orange Pressé"},
-{it:"Succhi Di Frutta",en:"Fruit Juices",fr:"Jus De Fruits"},
-{it:"Brullè Caldo Alle Mele E Spezie",en:"Hot Spiced Apple Brullè",fr:"Brullè Chaud Aux Pommes Et Épices"},
-{it:"Tortino Dal Cuore Caldo",en:"Molten Centre Cake",fr:"Fondant Au Cœur Coulant"},
-{it:"Panino Alla Nutella",en:"Nutella Sandwich",fr:"Sandwich Au Nutella"},
-{it:"Pancake Alla Nutella",en:"Nutella Pancakes",fr:"Pancakes Au Nutella"},
-{it:"Piadina Alla Nutella",en:"Nutella Piadina",fr:"Piadina Au Nutella"},
-{it:"Plumcake Nutella",en:"Nutella Plum Cake",fr:"Cake Au Nutella"},
-{it:"Caffè Shakerato",en:"Shaken Espresso",fr:"Espresso Secoué"},
-{it:"Caffè Corretto",en:"Espresso With A Dash Of Liqueur",fr:"Espresso Corretto"},
-{it:"Caffè Macchiato",en:"Espresso Macchiato",fr:"Espresso Macchiato"},
-{it:"Latte Macchiato",en:"Latte Macchiato",fr:"Latte Macchiato"},
-{it:"Cioccolata Calda",en:"Hot Chocolate",fr:"Chocolat Chaud"},
-{it:"Melanzane Parmigiana",en:"Aubergine Parmigiana",fr:"Aubergines À La Parmigiana"},
-{it:"Paccheri Al Ragù Di Seppia",en:"Paccheri With Cuttlefish Ragù",fr:"Paccheri À La Sauce De Seiche"},
-{it:"Birra In Bottiglia",en:"Bottled Beer",fr:"Bière En Bouteille"},
-{it:"Birra Alla Spina Piccola",en:"Small Draught Beer",fr:"Petite Bière Pression"},
-{it:"Birra Alla Spina Media",en:"Medium Draught Beer",fr:"Bière Pression Moyenne"},
-{it:"Bottiglia Acqua 1/2",en:"1/2 Bottle Of Water",fr:"1/2 Bouteille D'Eau"},
-{it:"Acqua Menta",en:"Mint Water",fr:"Eau À La Menthe"},
-{it:"Prosecco Calice Docg",en:"Glass Of Prosecco DOCG",fr:"Verre De Prosecco DOCG"},
-{it:"Thè / Tisane",en:"Tea / Herbal Teas",fr:"Thé / Tisanes"},
-{it:"Thè Pesca",en:"Peach Tea",fr:"Thé À La Pêche"},
-{it:"Thè Limone",en:"Lemon Tea",fr:"Thé Au Citron"},
-{it:"Crostata Cioccolato",en:"Chocolate Tart",fr:"Tarte Au Chocolat"},
-{it:"Crostata Marmellata",en:"Jam Tart",fr:"Tarte À La Confiture"},
-{it:"Ricotta E Cioccolato",en:"Ricotta And Chocolate",fr:"Ricotta Et Chocolat"},
-{it:"Treccia Noci Pecan",en:"Pecan Nut Braid",fr:"Tresse Aux Noix De Pécan"},
-{it:"Cereali E Legumi",en:"Cereals And Pulses",fr:"Céréales Et Légumineuses"},
-{it:"Insalata Mista",en:"Mixed Salad",fr:"Salade Mixte"},
-{it:"Hamburger Vegetale",en:"Veggie Burger",fr:"Burger Végétal"},
-{it:"Petto Di Pollo",en:"Chicken Breast",fr:"Blanc De Poulet"},
-{it:"Alette Di Pollo",en:"Chicken Wings",fr:"Ailes De Poulet"},
-{it:"Burrito Di Pollo",en:"Chicken Burrito",fr:"Burrito Au Poulet"},
-{it:"Pulled Pork",en:"Pulled Pork",fr:"Pulled Pork"},
-{it:"Hot Dog Wurstel",en:"Hot Dog",fr:"Hot Dog"},
-{it:"Alla Sorrentina",en:"Sorrentina Style",fr:"À La Sorrentina"},
-{it:"Cacio E Pepe",en:"Cheese And Pepper",fr:"Fromage Et Poivre"},
-{it:"Con Salsiccia",en:"With Sausage",fr:"À La Saucisse"},
-{it:"E Fagioli",en:"And Beans",fr:"Et Haricots"},
-{it:"Alle Verdure",en:"With Vegetables",fr:"Aux Légumes"},
-{it:"Al Ragù",en:"With Meat Sauce",fr:"Sauce Bolognaise"},
-{it:"Al Pesto",en:"With Pesto",fr:"Au Pesto"},
-{it:"Al Pomodoro",en:"With Tomato",fr:"À La Tomate"},
-{it:"Ai Funghi",en:"With Mushrooms",fr:"Aux Champignons"},
-{it:"Alla Nutella",en:"With Nutella",fr:"Au Nutella"},
-{it:"Al Ragù Di Seppia",en:"With Cuttlefish Ragù",fr:"À La Sauce De Seiche"},
-{it:"Formaggio",en:"Cheese",fr:"Fromage"},
-{it:"Philadelphia",en:"Philadelphia",fr:"Philadelphia"},
-{it:"Zucchine",en:"Courgettes",fr:"Courgettes"},
-{it:"Melanzane",en:"Aubergines",fr:"Aubergines"},
-{it:"Pomodori",en:"Tomatoes",fr:"Tomates"},
-{it:"Pomodoro",en:"Tomato",fr:"Tomate"},
-{it:"Insalata",en:"Salad",fr:"Salade"},
-{it:"Lattuga",en:"Lettuce",fr:"Laitue"},
-{it:"Salmone",en:"Salmon",fr:"Saumon"},
-{it:"Tonno",en:"Tuna",fr:"Thon"},
-{it:"Pollo",en:"Chicken",fr:"Poulet"},
-{it:"Tacchino",en:"Turkey",fr:"Dinde"},
-{it:"Cotoletta",en:"Breaded Cutlet",fr:"Escalope Panée"},
-{it:"Wurstel",en:"Frankfurter",fr:"Saucisse"},
-{it:"Bacon",en:"Bacon",fr:"Bacon"},
-{it:"Kebab",en:"Kebab",fr:"Kebab"},
-{it:"Avocado",en:"Avocado",fr:"Avocat"},
-{it:"Mango",en:"Mango",fr:"Mangue"},
-{it:"Mele",en:"Apples",fr:"Pommes"},
-{it:"Noci",en:"Walnuts",fr:"Noix"},
-{it:"Mandorle",en:"Almonds",fr:"Amandes"},
-{it:"Carote",en:"Carrots",fr:"Carottes"},
-{it:"Olive",en:"Olives",fr:"Olives"},
-{it:"Mais",en:"Sweetcorn",fr:"Maïs"},
-{it:"Riso",en:"Rice",fr:"Riz"},
-{it:"Ceci",en:"Chickpeas",fr:"Pois Chiches"},
-{it:"Fagioli",en:"Beans",fr:"Haricots"},
-{it:"Rucola",en:"Rocket",fr:"Roquette"},
-{it:"Grana",en:"Grana",fr:"Grana"},
-{it:"Frittata",en:"Omelette",fr:"Omelette"},
-{it:"Frittatina",en:"Small Omelette",fr:"Petite Omelette"},
-{it:"Robiola",en:"Robiola",fr:"Robiola"},
-{it:"Ricotta",en:"Ricotta",fr:"Ricotta"},
-{it:"Mozzarella",en:"Mozzarella",fr:"Mozzarella"},
-{it:"Capperi",en:"Capers",fr:"Câpres"},
-{it:"Uova",en:"Eggs",fr:"Œufs"},
-{it:"Crostini",en:"Croutons",fr:"Croûtons"},
-{it:"Erbette",en:"Cooked Greens",fr:"Herbes Cuites"},
-{it:"Peperonata",en:"Pepper Stew",fr:"Poêlée De Poivrons"},
-{it:"Piselli",en:"Peas",fr:"Petits Pois"},
-{it:"Basilico",en:"Basil",fr:"Basilic"},
-{it:"Edamame",en:"Edamame",fr:"Edamame"},
-{it:"Cous Cous",en:"Couscous",fr:"Couscous"},
-{it:"Funghi",en:"Mushrooms",fr:"Champignons"},
-{it:"Asparagi",en:"Asparagus",fr:"Asperges"},
-{it:"Radicchio",en:"Radicchio",fr:"Radicchio"},
-{it:"Zafferano",en:"Saffron",fr:"Safran"},
-{it:"Salsiccia",en:"Sausage",fr:"Saucisse"},
-{it:"Seppia",en:"Cuttlefish",fr:"Seiche"},
-{it:"Crudo",en:"Raw",fr:"Cru"},
-{it:"Cotto",en:"Cooked",fr:"Cuit"},
-{it:"Amatriciana",en:"Amatriciana",fr:"Amatriciana"},
-{it:"Carbonara",en:"Carbonara",fr:"Carbonara"},
-{it:"Ragù",en:"Meat Sauce",fr:"Bolognaise"},
-{it:"Sorrentina",en:"Sorrentina",fr:"Sorrentina"},
-{it:"Gamberetti",en:"Prawns",fr:"Crevettes"},
-{it:"Speck",en:"Speck",fr:"Speck"},
-{it:"Crispy",en:"Crispy",fr:"Croustillant"},
-{it:"Semi",en:"Seeds",fr:"Graines"},
-{it:"Sesamo",en:"Sesame",fr:"Sésame"},
-{it:"Yogurt",en:"Yoghurt",fr:"Yaourt"},
-{it:"Caesar",en:"Caesar",fr:"César"},
-{it:"Salsa",en:"Sauce",fr:"Sauce"},
-{it:"Verdure",en:"Vegetables",fr:"Légumes"},
-{it:"Secondo",en:"Main Course",fr:"Plat Principal"},
-{it:"Contorno",en:"Side Dish",fr:"Accompagnement"},
-{it:"Ciambella",en:"Ring Cake",fr:"Couronne"},
-{it:"Tortino",en:"Little Cake",fr:"Petit Gâteau"},
-{it:"Muffin",en:"Muffin",fr:"Muffin"},
-{it:"Brioche",en:"Brioche",fr:"Brioche"},
-{it:"Krapfen Crema",en:"Custard Doughnut",fr:"Beignet À La Crème"},
-{it:"Strudel",en:"Strudel",fr:"Strudel"},
-{it:"Riso Nero",en:"Black Rice",fr:"Riz Noir"},
-{it:"Vino",en:"Wine",fr:"Vin"},
-{it:"Bianco",en:"White",fr:"Blanc"},
-{it:"Rosso",en:"Red",fr:"Rouge"},
-{it:"Birra",en:"Beer",fr:"Bière"},
-{it:"Bottiglia",en:"Bottle",fr:"Bouteille"},
-{it:"Spina",en:"Draught",fr:"Pression"},
-{it:"Piccola",en:"Small",fr:"Petite"},
-{it:"Media",en:"Medium",fr:"Moyenne"},
-{it:"Acqua",en:"Water",fr:"Eau"},
-{it:"Menta",en:"Mint",fr:"Menthe"},
-{it:"Lattina",en:"Can",fr:"Canette"},
-{it:"Aperitivi",en:"Aperitifs",fr:"Apéritifs"},
-{it:"Spritz",en:"Spritz",fr:"Spritz"},
-{it:"Caffè",en:"Espresso",fr:"Espresso"},
-{it:"Macchiatone",en:"Large Macchiato",fr:"Grand Macchiato"},
-{it:"Cappuccino",en:"Cappuccino",fr:"Cappuccino"},
-{it:"Americano",en:"Americano",fr:"Americano"},
-{it:"Decaffeinato",en:"Decaf",fr:"Décaféiné"},
-{it:"Orzo",en:"Barley Coffee",fr:"Orge"},
-{it:"Ginseng",en:"Ginseng",fr:"Ginseng"},
-{it:"Vuota",en:"Plain",fr:"Nature"},
-{it:"Marmellata",en:"Jam",fr:"Confiture"},
-{it:"Crema",en:"Custard",fr:"Crème"},
-{it:"Pistacchio",en:"Pistachio",fr:"Pistache"},
-{it:"Frutti Rossi",en:"Red Fruits",fr:"Fruits Rouges"},
-{it:"Integrale",en:"Wholemeal",fr:"Complète"},
-{it:"Vegana",en:"Vegan",fr:"Vegane"},
-{it:"Cioccolato",en:"Chocolate",fr:"Chocolat"},
-{it:"Red Velvet",en:"Red Velvet",fr:"Red Velvet"},
-{it:"Toscana",en:"Tuscan",fr:"Toscane"},
-{it:"Pesto",en:"Pesto",fr:"Pesto"},
-{it:"Lasagne",en:"Lasagne",fr:"Lasagnes"},
-{it:"Pasta",en:"Pasta",fr:"Pâtes"},
-{it:"Gnocchi",en:"Gnocchi",fr:"Gnocchis"},
-{it:"Risotto",en:"Risotto",fr:"Risotto"},
-{it:"Zuppa",en:"Soup",fr:"Soupe"},
-{it:"Piadina",en:"Piadina",fr:"Piadina"},
-{it:"Crepe Nutella",en:"Nutella Crêpe",fr:"Crêpe Au Nutella"},
-{it:"Crepe",en:"Crêpe",fr:"Crêpe"},
-{it:"Nutella",en:"Nutella",fr:"Nutella"},
-{it:"Tonica",en:"Tonic",fr:"Tonic"},
-{it:"Lemonsoda",en:"Lemonsoda",fr:"Lemonsoda"},
-{it:"Fanta",en:"Fanta",fr:"Fanta"},
-{it:"Coca Cola Zero",en:"Coca Cola Zero",fr:"Coca Cola Zero"},
-{it:"Coca Cola",en:"Coca Cola",fr:"Coca Cola"},
-{it:"Gingerino",en:"Gingerino",fr:"Gingerino"},
-{it:"Crodino",en:"Crodino",fr:"Crodino"},
-{it:"San Bitter",en:"San Bitter",fr:"San Bitter"},
-{it:"Aperol",en:"Aperol",fr:"Aperol"},
-{it:"Campari",en:"Campari",fr:"Campari"},
-{it:"Select",en:"Select",fr:"Select"},
-{it:"Cynar",en:"Cynar",fr:"Cynar"},
-{it:"Hugo",en:"Hugo",fr:"Hugo"},
-{it:"Becks",en:"Becks",fr:"Becks"},
-{it:"Peroni",en:"Peroni",fr:"Peroni"},
-{it:"Heineken",en:"Heineken",fr:"Heineken"},
-{it:"Leffe Rossa",en:"Leffe Red",fr:"Leffe Rouge"},
-{it:"Ichnusa",en:"Ichnusa",fr:"Ichnusa"},
-{it:"Corona",en:"Corona",fr:"Corona"},
-{it:"E",en:"And",fr:"Et"},
-{it:"O",en:"Or",fr:"Ou"},
-{it:"Di",en:"Of",fr:"De"},
-{it:"Con",en:"With",fr:"Avec"},
-{it:"Alle",en:"With",fr:"Aux"},
-{it:"Al",en:"With",fr:"Au"},
-{it:"Alla",en:"With",fr:"À La"},
-{it:"Dal",en:"With",fr:"Au"},
-{it:"Del",en:"Of",fr:"De"},
-{it:"Da",en:"From",fr:"De"}];
+{it:"Glutine",en:"Gluten",fr:"Gluten",de:"Gluten"},
+{it:"Crostacei",en:"Crustaceans",fr:"Crustacés",de:"Krebstiere"},
+{it:"Uova",en:"Eggs",fr:"Œufs",de:"Eier"},
+{it:"Pesce",en:"Fish",fr:"Poisson",de:"Fisch"},
+{it:"Arachidi",en:"Peanuts",fr:"Arachides",de:"Erdnüsse"},
+{it:"Soia",en:"Soy",fr:"Soja",de:"Soja"},
+{it:"Latte",en:"Milk",fr:"Lait",de:"Milch"},
+{it:"Frutta A Guscio",en:"Nuts",fr:"Fruits À Coque",de:"Schalenfrüchte"},
+{it:"Sedano",en:"Celery",fr:"Céleri",de:"Sellerie"},
+{it:"Senape",en:"Mustard",fr:"Moutarde",de:"Senf"},
+{it:"Semi Di Sesamo",en:"Sesame Seeds",fr:"Graines De Sésame",de:"Sesamsamen"},
+{it:"Anidride Solforosa / Solfiti",en:"Sulphur Dioxide / Sulphites",fr:"Anhydride Sulfureux / Sulfites",de:"Schwefeldioxid / Sulfite"},
+{it:"Lupini",en:"Lupin",fr:"Lupins",de:"Lupinen"},
+{it:"Molluschi",en:"Molluscs",fr:"Mollusques",de:"Weichtiere"},{it:"Prosciutto Crudo",en:"Raw Ham",fr:"Jambon Cru",de:"Roher Schinken"},
+{it:"Prosciutto Cotto",en:"Cooked Ham",fr:"Jambon Cuit",de:"Kochschinken"},
+{it:"Salsa Rosa",en:"Pink Sauce",fr:"Sauce Rose",de:"Rosa Sauce"},
+{it:"Salsa Club",en:"Club Sauce",fr:"Sauce Club",de:"Club-Sauce"},
+{it:"Salsa Yogurt",en:"Yoghurt Sauce",fr:"Sauce Yaourt",de:"Joghurtsauce"},
+{it:"Salsa Basilico",en:"Basil Sauce",fr:"Sauce Basilic",de:"Basilikumsauce"},
+{it:"Verdure Grigliate",en:"Grilled Vegetables",fr:"Légumes Grillés",de:"Gegrilltes Gemüse"},
+{it:"Patate Fritte",en:"Chips",fr:"Frites",de:"Pommes frites"},
+{it:"Patate Arrosto",en:"Roast Potatoes",fr:"Pommes Au Four",de:"Ofenkartoffeln"},
+{it:"Crostini Di Pane",en:"Bread Croutons",fr:"Croûtons De Pain",de:"Brotcroutons"},
+{it:"Semi Di Zucca",en:"Pumpkin Seeds",fr:"Graines De Courge",de:"Kürbiskerne"},
+{it:"Cipolla Croccante",en:"Crispy Onion",fr:"Oignon Croustillant",de:"Knusprige Zwiebel"},
+{it:"Crispy Onion",en:"Crispy Onion",fr:"Oignon Croustillant",de:"Knusprige Zwiebel"},
+{it:"Scaglie Di Grana",en:"Grana Shavings",fr:"Copeaux De Grana",de:"Grana-Späne"},
+{it:"Grana A Scaglie",en:"Grana Shavings",fr:"Copeaux De Grana",de:"Grana-Späne"},
+{it:"Spremuta Di Arancia",en:"Freshly Squeezed Orange Juice",fr:"Jus D'Orange Pressé",de:"Frisch gepresster Orangensaft"},
+{it:"Succhi Di Frutta",en:"Fruit Juices",fr:"Jus De Fruits",de:"Fruchtsäfte"},
+{it:"Brullè Caldo Alle Mele E Spezie",en:"Hot Spiced Apple Brullè",fr:"Brullè Chaud Aux Pommes Et Épices",de:"Warmer Apfel-Gewürz-Brullè"},
+{it:"Tortino Dal Cuore Caldo",en:"Molten Centre Cake",fr:"Fondant Au Cœur Coulant",de:"Warmer Schokokuchen mit flüssigem Kern"},
+{it:"Panino Alla Nutella",en:"Nutella Sandwich",fr:"Sandwich Au Nutella",de:"Nutella-Sandwich"},
+{it:"Pancake Alla Nutella",en:"Nutella Pancakes",fr:"Pancakes Au Nutella",de:"Nutella-Pancake"},
+{it:"Piadina Alla Nutella",en:"Nutella Piadina",fr:"Piadina Au Nutella",de:"Nutella-Piadina"},
+{it:"Plumcake Nutella",en:"Nutella Plum Cake",fr:"Cake Au Nutella",de:"Nutella-Plumcake"},
+{it:"Caffè Shakerato",en:"Shaken Espresso",fr:"Espresso Secoué",de:"Shakerato-Kaffee"},
+{it:"Caffè Corretto",en:"Espresso With A Dash Of Liqueur",fr:"Espresso Corretto",de:"Caffè Corretto"},
+{it:"Caffè Macchiato",en:"Espresso Macchiato",fr:"Espresso Macchiato",de:"Caffè Macchiato"},
+{it:"Latte Macchiato",en:"Latte Macchiato",fr:"Latte Macchiato",de:"Latte Macchiato"},
+{it:"Cioccolata Calda",en:"Hot Chocolate",fr:"Chocolat Chaud",de:"Heiße Schokolade"},
+{it:"Melanzane Parmigiana",en:"Aubergine Parmigiana",fr:"Aubergines À La Parmigiana",de:"Auberginen-Parmigiana"},
+{it:"Paccheri Al Ragù Di Seppia",en:"Paccheri With Cuttlefish Ragù",fr:"Paccheri À La Sauce De Seiche",de:"Paccheri mit Sepia-Ragout"},
+{it:"Birra In Bottiglia",en:"Bottled Beer",fr:"Bière En Bouteille",de:"Flaschenbier"},
+{it:"Birra Alla Spina Piccola",en:"Small Draught Beer",fr:"Petite Bière Pression",de:"Kleines Bier vom Fass"},
+{it:"Birra Alla Spina Media",en:"Medium Draught Beer",fr:"Bière Pression Moyenne",de:"Mittleres Bier vom Fass"},
+{it:"Bottiglia Acqua 1/2",en:"1/2 Bottle Of Water",fr:"1/2 Bouteille D'Eau",de:"Wasserflasche 1/2"},
+{it:"Acqua Menta",en:"Mint Water",fr:"Eau À La Menthe",de:"Minzwasser"},
+{it:"Prosecco Calice Docg",en:"Glass Of Prosecco DOCG",fr:"Verre De Prosecco DOCG",de:"Glas Prosecco DOCG"},
+{it:"Thè / Tisane",en:"Tea / Herbal Teas",fr:"Thé / Tisanes",de:"Tee / Kräutertee"},
+{it:"Thè Pesca",en:"Peach Tea",fr:"Thé À La Pêche",de:"Pfirsichtee"},
+{it:"Thè Limone",en:"Lemon Tea",fr:"Thé Au Citron",de:"Zitronentee"},
+{it:"Crostata Cioccolato",en:"Chocolate Tart",fr:"Tarte Au Chocolat",de:"Schokoladen-Crostata"},
+{it:"Crostata Marmellata",en:"Jam Tart",fr:"Tarte À La Confiture",de:"Marmeladen-Crostata"},
+{it:"Ricotta E Cioccolato",en:"Ricotta And Chocolate",fr:"Ricotta Et Chocolat",de:"Ricotta und Schokolade"},
+{it:"Treccia Noci Pecan",en:"Pecan Nut Braid",fr:"Tresse Aux Noix De Pécan",de:"Pekanuss-Zopf"},
+{it:"Cereali E Legumi",en:"Cereals And Pulses",fr:"Céréales Et Légumineuses",de:"Getreide und Hülsenfrüchte"},
+{it:"Insalata Mista",en:"Mixed Salad",fr:"Salade Mixte",de:"Gemischter Salat"},
+{it:"Hamburger Vegetale",en:"Veggie Burger",fr:"Burger Végétal",de:"Vegetarischer Hamburger"},
+{it:"Petto Di Pollo",en:"Chicken Breast",fr:"Blanc De Poulet",de:"Hähnchenbrust"},
+{it:"Alette Di Pollo",en:"Chicken Wings",fr:"Ailes De Poulet",de:"Hähnchenflügel"},
+{it:"Burrito Di Pollo",en:"Chicken Burrito",fr:"Burrito Au Poulet",de:"Hähnchen-Burrito"},
+{it:"Pulled Pork",en:"Pulled Pork",fr:"Pulled Pork",de:"Pulled Pork"},
+{it:"Hot Dog Wurstel",en:"Hot Dog",fr:"Hot Dog",de:"Hot Dog mit Würstel"},
+{it:"Alla Sorrentina",en:"Sorrentina Style",fr:"À La Sorrentina",de:"Nach Sorrentiner Art"},
+{it:"Cacio E Pepe",en:"Cheese And Pepper",fr:"Fromage Et Poivre",de:"Cacio e Pepe"},
+{it:"Con Salsiccia",en:"With Sausage",fr:"À La Saucisse",de:"Mit Salsiccia"},
+{it:"E Fagioli",en:"And Beans",fr:"Et Haricots",de:"Und Bohnen"},
+{it:"Alle Verdure",en:"With Vegetables",fr:"Aux Légumes",de:"Mit Gemüse"},
+{it:"Al Ragù",en:"With Meat Sauce",fr:"Sauce Bolognaise",de:"Mit Ragout"},
+{it:"Al Pesto",en:"With Pesto",fr:"Au Pesto",de:"Mit Pesto"},
+{it:"Al Pomodoro",en:"With Tomato",fr:"À La Tomate",de:"Mit Tomate"},
+{it:"Ai Funghi",en:"With Mushrooms",fr:"Aux Champignons",de:"Mit Pilzen"},
+{it:"Alla Nutella",en:"With Nutella",fr:"Au Nutella",de:"Mit Nutella"},
+{it:"Al Ragù Di Seppia",en:"With Cuttlefish Ragù",fr:"À La Sauce De Seiche",de:"Mit Sepia-Ragout"},
+{it:"Formaggio",en:"Cheese",fr:"Fromage",de:"Käse"},
+{it:"Philadelphia",en:"Philadelphia",fr:"Philadelphia",de:"Philadelphia"},
+{it:"Zucchine",en:"Courgettes",fr:"Courgettes",de:"Zucchini"},
+{it:"Melanzane",en:"Aubergines",fr:"Aubergines",de:"Auberginen"},
+{it:"Pomodori",en:"Tomatoes",fr:"Tomates",de:"Tomaten"},
+{it:"Pomodoro",en:"Tomato",fr:"Tomate",de:"Tomate"},
+{it:"Insalata",en:"Salad",fr:"Salade",de:"Salat"},
+{it:"Lattuga",en:"Lettuce",fr:"Laitue",de:"Kopfsalat"},
+{it:"Salmone",en:"Salmon",fr:"Saumon",de:"Lachs"},
+{it:"Tonno",en:"Tuna",fr:"Thon",de:"Thunfisch"},
+{it:"Pollo",en:"Chicken",fr:"Poulet",de:"Hähnchen"},
+{it:"Tacchino",en:"Turkey",fr:"Dinde",de:"Pute"},
+{it:"Cotoletta",en:"Breaded Cutlet",fr:"Escalope Panée",de:"Schnitzel"},
+{it:"Wurstel",en:"Frankfurter",fr:"Saucisse",de:"Würstel"},
+{it:"Bacon",en:"Bacon",fr:"Bacon",de:"Bacon"},
+{it:"Kebab",en:"Kebab",fr:"Kebab",de:"Kebab"},
+{it:"Avocado",en:"Avocado",fr:"Avocat",de:"Avocado"},
+{it:"Mango",en:"Mango",fr:"Mangue",de:"Mango"},
+{it:"Mele",en:"Apples",fr:"Pommes",de:"Äpfel"},
+{it:"Noci",en:"Walnuts",fr:"Noix",de:"Walnüsse"},
+{it:"Mandorle",en:"Almonds",fr:"Amandes",de:"Mandeln"},
+{it:"Carote",en:"Carrots",fr:"Carottes",de:"Karotten"},
+{it:"Olive",en:"Olives",fr:"Olives",de:"Oliven"},
+{it:"Mais",en:"Sweetcorn",fr:"Maïs",de:"Mais"},
+{it:"Riso",en:"Rice",fr:"Riz",de:"Reis"},
+{it:"Ceci",en:"Chickpeas",fr:"Pois Chiches",de:"Kichererbsen"},
+{it:"Fagioli",en:"Beans",fr:"Haricots",de:"Bohnen"},
+{it:"Rucola",en:"Rocket",fr:"Roquette",de:"Rucola"},
+{it:"Grana",en:"Grana",fr:"Grana",de:"Grana"},
+{it:"Frittata",en:"Omelette",fr:"Omelette",de:"Frittata"},
+{it:"Frittatina",en:"Small Omelette",fr:"Petite Omelette",de:"Kleine Frittata"},
+{it:"Robiola",en:"Robiola",fr:"Robiola",de:"Robiola"},
+{it:"Ricotta",en:"Ricotta",fr:"Ricotta",de:"Ricotta"},
+{it:"Mozzarella",en:"Mozzarella",fr:"Mozzarella",de:"Mozzarella"},
+{it:"Capperi",en:"Capers",fr:"Câpres",de:"Kapern"},
+{it:"Uova",en:"Eggs",fr:"Œufs",de:"Eier"},
+{it:"Crostini",en:"Croutons",fr:"Croûtons",de:"Crostini"},
+{it:"Erbette",en:"Cooked Greens",fr:"Herbes Cuites",de:"Mangold"},
+{it:"Peperonata",en:"Pepper Stew",fr:"Poêlée De Poivrons",de:"Peperonata"},
+{it:"Piselli",en:"Peas",fr:"Petits Pois",de:"Erbsen"},
+{it:"Basilico",en:"Basil",fr:"Basilic",de:"Basilikum"},
+{it:"Edamame",en:"Edamame",fr:"Edamame",de:"Edamame"},
+{it:"Cous Cous",en:"Couscous",fr:"Couscous",de:"Couscous"},
+{it:"Funghi",en:"Mushrooms",fr:"Champignons",de:"Pilze"},
+{it:"Asparagi",en:"Asparagus",fr:"Asperges",de:"Spargel"},
+{it:"Radicchio",en:"Radicchio",fr:"Radicchio",de:"Radicchio"},
+{it:"Zafferano",en:"Saffron",fr:"Safran",de:"Safran"},
+{it:"Salsiccia",en:"Sausage",fr:"Saucisse",de:"Salsiccia"},
+{it:"Seppia",en:"Cuttlefish",fr:"Seiche",de:"Sepia"},
+{it:"Crudo",en:"Raw",fr:"Cru",de:"Roh"},
+{it:"Cotto",en:"Cooked",fr:"Cuit",de:"Gekocht"},
+{it:"Amatriciana",en:"Amatriciana",fr:"Amatriciana",de:"Amatriciana"},
+{it:"Carbonara",en:"Carbonara",fr:"Carbonara",de:"Carbonara"},
+{it:"Ragù",en:"Meat Sauce",fr:"Bolognaise",de:"Ragout"},
+{it:"Sorrentina",en:"Sorrentina",fr:"Sorrentina",de:"Sorrentina"},
+{it:"Gamberetti",en:"Prawns",fr:"Crevettes",de:"Garnelen"},
+{it:"Speck",en:"Speck",fr:"Speck",de:"Speck"},
+{it:"Crispy",en:"Crispy",fr:"Croustillant",de:"Knusprig"},
+{it:"Semi",en:"Seeds",fr:"Graines",de:"Samen"},
+{it:"Sesamo",en:"Sesame",fr:"Sésame",de:"Sesam"},
+{it:"Yogurt",en:"Yoghurt",fr:"Yaourt",de:"Joghurt"},
+{it:"Caesar",en:"Caesar",fr:"César",de:"Caesar"},
+{it:"Salsa",en:"Sauce",fr:"Sauce",de:"Sauce"},
+{it:"Verdure",en:"Vegetables",fr:"Légumes",de:"Gemüse"},
+{it:"Secondo",en:"Main Course",fr:"Plat Principal",de:"Hauptgericht"},
+{it:"Contorno",en:"Side Dish",fr:"Accompagnement",de:"Beilage"},
+{it:"Ciambella",en:"Ring Cake",fr:"Couronne",de:"Ciambella"},
+{it:"Tortino",en:"Little Cake",fr:"Petit Gâteau",de:"Törtchen"},
+{it:"Muffin",en:"Muffin",fr:"Muffin",de:"Muffin"},
+{it:"Brioche",en:"Brioche",fr:"Brioche",de:"Brioche"},
+{it:"Krapfen Crema",en:"Custard Doughnut",fr:"Beignet À La Crème",de:"Krapfen mit Creme"},
+{it:"Strudel",en:"Strudel",fr:"Strudel",de:"Strudel"},
+{it:"Riso Nero",en:"Black Rice",fr:"Riz Noir",de:"Schwarzer Reis"},
+{it:"Vino",en:"Wine",fr:"Vin",de:"Wein"},
+{it:"Bianco",en:"White",fr:"Blanc",de:"Weiß"},
+{it:"Rosso",en:"Red",fr:"Rouge",de:"Rot"},
+{it:"Birra",en:"Beer",fr:"Bière",de:"Bier"},
+{it:"Bottiglia",en:"Bottle",fr:"Bouteille",de:"Flasche"},
+{it:"Spina",en:"Draught",fr:"Pression",de:"Fass"},
+{it:"Piccola",en:"Small",fr:"Petite",de:"Klein"},
+{it:"Media",en:"Medium",fr:"Moyenne",de:"Mittel"},
+{it:"Acqua",en:"Water",fr:"Eau",de:"Wasser"},
+{it:"Menta",en:"Mint",fr:"Menthe",de:"Minze"},
+{it:"Lattina",en:"Can",fr:"Canette",de:"Dose"},
+{it:"Aperitivi",en:"Aperitifs",fr:"Apéritifs",de:"Aperitifs"},
+{it:"Spritz",en:"Spritz",fr:"Spritz",de:"Spritz"},
+{it:"Caffè",en:"Espresso",fr:"Espresso",de:"Kaffee"},
+{it:"Macchiatone",en:"Large Macchiato",fr:"Grand Macchiato",de:"Macchiatone"},
+{it:"Cappuccino",en:"Cappuccino",fr:"Cappuccino",de:"Cappuccino"},
+{it:"Americano",en:"Americano",fr:"Americano",de:"Americano"},
+{it:"Decaffeinato",en:"Decaf",fr:"Décaféiné",de:"Entkoffeiniert"},
+{it:"Orzo",en:"Barley Coffee",fr:"Orge",de:"Gerstenkaffee"},
+{it:"Ginseng",en:"Ginseng",fr:"Ginseng",de:"Ginseng"},
+{it:"Vuota",en:"Plain",fr:"Nature",de:"Natur"},
+{it:"Marmellata",en:"Jam",fr:"Confiture",de:"Marmelade"},
+{it:"Crema",en:"Custard",fr:"Crème",de:"Creme"},
+{it:"Pistacchio",en:"Pistachio",fr:"Pistache",de:"Pistazie"},
+{it:"Frutti Rossi",en:"Red Fruits",fr:"Fruits Rouges",de:"Rote Früchte"},
+{it:"Integrale",en:"Wholemeal",fr:"Complète",de:"Vollkorn"},
+{it:"Vegana",en:"Vegan",fr:"Vegane",de:"Vegan"},
+{it:"Cioccolato",en:"Chocolate",fr:"Chocolat",de:"Schokolade"},
+{it:"Red Velvet",en:"Red Velvet",fr:"Red Velvet",de:"Red Velvet"},
+{it:"Toscana",en:"Tuscan",fr:"Toscane",de:"Toskana"},
+{it:"Pesto",en:"Pesto",fr:"Pesto",de:"Pesto"},
+{it:"Lasagne",en:"Lasagne",fr:"Lasagnes",de:"Lasagne"},
+{it:"Pasta",en:"Pasta",fr:"Pâtes",de:"Pasta"},
+{it:"Gnocchi",en:"Gnocchi",fr:"Gnocchis",de:"Gnocchi"},
+{it:"Risotto",en:"Risotto",fr:"Risotto",de:"Risotto"},
+{it:"Zuppa",en:"Soup",fr:"Soupe",de:"Suppe"},
+{it:"Piadina",en:"Piadina",fr:"Piadina",de:"Piadina"},
+{it:"Crepe Nutella",en:"Nutella Crêpe",fr:"Crêpe Au Nutella",de:"Nutella-Crêpe"},
+{it:"Crepe",en:"Crêpe",fr:"Crêpe",de:"Crêpe"},
+{it:"Nutella",en:"Nutella",fr:"Nutella",de:"Nutella"},
+{it:"Tonica",en:"Tonic",fr:"Tonic",de:"Tonic"},
+{it:"Lemonsoda",en:"Lemonsoda",fr:"Lemonsoda",de:"Lemonsoda"},
+{it:"Fanta",en:"Fanta",fr:"Fanta",de:"Fanta"},
+{it:"Coca Cola Zero",en:"Coca Cola Zero",fr:"Coca Cola Zero",de:"Coca Cola Zero"},
+{it:"Coca Cola",en:"Coca Cola",fr:"Coca Cola",de:"Coca Cola"},
+{it:"Gingerino",en:"Gingerino",fr:"Gingerino",de:"Gingerino"},
+{it:"Crodino",en:"Crodino",fr:"Crodino",de:"Crodino"},
+{it:"San Bitter",en:"San Bitter",fr:"San Bitter",de:"San Bitter"},
+{it:"Aperol",en:"Aperol",fr:"Aperol",de:"Aperol"},
+{it:"Campari",en:"Campari",fr:"Campari",de:"Campari"},
+{it:"Select",en:"Select",fr:"Select",de:"Select"},
+{it:"Cynar",en:"Cynar",fr:"Cynar",de:"Cynar"},
+{it:"Hugo",en:"Hugo",fr:"Hugo",de:"Hugo"},
+{it:"Becks",en:"Becks",fr:"Becks",de:"Becks"},
+{it:"Peroni",en:"Peroni",fr:"Peroni",de:"Peroni"},
+{it:"Heineken",en:"Heineken",fr:"Heineken",de:"Heineken"},
+{it:"Leffe Rossa",en:"Leffe Red",fr:"Leffe Rouge",de:"Leffe Rossa"},
+{it:"Ichnusa",en:"Ichnusa",fr:"Ichnusa",de:"Ichnusa"},
+{it:"Corona",en:"Corona",fr:"Corona",de:"Corona"},
+{it:"E",en:"And",fr:"Et",de:"Und"},
+{it:"O",en:"Or",fr:"Ou",de:"Oder"},
+{it:"Di",en:"Of",fr:"De",de:"Von"},
+{it:"Con",en:"With",fr:"Avec",de:"Mit"},
+{it:"Alle",en:"With",fr:"Aux",de:"Mit"},
+{it:"Al",en:"With",fr:"Au",de:"Mit"},
+{it:"Alla",en:"With",fr:"À La",de:"Mit"},
+{it:"Dal",en:"With",fr:"Au",de:"Vom"},
+{it:"Del",en:"Of",fr:"De",de:"Vom"},
+{it:"Da",en:"From",fr:"De",de:"Von"}];
 function traduciNome(testo, lingua){
   if(!testo || lingua==='it') return testo;
   var out = testo;
@@ -894,6 +900,11 @@ function cambiaLinguaVetrina(lingua){
     if(b.textContent.indexOf('Invia su WhatsApp') >= 0 && TR_TESTI.invia[lingua]) b.innerHTML = TR_TESTI.invia[lingua] + (b.querySelector('#fabcount') ? ' (<span id="fabcount">' + document.getElementById('fabcount').textContent + '</span>)' : '');
     if(b.textContent.trim() === 'Svuota' && TR_TESTI.svuota[lingua]) b.textContent = TR_TESTI.svuota[lingua];
   });
+  // Legenda allergeni (rettangolo in alto e in fondo): titolo e nota tradotti
+  var ls = document.querySelector('#legenda summary'); if(ls && TR_TESTI.legenda_sum[lingua]) ls.textContent = TR_TESTI.legenda_sum[lingua];
+  var ls2 = document.querySelector('#legenda-fondo summary'); if(ls2 && TR_TESTI.legenda_sum2[lingua]) ls2.textContent = TR_TESTI.legenda_sum2[lingua];
+  var ln = document.querySelector('#legenda small'); if(ln && TR_TESTI.legenda_nota[lingua]) ln.textContent = TR_TESTI.legenda_nota[lingua];
+  var ln2 = document.querySelector('#legenda-fondo small'); if(ln2 && TR_TESTI.legenda_nota2[lingua]) ln2.textContent = TR_TESTI.legenda_nota2[lingua];
   var cta = document.querySelector('.hero .cta a.btn-light'); if(cta && TR_TESTI.vedi_primi[lingua]) cta.textContent = TR_TESTI.vedi_primi[lingua];
   var cta2 = document.querySelector('.hero .cta a.btn-accent'); if(cta2 && TR_TESTI.hero_ordina[lingua]) cta2.textContent = TR_TESTI.hero_ordina[lingua];
 }
@@ -904,6 +915,5 @@ function cambiaLinguaVetrina(lingua){
 })();
 </script>
 
-
-
-</body></html>
+</body>
+</html>
