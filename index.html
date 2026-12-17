@@ -271,7 +271,7 @@ section{margin-top:26px}
 <div class="fab" id="fabBar"><a class="btn btn-light" href="#cartbar" id="fabVaiOrdine" style="display:none">Vai al modulo ordine</a><a class="btn btn-light" href="#primi" id="fabTornaSu">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script>
 let sel=[];
 function prezzoTesto(el){return el.querySelector('.price')?el.querySelector('.price').textContent.trim().split(' ')[0]+' €':''}
-function nomePiatto(el){return el.querySelector('b')?el.querySelector('b').textContent.trim():''}
+function nomePiatto(el){var b=el.querySelector('b'); if(!b) return ''; return b.dataset.it || b.textContent.trim();}
 function aggiorna(){
   document.getElementById('cartcount').textContent=sel.length+' piatt'+(sel.length==1?'o':'i')+' selezionat'+(sel.length==1?'o':'i');
   document.getElementById('fabcount').textContent=sel.length;
@@ -299,7 +299,7 @@ function aggiungiDoppiaVariante(btn){
   var el = btn.closest('.item'); if(!el) return;
   var sels = el.querySelectorAll('.variant-sel'); if(sels.length < 2) return;
   var base = nomePiatto(el);
-  var nome = base + ' ' + sels[0].value + ' + ' + sels[1].value;
+  var _o0 = sels[0].selectedOptions && sels[0].selectedOptions[0]; var _o1 = sels[1].selectedOptions && sels[1].selectedOptions[0]; var nome = base + ' ' + ((_o0 && _o0.dataset.it) || sels[0].value) + ' + ' + ((_o1 && _o1.dataset.it) || sels[1].value);
   var prezzo = prezzoTesto(el);
   var idx = sel.findIndex(function(x){ return x.nome === nome; });
   if(idx >= 0) sel.splice(idx, 1); else sel.push({nome: nome, prezzo: prezzo});
@@ -318,7 +318,7 @@ document.querySelectorAll('.variant-sel').forEach(function(s){
 function aggiungiVariante(btn){
   var el = btn.closest('.item'); if(!el) return;
   var selBox = el.querySelector('.variant-sel'); if(!selBox) return;
-  var base = nomePiatto(el); var variante = selBox.value;
+  var base = nomePiatto(el); var _o = selBox.selectedOptions && selBox.selectedOptions[0]; var variante = (_o && _o.dataset.it) || selBox.value;
   var nome = base + ' ' + variante;
   var prezzo = (selBox.selectedOptions && selBox.selectedOptions[0] && selBox.selectedOptions[0].dataset.price) || prezzoTesto(el);
   var idx = sel.findIndex(function(s){ return s.nome === nome; });
@@ -483,10 +483,239 @@ var TR_TESTI = {
   torna_su:{it:'↑ Torna su', en:'↑ Back to top', fr:'↑ Retour en haut'},
   vedi_primi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →'}
 };
+
+/* Traduzione nomi piatti e opzioni: in vetrina si traduce, nell'ordine resta italiano */
+var TR_NOMI = [{it:"Prosciutto Crudo",en:"Raw Ham",fr:"Jambon Cru"},
+{it:"Prosciutto Cotto",en:"Cooked Ham",fr:"Jambon Cuit"},
+{it:"Salsa Rosa",en:"Pink Sauce",fr:"Sauce Rose"},
+{it:"Salsa Club",en:"Club Sauce",fr:"Sauce Club"},
+{it:"Salsa Yogurt",en:"Yoghurt Sauce",fr:"Sauce Yaourt"},
+{it:"Salsa Basilico",en:"Basil Sauce",fr:"Sauce Basilic"},
+{it:"Verdure Grigliate",en:"Grilled Vegetables",fr:"Légumes Grillés"},
+{it:"Patate Fritte",en:"Chips",fr:"Frites"},
+{it:"Patate Arrosto",en:"Roast Potatoes",fr:"Pommes Au Four"},
+{it:"Crostini Di Pane",en:"Bread Croutons",fr:"Croûtons De Pain"},
+{it:"Semi Di Zucca",en:"Pumpkin Seeds",fr:"Graines De Courge"},
+{it:"Cipolla Croccante",en:"Crispy Onion",fr:"Oignon Croustillant"},
+{it:"Crispy Onion",en:"Crispy Onion",fr:"Oignon Croustillant"},
+{it:"Scaglie Di Grana",en:"Grana Shavings",fr:"Copeaux De Grana"},
+{it:"Grana A Scaglie",en:"Grana Shavings",fr:"Copeaux De Grana"},
+{it:"Spremuta Di Arancia",en:"Freshly Squeezed Orange Juice",fr:"Jus D'Orange Pressé"},
+{it:"Succhi Di Frutta",en:"Fruit Juices",fr:"Jus De Fruits"},
+{it:"Brullè Caldo Alle Mele E Spezie",en:"Hot Spiced Apple Brullè",fr:"Brullè Chaud Aux Pommes Et Épices"},
+{it:"Tortino Dal Cuore Caldo",en:"Molten Centre Cake",fr:"Fondant Au Cœur Coulant"},
+{it:"Panino Alla Nutella",en:"Nutella Sandwich",fr:"Sandwich Au Nutella"},
+{it:"Pancake Alla Nutella",en:"Nutella Pancakes",fr:"Pancakes Au Nutella"},
+{it:"Piadina Alla Nutella",en:"Nutella Piadina",fr:"Piadina Au Nutella"},
+{it:"Plumcake Nutella",en:"Nutella Plum Cake",fr:"Cake Au Nutella"},
+{it:"Caffè Shakerato",en:"Shaken Espresso",fr:"Espresso Secoué"},
+{it:"Caffè Corretto",en:"Espresso With A Dash Of Liqueur",fr:"Espresso Corretto"},
+{it:"Caffè Macchiato",en:"Espresso Macchiato",fr:"Espresso Macchiato"},
+{it:"Latte Macchiato",en:"Latte Macchiato",fr:"Latte Macchiato"},
+{it:"Cioccolata Calda",en:"Hot Chocolate",fr:"Chocolat Chaud"},
+{it:"Melanzane Parmigiana",en:"Aubergine Parmigiana",fr:"Aubergines À La Parmigiana"},
+{it:"Paccheri Al Ragù Di Seppia",en:"Paccheri With Cuttlefish Ragù",fr:"Paccheri À La Sauce De Seiche"},
+{it:"Birra In Bottiglia",en:"Bottled Beer",fr:"Bière En Bouteille"},
+{it:"Birra Alla Spina Piccola",en:"Small Draught Beer",fr:"Petite Bière Pression"},
+{it:"Birra Alla Spina Media",en:"Medium Draught Beer",fr:"Bière Pression Moyenne"},
+{it:"Bottiglia Acqua 1/2",en:"1/2 Bottle Of Water",fr:"1/2 Bouteille D'Eau"},
+{it:"Acqua Menta",en:"Mint Water",fr:"Eau À La Menthe"},
+{it:"Prosecco Calice Docg",en:"Glass Of Prosecco DOCG",fr:"Verre De Prosecco DOCG"},
+{it:"Thè / Tisane",en:"Tea / Herbal Teas",fr:"Thé / Tisanes"},
+{it:"Thè Pesca",en:"Peach Tea",fr:"Thé À La Pêche"},
+{it:"Thè Limone",en:"Lemon Tea",fr:"Thé Au Citron"},
+{it:"Crostata Cioccolato",en:"Chocolate Tart",fr:"Tarte Au Chocolat"},
+{it:"Crostata Marmellata",en:"Jam Tart",fr:"Tarte À La Confiture"},
+{it:"Ricotta E Cioccolato",en:"Ricotta And Chocolate",fr:"Ricotta Et Chocolat"},
+{it:"Treccia Noci Pecan",en:"Pecan Nut Braid",fr:"Tresse Aux Noix De Pécan"},
+{it:"Cereali E Legumi",en:"Cereals And Pulses",fr:"Céréales Et Légumineuses"},
+{it:"Insalata Mista",en:"Mixed Salad",fr:"Salade Mixte"},
+{it:"Hamburger Vegetale",en:"Veggie Burger",fr:"Burger Végétal"},
+{it:"Petto Di Pollo",en:"Chicken Breast",fr:"Blanc De Poulet"},
+{it:"Alette Di Pollo",en:"Chicken Wings",fr:"Ailes De Poulet"},
+{it:"Burrito Di Pollo",en:"Chicken Burrito",fr:"Burrito Au Poulet"},
+{it:"Pulled Pork",en:"Pulled Pork",fr:"Pulled Pork"},
+{it:"Hot Dog Wurstel",en:"Hot Dog",fr:"Hot Dog"},
+{it:"Alla Sorrentina",en:"Sorrentina Style",fr:"À La Sorrentina"},
+{it:"Cacio E Pepe",en:"Cheese And Pepper",fr:"Fromage Et Poivre"},
+{it:"Con Salsiccia",en:"With Sausage",fr:"À La Saucisse"},
+{it:"E Fagioli",en:"And Beans",fr:"Et Haricots"},
+{it:"Alle Verdure",en:"With Vegetables",fr:"Aux Légumes"},
+{it:"Al Ragù",en:"With Meat Sauce",fr:"Sauce Bolognaise"},
+{it:"Al Pesto",en:"With Pesto",fr:"Au Pesto"},
+{it:"Al Pomodoro",en:"With Tomato",fr:"À La Tomate"},
+{it:"Ai Funghi",en:"With Mushrooms",fr:"Aux Champignons"},
+{it:"Alla Nutella",en:"With Nutella",fr:"Au Nutella"},
+{it:"Al Ragù Di Seppia",en:"With Cuttlefish Ragù",fr:"À La Sauce De Seiche"},
+{it:"Formaggio",en:"Cheese",fr:"Fromage"},
+{it:"Philadelphia",en:"Philadelphia",fr:"Philadelphia"},
+{it:"Zucchine",en:"Courgettes",fr:"Courgettes"},
+{it:"Melanzane",en:"Aubergines",fr:"Aubergines"},
+{it:"Pomodori",en:"Tomatoes",fr:"Tomates"},
+{it:"Pomodoro",en:"Tomato",fr:"Tomate"},
+{it:"Insalata",en:"Salad",fr:"Salade"},
+{it:"Lattuga",en:"Lettuce",fr:"Laitue"},
+{it:"Salmone",en:"Salmon",fr:"Saumon"},
+{it:"Tonno",en:"Tuna",fr:"Thon"},
+{it:"Pollo",en:"Chicken",fr:"Poulet"},
+{it:"Tacchino",en:"Turkey",fr:"Dinde"},
+{it:"Cotoletta",en:"Breaded Cutlet",fr:"Escalope Panée"},
+{it:"Wurstel",en:"Frankfurter",fr:"Saucisse"},
+{it:"Bacon",en:"Bacon",fr:"Bacon"},
+{it:"Kebab",en:"Kebab",fr:"Kebab"},
+{it:"Avocado",en:"Avocado",fr:"Avocat"},
+{it:"Mango",en:"Mango",fr:"Mangue"},
+{it:"Mele",en:"Apples",fr:"Pommes"},
+{it:"Noci",en:"Walnuts",fr:"Noix"},
+{it:"Mandorle",en:"Almonds",fr:"Amandes"},
+{it:"Carote",en:"Carrots",fr:"Carottes"},
+{it:"Olive",en:"Olives",fr:"Olives"},
+{it:"Mais",en:"Sweetcorn",fr:"Maïs"},
+{it:"Riso",en:"Rice",fr:"Riz"},
+{it:"Ceci",en:"Chickpeas",fr:"Pois Chiches"},
+{it:"Fagioli",en:"Beans",fr:"Haricots"},
+{it:"Rucola",en:"Rocket",fr:"Roquette"},
+{it:"Grana",en:"Grana",fr:"Grana"},
+{it:"Frittata",en:"Omelette",fr:"Omelette"},
+{it:"Frittatina",en:"Small Omelette",fr:"Petite Omelette"},
+{it:"Robiola",en:"Robiola",fr:"Robiola"},
+{it:"Ricotta",en:"Ricotta",fr:"Ricotta"},
+{it:"Mozzarella",en:"Mozzarella",fr:"Mozzarella"},
+{it:"Capperi",en:"Capers",fr:"Câpres"},
+{it:"Uova",en:"Eggs",fr:"Œufs"},
+{it:"Crostini",en:"Croutons",fr:"Croûtons"},
+{it:"Erbette",en:"Cooked Greens",fr:"Herbes Cuites"},
+{it:"Peperonata",en:"Pepper Stew",fr:"Poêlée De Poivrons"},
+{it:"Piselli",en:"Peas",fr:"Petits Pois"},
+{it:"Basilico",en:"Basil",fr:"Basilic"},
+{it:"Edamame",en:"Edamame",fr:"Edamame"},
+{it:"Cous Cous",en:"Couscous",fr:"Couscous"},
+{it:"Funghi",en:"Mushrooms",fr:"Champignons"},
+{it:"Asparagi",en:"Asparagus",fr:"Asperges"},
+{it:"Radicchio",en:"Radicchio",fr:"Radicchio"},
+{it:"Zafferano",en:"Saffron",fr:"Safran"},
+{it:"Salsiccia",en:"Sausage",fr:"Saucisse"},
+{it:"Seppia",en:"Cuttlefish",fr:"Seiche"},
+{it:"Crudo",en:"Raw",fr:"Cru"},
+{it:"Cotto",en:"Cooked",fr:"Cuit"},
+{it:"Amatriciana",en:"Amatriciana",fr:"Amatriciana"},
+{it:"Carbonara",en:"Carbonara",fr:"Carbonara"},
+{it:"Ragù",en:"Meat Sauce",fr:"Bolognaise"},
+{it:"Sorrentina",en:"Sorrentina",fr:"Sorrentina"},
+{it:"Gamberetti",en:"Prawns",fr:"Crevettes"},
+{it:"Speck",en:"Speck",fr:"Speck"},
+{it:"Crispy",en:"Crispy",fr:"Croustillant"},
+{it:"Semi",en:"Seeds",fr:"Graines"},
+{it:"Sesamo",en:"Sesame",fr:"Sésame"},
+{it:"Yogurt",en:"Yoghurt",fr:"Yaourt"},
+{it:"Caesar",en:"Caesar",fr:"César"},
+{it:"Salsa",en:"Sauce",fr:"Sauce"},
+{it:"Verdure",en:"Vegetables",fr:"Légumes"},
+{it:"Secondo",en:"Main Course",fr:"Plat Principal"},
+{it:"Contorno",en:"Side Dish",fr:"Accompagnement"},
+{it:"Ciambella",en:"Ring Cake",fr:"Couronne"},
+{it:"Tortino",en:"Little Cake",fr:"Petit Gâteau"},
+{it:"Muffin",en:"Muffin",fr:"Muffin"},
+{it:"Brioche",en:"Brioche",fr:"Brioche"},
+{it:"Krapfen Crema",en:"Custard Doughnut",fr:"Beignet À La Crème"},
+{it:"Strudel",en:"Strudel",fr:"Strudel"},
+{it:"Riso Nero",en:"Black Rice",fr:"Riz Noir"},
+{it:"Vino",en:"Wine",fr:"Vin"},
+{it:"Bianco",en:"White",fr:"Blanc"},
+{it:"Rosso",en:"Red",fr:"Rouge"},
+{it:"Birra",en:"Beer",fr:"Bière"},
+{it:"Bottiglia",en:"Bottle",fr:"Bouteille"},
+{it:"Spina",en:"Draught",fr:"Pression"},
+{it:"Piccola",en:"Small",fr:"Petite"},
+{it:"Media",en:"Medium",fr:"Moyenne"},
+{it:"Acqua",en:"Water",fr:"Eau"},
+{it:"Menta",en:"Mint",fr:"Menthe"},
+{it:"Lattina",en:"Can",fr:"Canette"},
+{it:"Aperitivi",en:"Aperitifs",fr:"Apéritifs"},
+{it:"Spritz",en:"Spritz",fr:"Spritz"},
+{it:"Caffè",en:"Espresso",fr:"Espresso"},
+{it:"Macchiatone",en:"Large Macchiato",fr:"Grand Macchiato"},
+{it:"Cappuccino",en:"Cappuccino",fr:"Cappuccino"},
+{it:"Americano",en:"Americano",fr:"Americano"},
+{it:"Decaffeinato",en:"Decaf",fr:"Décaféiné"},
+{it:"Orzo",en:"Barley Coffee",fr:"Orge"},
+{it:"Ginseng",en:"Ginseng",fr:"Ginseng"},
+{it:"Vuota",en:"Plain",fr:"Nature"},
+{it:"Marmellata",en:"Jam",fr:"Confiture"},
+{it:"Crema",en:"Custard",fr:"Crème"},
+{it:"Pistacchio",en:"Pistachio",fr:"Pistache"},
+{it:"Frutti Rossi",en:"Red Fruits",fr:"Fruits Rouges"},
+{it:"Integrale",en:"Wholemeal",fr:"Complète"},
+{it:"Vegana",en:"Vegan",fr:"Vegane"},
+{it:"Cioccolato",en:"Chocolate",fr:"Chocolat"},
+{it:"Red Velvet",en:"Red Velvet",fr:"Red Velvet"},
+{it:"Toscana",en:"Tuscan",fr:"Toscane"},
+{it:"Pesto",en:"Pesto",fr:"Pesto"},
+{it:"Lasagne",en:"Lasagne",fr:"Lasagnes"},
+{it:"Pasta",en:"Pasta",fr:"Pâtes"},
+{it:"Gnocchi",en:"Gnocchi",fr:"Gnocchis"},
+{it:"Risotto",en:"Risotto",fr:"Risotto"},
+{it:"Zuppa",en:"Soup",fr:"Soupe"},
+{it:"Piadina",en:"Piadina",fr:"Piadina"},
+{it:"Crepe Nutella",en:"Nutella Crêpe",fr:"Crêpe Au Nutella"},
+{it:"Crepe",en:"Crêpe",fr:"Crêpe"},
+{it:"Nutella",en:"Nutella",fr:"Nutella"},
+{it:"Tonica",en:"Tonic",fr:"Tonic"},
+{it:"Lemonsoda",en:"Lemonsoda",fr:"Lemonsoda"},
+{it:"Fanta",en:"Fanta",fr:"Fanta"},
+{it:"Coca Cola Zero",en:"Coca Cola Zero",fr:"Coca Cola Zero"},
+{it:"Coca Cola",en:"Coca Cola",fr:"Coca Cola"},
+{it:"Gingerino",en:"Gingerino",fr:"Gingerino"},
+{it:"Crodino",en:"Crodino",fr:"Crodino"},
+{it:"San Bitter",en:"San Bitter",fr:"San Bitter"},
+{it:"Aperol",en:"Aperol",fr:"Aperol"},
+{it:"Campari",en:"Campari",fr:"Campari"},
+{it:"Select",en:"Select",fr:"Select"},
+{it:"Cynar",en:"Cynar",fr:"Cynar"},
+{it:"Hugo",en:"Hugo",fr:"Hugo"},
+{it:"Becks",en:"Becks",fr:"Becks"},
+{it:"Peroni",en:"Peroni",fr:"Peroni"},
+{it:"Heineken",en:"Heineken",fr:"Heineken"},
+{it:"Leffe Rossa",en:"Leffe Red",fr:"Leffe Rouge"},
+{it:"Ichnusa",en:"Ichnusa",fr:"Ichnusa"},
+{it:"Corona",en:"Corona",fr:"Corona"},
+{it:"E",en:"And",fr:"Et"},
+{it:"O",en:"Or",fr:"Ou"},
+{it:"Di",en:"Of",fr:"De"},
+{it:"Con",en:"With",fr:"Avec"},
+{it:"Alle",en:"With",fr:"Aux"},
+{it:"Al",en:"With",fr:"Au"},
+{it:"Alla",en:"With",fr:"À La"},
+{it:"Dal",en:"With",fr:"Au"},
+{it:"Del",en:"Of",fr:"De"},
+{it:"Da",en:"From",fr:"De"}];
+function traduciNome(testo, lingua){
+  if(!testo || lingua==='it') return testo;
+  var out = testo;
+  TR_NOMI.slice().sort(function(a,b){ return b.it.length - a.it.length; }).forEach(function(p){
+    var re = new RegExp('\\b' + p.it.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g');
+    out = out.replace(re, p[lingua] || p.it);
+  });
+  return out;
+}
+function traduciNomi(lingua){
+  document.querySelectorAll('.item b').forEach(function(b){
+    if(!b.dataset.it) b.dataset.it = b.textContent.trim();
+    b.textContent = lingua==='it' ? b.dataset.it : traduciNome(b.dataset.it, lingua);
+  });
+  document.querySelectorAll('.variant-sel option').forEach(function(o){
+    if(!o.dataset.it) o.dataset.it = o.textContent.trim();
+    o.textContent = lingua==='it' ? o.dataset.it : traduciNome(o.dataset.it, lingua);
+  });
+}
+(function(){ document.querySelectorAll('.item b').forEach(function(b){ if(!b.dataset.it) b.dataset.it = b.textContent.trim(); });
+  document.querySelectorAll('.variant-sel option').forEach(function(o){ if(!o.dataset.it) o.dataset.it = o.textContent.trim(); }); })();
+
 function cambiaLinguaVetrina(lingua){
   try{ localStorage.setItem('cm-lingua-vetrina', lingua); }catch(e){}
   var sel = document.getElementById('selLingua'); if(sel) sel.value = lingua;
   if(lingua === 'it'){ location.reload(); return; }
+  traduciNomi(lingua);
   document.querySelectorAll('[data-tr]').forEach(function(el){
     var d = TR_VETRINA[el.getAttribute('data-tr')];
     if(d && d[lingua]) el.textContent = d[lingua];
