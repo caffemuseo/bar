@@ -78,42 +78,30 @@ section{margin-top:26px}
 <header>
 <div class="top"><div class="logo">CAFFÈ MUSEO</div><label style="display:flex;align-items:center;gap:6px;color:#FFD400;font-size:12px;font-weight:900">🌐 LANGUAGE <select id="selLingua" onchange="cambiaLinguaVetrina(this.value)" style="background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:10px;padding:7px 8px;font-weight:900;font-size:13px;cursor:pointer"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option></select></label></div><div class="search"><input id="q" type="search" placeholder="Cerca... es. carbonara, salmone, toast, insalata" oninput="filtra()"></div>
 <nav id="catnav">
-<a data-tr="cat_primi" href="#primi" class="active">Primi</a><a data-tr="cat_stagionali" href="#stagionali">Stagionali</a><a data-tr="cat_secondi" href="#secondi">Secondi</a><a data-tr="cat_riso" href="#riso">Riso & Cous Cous</a><a data-tr="cat_toast" href="#toast">Toast</a><a data-tr="cat_wrap" href="#wrap">Wrap</a><a data-tr="cat_piadine" href="#piadine">Piadine</a><a data-tr="cat_panini" href="#panini">Focacce & Panini</a><a data-tr="cat_insalatone" href="#insalatone">Insalatone</a><a data-tr="cat_dolci" href="#dolci">Dolci Nutella</a><a data-tr="cat_club" href="#club">Club Sandwich</a><a data-tr="cat_bibite" href="#bibite">Bibite</a><a data-tr="cat_caffe" href="#caffe">Caffetteria</a><a data-tr="cat_brioche" href="#brioche">Brioche</a>
+<a data-tr="cat_primi" href="#primi" class="active">Primi</a><a data-tr="cat_secondi" href="#secondi">Secondi</a><a data-tr="cat_riso" href="#riso">Riso & Cous Cous</a><a data-tr="cat_toast" href="#toast">Toast</a><a data-tr="cat_wrap" href="#wrap">Wrap</a><a data-tr="cat_piadine" href="#piadine">Piadine</a><a data-tr="cat_panini" href="#panini">Focacce & Panini</a><a data-tr="cat_insalatone" href="#insalatone">Insalatone</a><a data-tr="cat_dolci" href="#dolci">Dolci Nutella</a><a data-tr="cat_club" href="#club">Club Sandwich</a><a data-tr="cat_bibite" href="#bibite">Bibite</a><a data-tr="cat_caffe" href="#caffe">Caffetteria</a><a data-tr="cat_brioche" href="#brioche">Brioche</a>
 </nav>
 </header>
 <main>
 
 <p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.</p>
 
-<section id="primi"><div class="sec-head"><h2 data-tr="sec_primi">Primi piatti</h2><span>Classici</span></div><div class="card">
-<div class="item"><div><b>Lasagne</b><small>Scegli le lasagne:</small><div class="variant"><select class="variant-sel" aria-label="Scegli le lasagne:"><option>ragù</option><option>ai funghi</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 €</div></div>
-<div class="item"><div><b>Pasta</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option>al ragù</option><option>al pomodoro</option><option>al pesto</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">7 €</div></div>
-<div class="item"><div><b>Pasta cacio e pepe</b><small>oppure Pasta alle verdure</small></div><div class="price">8 €</div></div>
-<div class="item"><div><b>Pasta amatriciana</b><small>oppure Pasta carbonara</small></div><div class="price">8 €</div></div>
+<section id="primi"><div class="sec-head"><h2 data-tr="sec_primi">Primi piatti</h2><span>Alcuni prodotti sono stagionali, chiedere per la disponibilità</span></div><div class="card">
+<div class="item"><div><b>Lasagne</b><small>Scegli le lasagne:</small><div class="variant"><select class="variant-sel" aria-label="Scegli le lasagne:"><option data-price="8 €">ragù</option><option data-price="8 €">ai funghi</option><option data-price="8 €">radicchio</option><option data-price="8 €">asparagi</option></select><small class="nota-disp">Alcuni prodotti sono stagionali, chiedere per la disponibilità</small><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 €</div></div>
+<div class="item"><div><b>Pasta</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option data-price="7 €">al ragù</option><option data-price="7 €">al pomodoro</option><option data-price="7 €">al pesto</option><option data-price="8 €">cacio e pepe</option><option data-price="8 €">amatriciana</option><option data-price="8 €">alle verdure</option><option data-price="8 €">carbonara</option><option data-price="8 €">e fagioli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">7 €</div></div>
 <div class="item"><div><b>Pasta salmone, philadelphia e zucchine</b></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Pasta tonno, olive, pomodoro crispy</b></div><div class="price">8 €</div></div>
 <div class="item"><div><b>Pasta zucchine e speck</b></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Pasta gamberetti e zucchine</b></div><div class="price">9 €</div></div>
-<div class="item"><div><b>Gnocchi</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option>al ragù</option><option>al pomodoro</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 €</div></div>
-<div class="item"><div><b>Gnocchi cacio e pepe</b></div><div class="price">9 €</div></div>
-<div class="item"><div><b>Risotto con salsiccia</b></div><div class="price">8 €</div></div>
-<div class="item"><div><b>Paccheri al ragù di seppia</b></div><div class="price">12 €</div></div>
-</div></section>
-
-<section id="stagionali"><div class="sec-head"><h2>Primi stagionali</h2><span>Chiedi disponibilità</span></div><div class="card">
-<div class="item"><div><b>Lasagne radicchio</b></div><div class="price">8 €</div></div>
-<div class="item"><div><b>Pasta e fagioli</b></div><div class="price">8 €</div></div>
-<div class="item"><div><b>Lasagne asparagi</b></div><div class="price">8 €</div></div>
-<div class="item"><div><b>Zuppa toscana</b><small>oppure Zuppa cereali e legumi</small></div><div class="price">9 €</div></div>
-<div class="item"><div><b>Risotto</b><small>Scegli il risotto:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il risotto"><option>Radicchio</option><option>Funghi</option><option>Asparagi</option><option>Zafferano</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Gnocchi</b><small>Scegli il condimento:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il condimento:"><option data-price="8 €">al ragù</option><option data-price="8 €">al pomodoro</option><option data-price="9 €">cacio e pepe</option><option data-price="9 €">alla sorrentina</option></select><small class="nota-disp">Alcuni prodotti sono stagionali, chiedere per la disponibilità</small><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 €</div></div>
+<div class="item"><div><b>Risotto</b><small>Scegli il risotto:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il risotto"><option data-price="9 €">Radicchio</option><option data-price="9 €">Funghi</option><option data-price="9 €">Asparagi</option><option data-price="9 €">Zafferano</option><option data-price="8 €">con salsiccia</option></select><small class="nota-disp">Alcuni prodotti sono stagionali, chiedere per la disponibilità</small><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Zuppa</b><small>Scegli la zuppa:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la zuppa"><option data-price="9 €">toscana</option><option data-price="9 €">cereali e legumi</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Melanzane parmigiana</b></div><div class="price">9 €</div></div>
-<div class="item"><div><b>Gnocchi alla sorrentina</b></div><div class="price">9 €</div></div>
+<div class="item"><div><b>Paccheri al ragù di seppia</b></div><div class="price">12 €</div></div>
 </div></section>
 
 <section id="secondi"><div class="sec-head"><h2 data-tr="sec_secondi">Secondi piatti</h2><span>Con contorno</span></div><div class="card">
 <div class="item"><div><b>Secondo</b><small>Scegli il secondo e il contorno:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il secondo"><option>Cotoletta</option><option>Hamburger</option><option>Petto di pollo</option><option>Alette di pollo</option><option>Hamburger vegetale</option></select><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate fritte</option><option>Patate arrosto</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiDoppiaVariante(this)">+ Aggiungi</button></div></div><div class="price">9 €</div></div>
 <div class="item"><div><b>Contorno</b><small>Scegli il contorno:</small><div class="variant"><small class="nota-disp">Per la disponibilità di alcuni prodotti chiedere</small><select class="variant-sel" aria-label="Scegli il contorno"><option>Patate fritte</option><option>Patate arrosto</option><option>Insalata mista</option><option>Erbette</option><option>Peperonata</option><option>Piselli</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">4,50 €</div></div>
-<div class="item"><div><b>Disponibilità</b><small>Chiedere al banco per disponibilità del giorno</small></div><div class="price">—</div></div>
 </div></section>
 
 <section id="riso"><div class="sec-head"><h2 data-tr="sec_riso">Riso & Cous Cous</h2><span>Freschi</span></div><div class="card">
@@ -317,12 +305,22 @@ function aggiungiDoppiaVariante(btn){
   if(idx >= 0) sel.splice(idx, 1); else sel.push({nome: nome, prezzo: prezzo});
   aggiorna();
 }
+function aggiornaPrezzoVariante(selBox){
+  var opt = selBox.selectedOptions && selBox.selectedOptions[0];
+  if(!opt || !opt.dataset.price) return;
+  var el = selBox.closest('.item'); if(!el) return;
+  var pr = el.querySelector('.price'); if(pr) pr.textContent = opt.dataset.price;
+}
+document.querySelectorAll('.variant-sel').forEach(function(s){
+  s.addEventListener('change', function(){ aggiornaPrezzoVariante(s); });
+  aggiornaPrezzoVariante(s);
+});
 function aggiungiVariante(btn){
   var el = btn.closest('.item'); if(!el) return;
   var selBox = el.querySelector('.variant-sel'); if(!selBox) return;
   var base = nomePiatto(el); var variante = selBox.value;
   var nome = base + ' ' + variante;
-  var prezzo = prezzoTesto(el);
+  var prezzo = (selBox.selectedOptions && selBox.selectedOptions[0] && selBox.selectedOptions[0].dataset.price) || prezzoTesto(el);
   var idx = sel.findIndex(function(s){ return s.nome === nome; });
   if(idx >= 0) sel.splice(idx, 1); else sel.push({nome: nome, prezzo: prezzo});
   aggiorna();
