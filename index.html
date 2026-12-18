@@ -432,11 +432,12 @@ function creaLinkGestionale(){
   let ora=document.getElementById('orarioArrivo').value;
   let persone=document.getElementById('numPersone').value;
   let note=document.getElementById('noteOrdine').value.trim();
-  let dati={tipo:tipoOrdine,posto:tipoOrdine==='locale'?postoLocale:'',nome:nome,ora:ora,persone:tipoOrdine==='locale'?persone:'',note:note,piatti:sel.flatMap(function(s){ return Array.from({length:(s.qta||1)}, function(){ return {nome:s.nome, prezzo:s.prezzo}; }); }),quando:new Date().toISOString()};
-  // Base64 URL-safe, così il link sta in WhatsApp
-  let json=JSON.stringify(dati);
-  let b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return 'https://caffemuseo.github.io/gestione/?import='+b64;
+  // Codice corto v2: niente JSON, solo l'essenziale separato da |
+  let piatti=sel.map(function(s){ return (s.qta||1)+'*'+encodeURIComponent(s.nome).replace(/%20/g,'_')+'*'+prezzoNum(s.prezzo); }).join(';');
+  let payload=['2', tipoOrdine==='asporto'?'A':'L', tipoOrdine==='locale'?(postoLocale==='fuori'?'F':'D'):'-',
+    encodeURIComponent(nome).replace(/%20/g,'_'), ora, tipoOrdine==='locale'?persone:'', encodeURIComponent(note).replace(/%20/g,'_'), piatti].join('|');
+  let b64=btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return 'https://caffemuseo.github.io/gestione/?i='+b64;
 }
 function copiaLink(){
   if(sel.length===0){alert('Seleziona almeno un piatto');return;}
@@ -456,7 +457,7 @@ function inviaWA(){
   let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE — '+(postoLocale==='fuori' ? 'FUORI (PLATEATICO)' : 'DENTRO') : '🥡 ASPORTO';
   let righe = sel.map((s,i)=> (i+1)+'. '+((s.qta||1)>1 ? (s.qta+' × ') : '')+s.nome+' — '+fmtEuro(prezzoNum(s.prezzo)*(s.qta||1))+((s.qta||1)>1 ? ' ('+s.prezzo+' cad.)' : '')).join('\n')+'\n\n💶 Totale: '+fmtEuro(totEuro());
   let link=creaLinkGestionale();
-  let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\n👉 APRI NEL GESTIONALE (per il bar):\n'+link+'\n\nGrazie!';
+  let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\nGrazie!\n\n\n\n\n\n\n\n⚠️ Non cancellare la riga qui sotto, serve al bar:\n'+link;
   mostraAnteprima(msg, tipoTxt, nome, ora, persone, note);
 }
 
