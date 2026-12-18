@@ -457,7 +457,7 @@ function inviaWA(){
   let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE — '+(postoLocale==='fuori' ? 'FUORI (PLATEATICO)' : 'DENTRO') : '🥡 ASPORTO';
   let righe = sel.map((s,i)=> (i+1)+'. '+((s.qta||1)>1 ? (s.qta+' × ') : '')+s.nome+' — '+fmtEuro(prezzoNum(s.prezzo)*(s.qta||1))+((s.qta||1)>1 ? ' ('+s.prezzo+' cad.)' : '')).join('\n')+'\n\n💶 Totale: '+fmtEuro(totEuro());
   let link=creaLinkGestionale();
-  let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\nGrazie!\n\n\n\n\n\n\n\n⚠️ Non cancellare la riga qui sotto, serve al bar:\n'+link;
+  let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\nGrazie!\n\n\n\n\n\n\n\n⚠️ Non cancellare la riga qui sotto, serve al bar:\n'+link+'\n\n\n\n\n\n\n\n\n\n\n\n👆 Scorri su per vedere il tuo ordine all\u2019inizio.\nPremi il tasto verde per inviare ✅';
   mostraAnteprima(msg, tipoTxt, nome, ora, persone, note);
 }
 
