@@ -101,6 +101,13 @@ section{margin-top:26px}
 .leg-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:8px}
 .leg-grid span{font-size:12px}
 .leg-grid b{color:#FFE135}
+.riga-ordine{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.35)}
+.ro-nome{flex:1;font-weight:700;line-height:1.25}.ro-nome small{display:block;font-weight:400;opacity:.75;font-size:11px}
+.ro-qta{display:flex;align-items:center;gap:8px}.ro-qta b{min-width:20px;text-align:center;font-size:16px}
+.qbtn{width:34px;height:34px;border-radius:50%;border:2px solid #111;background:#FFD400;color:#111;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:0}
+.ro-tot{font-weight:900;min-width:64px;text-align:right}
+.riga-totale{display:flex;justify-content:space-between;font-weight:900;font-size:16px;padding:10px 0 2px}
+.ant-tipo{font-weight:900;margin:0 0 4px}.ant-dati{margin:0 0 10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -313,32 +320,54 @@ section{margin-top:26px}
 
 <div style="display:flex;gap:8px;margin-top:10px"><button onclick="svuota()" style="background:#2713E7;color:#fff;border:2px solid #FFD400;border-radius:10px;padding:10px;font-weight:900;flex:1">Svuota</button><button onclick="inviaWA()" style="background:#FFD400;color:#111;border:2px solid #111;border-radius:10px;padding:12px;font-weight:900;flex:2">📲 Invia su WhatsApp</button></div>
 </div>
+<div id="anteprima" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:flex-end;justify-content:center" onclick="if(event.target===this)chiudiAnteprima()">
+<div style="background:#fff;color:#111;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 18px 22px;max-height:88vh;overflow:auto">
+<h3 style="margin:0 0 4px;font-size:20px">👀 Controlla il tuo ordine</h3>
+<p style="margin:0 0 12px;font-size:13px;color:#444">È questo che mandi su WhatsApp. Se va bene conferma, altrimenti torna indietro e modifica con i tasti + e −.</p>
+<div id="anteprimaCorpo"></div>
+<div style="display:flex;gap:8px;margin-top:16px">
+<button type="button" onclick="chiudiAnteprima()" style="flex:1;background:#fff;color:#111;border:2px solid #111;border-radius:10px;padding:12px;font-weight:900">✏️ Modifica</button>
+<button type="button" onclick="confermaInvio()" style="flex:2;background:#FFD400;color:#111;border:2px solid #111;border-radius:10px;padding:12px;font-weight:900">📲 Conferma e invia</button>
+</div></div></div>
 <div class="fab" id="fabBar"><a class="btn btn-light" href="#cartbar" id="fabVaiOrdine" style="display:none">Vai al modulo ordine</a><a class="btn btn-light" href="#primi" id="fabTornaSu">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script>
 let sel=[];
+function prezzoNum(s){ var n=parseFloat(String(s||'').replace(',','.').replace(/[^0-9.]/g,'')); return isNaN(n)?0:n; }
+function fmtEuro(n){ return n.toFixed(2).replace('.',',')+' €'; }
+function qtaDi(nome){ var s=sel.find(function(x){return x.nome===nome;}); return s?(s.qta||1):0; }
+function totPezzi(){ return sel.reduce(function(a,s){return a+(s.qta||1);},0); }
+function totEuro(){ return sel.reduce(function(a,s){return a+prezzoNum(s.prezzo)*(s.qta||1);},0); }
+function aggiungiSel(nome,prezzo){ var s=sel.find(function(x){return x.nome===nome;}); if(s){ s.qta=(s.qta||1)+1; } else { sel.push({nome:nome,prezzo:prezzo,qta:1}); } aggiorna(); }
+function cambiaQta(i,delta){ if(!sel[i]) return; sel[i].qta=(sel[i].qta||1)+delta; if(sel[i].qta<=0) sel.splice(i,1); aggiorna(); }
+
 function prezzoTesto(el){return el.querySelector('.price')?el.querySelector('.price').textContent.trim().split(' ')[0]+' €':''}
 function nomePiatto(el){var b=el.querySelector('b'); if(!b) return ''; return b.dataset.it || b.textContent.trim();}
 function aggiorna(){
-  document.getElementById('cartcount').textContent=sel.length+' piatt'+(sel.length==1?'o':'i')+' selezionat'+(sel.length==1?'o':'i');
-  document.getElementById('fabcount').textContent=sel.length;
-  document.getElementById('cartlist').innerHTML=sel.map((s,i)=> (i+1)+'. '+s.nome+' — '+s.prezzo).join('<br>');
+  var pezzi=totPezzi();
+  document.getElementById('cartcount').textContent=pezzi+' piatt'+(pezzi==1?'o':'i')+' selezionat'+(pezzi==1?'o':'i');
+  document.getElementById('fabcount').textContent=pezzi;
+  document.getElementById('cartlist').innerHTML = sel.length ? sel.map(function(s,i){
+    var q=s.qta||1;
+    return '<div class="riga-ordine"><span class="ro-nome">'+s.nome+'<small>'+s.prezzo+' cad.</small></span>'
+      +'<span class="ro-qta"><button type="button" class="qbtn" onclick="cambiaQta('+i+',-1)" aria-label="Togli uno">−</button><b>'+q+'</b><button type="button" class="qbtn" onclick="cambiaQta('+i+',1)" aria-label="Aggiungi uno">+</button></span>'
+      +'<span class="ro-tot">'+fmtEuro(prezzoNum(s.prezzo)*q)+'</span></div>';
+  }).join('') + '<div class="riga-totale"><span>Totale</span><span>'+fmtEuro(totEuro())+'</span></div>' : '';
   document.getElementById('cartbar').classList.toggle('show',sel.length>0);
   var _vo=document.getElementById('fabVaiOrdine'), _ts=document.getElementById('fabTornaSu'); if(_vo) _vo.style.display = sel.length>0 ? '' : 'none'; if(_ts) _ts.style.display = sel.length>0 ? 'none' : '';
   document.querySelectorAll('.item').forEach(el=>{
     let n=nomePiatto(el); let btn=el.querySelector('.add');
-    if(btn && !el.querySelector('.variant-sel')){ btn.classList.toggle('selected', sel.some(s=>s.nome===n)); btn.textContent= sel.some(s=>s.nome===n) ? '✓ Aggiunto — tocca per togliere' : '+ Aggiungi'; }
+    if(btn && !el.querySelector('.variant-sel')){ btn.classList.toggle('selected', qtaDi(n)>0); btn.textContent= qtaDi(n)>0 ? '✓ Aggiunto ×'+qtaDi(n)+' — tocca per +1' : '+ Aggiungi'; }
+    else if(btn){ var _s=el.querySelector('.variant-sel'); var _o=_s.selectedOptions&&_s.selectedOptions[0]; var _nome=n+' '+((_o&&_o.dataset.it)||_s.value); var _q=qtaDi(_nome); btn.classList.toggle('selected',_q>0); btn.textContent=_q>0?'✓ Aggiunto ×'+_q+' — tocca per +1':'+ Aggiungi'; }
   });
   // Aggiorna bottoni varianti
   document.querySelectorAll('.variant button').forEach(b=>{
-    let key=b.dataset.key; b.classList.toggle('selected', sel.some(s=>s.nome===key));
-    if(b.classList.contains('pat')) b.textContent = sel.some(s=>s.nome===key) ? '✓ Aggiungi + Patatine — togli' : '🥡 Aggiungi + Patatine — '+(b.dataset.price || '');
-    else b.textContent = sel.some(s=>s.nome===key) ? '✓ Aggiungi — togli' : 'Aggiungi — '+(b.dataset.price || '');
+    let key=b.dataset.key; if(!key){ var _el=b.closest('.item'); var _s=_el&&_el.querySelector('.variant-sel'); var _o=_s&&_s.selectedOptions&&_s.selectedOptions[0]; var _nome=_el?nomePiatto(_el)+' '+((_o&&_o.dataset.it)||(_s?_s.value:'')):''; var _q=qtaDi(_nome); b.classList.toggle('selected',_q>0); b.textContent=_q>0?'✓ Aggiunto ×'+_q+' — tocca per +1':'+ Aggiungi'; return; } b.classList.toggle('selected', sel.some(s=>s.nome===key));
+    if(b.classList.contains('pat')) b.textContent = qtaDi(key)>0 ? '✓ Aggiungi + Patatine ×'+qtaDi(key)+' — tocca per +1' : '🥡 Aggiungi + Patatine — '+(b.dataset.price || '');
+    else b.textContent = qtaDi(key)>0 ? '✓ Aggiungi ×'+qtaDi(key)+' — tocca per +1' : 'Aggiungi — '+(b.dataset.price || '');
   });
 }
 function toggleVariant(btn){
   let key=btn.dataset.key; let price=btn.dataset.price;
-  let idx=sel.findIndex(s=>s.nome===key);
-  if(idx>=0) sel.splice(idx,1); else sel.push({nome:key,prezzo:price});
-  aggiorna();
+  aggiungiSel(key,price);
 }
 function aggiungiDoppiaVariante(btn){
   var el = btn.closest('.item'); if(!el) return;
@@ -346,9 +375,7 @@ function aggiungiDoppiaVariante(btn){
   var base = nomePiatto(el);
   var _o0 = sels[0].selectedOptions && sels[0].selectedOptions[0]; var _o1 = sels[1].selectedOptions && sels[1].selectedOptions[0]; var nome = base + ' ' + ((_o0 && _o0.dataset.it) || sels[0].value) + ' + ' + ((_o1 && _o1.dataset.it) || sels[1].value);
   var prezzo = prezzoTesto(el);
-  var idx = sel.findIndex(function(x){ return x.nome === nome; });
-  if(idx >= 0) sel.splice(idx, 1); else sel.push({nome: nome, prezzo: prezzo});
-  aggiorna();
+  aggiungiSel(nome, prezzo);
 }
 function aggiornaPrezzoVariante(selBox){
   var opt = selBox.selectedOptions && selBox.selectedOptions[0];
@@ -366,15 +393,11 @@ function aggiungiVariante(btn){
   var base = nomePiatto(el); var _o = selBox.selectedOptions && selBox.selectedOptions[0]; var variante = (_o && _o.dataset.it) || selBox.value;
   var nome = base + ' ' + variante;
   var prezzo = (selBox.selectedOptions && selBox.selectedOptions[0] && selBox.selectedOptions[0].dataset.price) || prezzoTesto(el);
-  var idx = sel.findIndex(function(s){ return s.nome === nome; });
-  if(idx >= 0) sel.splice(idx, 1); else sel.push({nome: nome, prezzo: prezzo});
-  aggiorna();
+  aggiungiSel(nome, prezzo);
 }
 function toggle(el){
   let n=nomePiatto(el); let p=prezzoTesto(el);
-  let idx=sel.findIndex(s=>s.nome===n);
-  if(idx>=0) sel.splice(idx,1); else sel.push({nome:n,prezzo:p});
-  aggiorna();
+  aggiungiSel(n,p);
 }
 let tipoOrdine='locale';
 var postoLocale='';
@@ -386,7 +409,7 @@ function creaLinkGestionale(){
   let ora=document.getElementById('orarioArrivo').value;
   let persone=document.getElementById('numPersone').value;
   let note=document.getElementById('noteOrdine').value.trim();
-  let dati={tipo:tipoOrdine,posto:tipoOrdine==='locale'?postoLocale:'',nome:nome,ora:ora,persone:tipoOrdine==='locale'?persone:'',note:note,piatti:sel,quando:new Date().toISOString()};
+  let dati={tipo:tipoOrdine,posto:tipoOrdine==='locale'?postoLocale:'',nome:nome,ora:ora,persone:tipoOrdine==='locale'?persone:'',note:note,piatti:sel.flatMap(function(s){ return Array.from({length:(s.qta||1)}, function(){ return {nome:s.nome, prezzo:s.prezzo}; }); }),quando:new Date().toISOString()};
   // Base64 URL-safe, così il link sta in WhatsApp
   let json=JSON.stringify(dati);
   let b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -408,11 +431,27 @@ function inviaWA(){
   if(tipoOrdine==='locale' && !postoLocale){alert('Scegli se mangi dentro o fuori nel plateatico');var _cb3=document.getElementById('cartbar'); if(_cb3){ _cb3.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
   if(!ora){alert('Inserisci orario di arrivo');var _cb2=document.getElementById('cartbar'); if(_cb2){ _cb2.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
   let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE — '+(postoLocale==='fuori' ? 'FUORI (PLATEATICO)' : 'DENTRO') : '🥡 ASPORTO';
-  let righe = sel.map((s,i)=> (i+1)+'. '+s.nome+' — '+s.prezzo).join('\n');
+  let righe = sel.map((s,i)=> (i+1)+'. '+((s.qta||1)>1 ? (s.qta+' × ') : '')+s.nome+' — '+fmtEuro(prezzoNum(s.prezzo)*(s.qta||1))+((s.qta||1)>1 ? ' ('+s.prezzo+' cad.)' : '')).join('\n')+'\n\n💶 Totale: '+fmtEuro(totEuro());
   let link=creaLinkGestionale();
   let msg = 'Ciao Caffè Museo! Nuovo ordine:\n\n'+tipoTxt+'\n👤 Nome: '+nome+'\n🕐 Arrivo: '+ora+(tipoOrdine==='locale' ? '\n👥 Persone: '+persone : '')+(note ? '\n📝 Note: '+note : '')+'\n\n--- ORDINE ---\n'+righe+'\n\n👉 APRI NEL GESTIONALE (per il bar):\n'+link+'\n\nGrazie!';
-  window.open('https://wa.me/393479053477?text='+encodeURIComponent(msg),'_blank');
+  mostraAnteprima(msg, tipoTxt, nome, ora, persone, note);
 }
+
+var _msgWA='';
+function mostraAnteprima(msg, tipoTxt, nome, ora, persone, note){
+  _msgWA = msg;
+  var righe = sel.map(function(s){ var q=s.qta||1;
+    return '<div class="riga-ordine"><span class="ro-nome">'+q+' × '+s.nome+'<small>'+s.prezzo+' cad.</small></span><span class="ro-tot">'+fmtEuro(prezzoNum(s.prezzo)*q)+'</span></div>';
+  }).join('');
+  document.getElementById('anteprimaCorpo').innerHTML =
+    '<p class="ant-tipo">'+tipoTxt+'</p>'
+    +'<p class="ant-dati">👤 '+nome+' &nbsp;·&nbsp; 🕐 '+ora+(tipoOrdine==='locale' ? ' &nbsp;·&nbsp; 👥 '+persone+' persone' : '')+(note ? '<br>📝 '+note : '')+'</p>'
+    + righe
+    + '<div class="riga-totale"><span>Totale da pagare al banco</span><span>'+fmtEuro(totEuro())+'</span></div>';
+  document.getElementById('anteprima').style.display='flex';
+}
+function chiudiAnteprima(){ document.getElementById('anteprima').style.display='none'; }
+function confermaInvio(){ chiudiAnteprima(); window.open('https://wa.me/393479053477?text='+encodeURIComponent(_msgWA),'_blank'); }
 function filtra(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.item').forEach(function(el){el.classList.toggle('hidden',q && !el.textContent.toLowerCase().includes(q))});document.querySelectorAll('section').forEach(function(s){var vis=[...s.querySelectorAll('.item')].some(i=>!i.classList.contains('hidden'));s.classList.toggle('hidden',q && !vis)})}
 // Menù categorie: segue la sezione dove sei (click e scroll)
 (function(){
@@ -555,7 +594,7 @@ sistemaRigheTendine();
 function sistemaRigheSingole(){
   document.querySelectorAll('.item').forEach(function(el){
     if(el.dataset.singolaOk) return;
-    if(el.querySelector('.variant')) return; // tendine e versioni P: non toccare
+    if(el.querySelector('.variant')||el.querySelector('.variant-sel')||el.querySelector('.riga-piatto')) return; // tendine e versioni P: non toccare
     var addBtn = el.querySelector('.add'); if(!addBtn) return;
     el.dataset.singolaOk = '1';
     var left = el.querySelector('div'); if(!left) return;
