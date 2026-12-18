@@ -109,6 +109,14 @@ section{margin-top:26px}
 .riga-totale{display:flex;justify-content:space-between;font-weight:900;font-size:16px;padding:10px 0 2px}
 .ant-tipo{font-weight:900;margin:0 0 4px}.ant-dati{margin:0 0 10px;font-size:14px}
 .riga-contorno{margin-top:8px}.etichetta-contorno{font-weight:900;color:#fff;white-space:nowrap;font-size:15px;flex:0 0 auto}.riga-piatto .sel-wrap{min-width:104px}
+.meno{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:2px solid #111;background:#fff;color:#111;font-size:20px;font-weight:900;line-height:1;cursor:pointer;padding:0;margin-left:6px;vertical-align:middle}
+#fabBar .btn-light{background:#25D366;color:#111;border:2px solid #111}
+#fabBar .btn-accent{background:#25D366 !important;color:#111 !important;border:2px solid #111 !important}
+#fabVaiOrdine,#fabTornaSu{background:#25D366 !important;color:#111 !important;border:2px solid #111 !important}
+.riga-piatto{gap:6px}.riga-piatto .sel-wrap{min-width:82px}.riga-piatto .add{padding:7px 9px}
+.etichetta-contorno{font-size:14px}.meno{width:30px;height:30px;margin-left:2px}
+.riga-piatto .variant-sel{padding-right:34px;font-size:15px}.riga-piatto .sel-freccia{right:8px;font-size:22px}
+.riga-piatto .variant-sel{font-size:14px;padding-left:8px}
 </style>
 </head>
 <body>
@@ -342,6 +350,17 @@ function cambiaQta(i,delta){ if(!sel[i]) return; sel[i].qta=(sel[i].qta||1)+delt
 
 function prezzoTesto(el){return el.querySelector('.price')?el.querySelector('.price').textContent.trim().split(' ')[0]+' €':''}
 function nomePiatto(el){var b=el.querySelector('b'); if(!b) return ''; return b.dataset.it || b.textContent.trim();}
+function togliUno(btn){ var i=sel.findIndex(function(s){return s.nome===btn.dataset.nome;}); if(i>=0) cambiaQta(i,-1); }
+function assicuraMeno(btn, nome){
+  var meno = btn.nextElementSibling;
+  if(!meno || !meno.classList || !meno.classList.contains('meno')){
+    meno = document.createElement('button'); meno.type='button'; meno.className='meno'; meno.textContent='−';
+    meno.setAttribute('aria-label','Togli uno'); meno.onclick=function(){ togliUno(meno); };
+    btn.after(meno);
+  }
+  meno.dataset.nome = nome;
+  meno.style.display = qtaDi(nome)>0 ? '' : 'none';
+}
 function aggiorna(){
   var pezzi=totPezzi();
   document.getElementById('cartcount').textContent=pezzi+' piatt'+(pezzi==1?'o':'i')+' selezionat'+(pezzi==1?'o':'i');
@@ -356,14 +375,15 @@ function aggiorna(){
   var _vo=document.getElementById('fabVaiOrdine'), _ts=document.getElementById('fabTornaSu'); if(_vo) _vo.style.display = sel.length>0 ? '' : 'none'; if(_ts) _ts.style.display = sel.length>0 ? 'none' : '';
   document.querySelectorAll('.item').forEach(el=>{
     let n=nomePiatto(el); let btn=el.querySelector('.add');
-    if(btn && !el.querySelector('.variant-sel')){ btn.classList.toggle('selected', qtaDi(n)>0); btn.textContent= qtaDi(n)>0 ? '✓ Aggiunto ×'+qtaDi(n)+'' : '+ Aggiungi'; }
-    else if(btn){ var _s=el.querySelector('.variant-sel'); var _o=_s.selectedOptions&&_s.selectedOptions[0]; var _sels=el.querySelectorAll('.variant-sel'); var _nome=_sels.length>1 ? n+' '+((_sels[0].selectedOptions[0]&&_sels[0].selectedOptions[0].dataset.it)||_sels[0].value)+' + '+((_sels[1].selectedOptions[0]&&_sels[1].selectedOptions[0].dataset.it)||_sels[1].value) : n+' '+((_o&&_o.dataset.it)||_s.value); var _q=qtaDi(_nome); btn.classList.toggle('selected',_q>0); btn.textContent=_q>0?'✓ Aggiunto ×'+_q+'':'+ Aggiungi'; }
+    if(btn && !el.querySelector('.variant-sel')){ btn.classList.toggle('selected', qtaDi(n)>0); btn.textContent= qtaDi(n)>0 ? '✓ Aggiunto ×'+qtaDi(n) : '+ Aggiungi'; assicuraMeno(btn,n); }
+    else if(btn){ var _s=el.querySelector('.variant-sel'); var _o=_s.selectedOptions&&_s.selectedOptions[0]; var _sels=el.querySelectorAll('.variant-sel'); var _nome=_sels.length>1 ? n+' '+((_sels[0].selectedOptions[0]&&_sels[0].selectedOptions[0].dataset.it)||_sels[0].value)+' + '+((_sels[1].selectedOptions[0]&&_sels[1].selectedOptions[0].dataset.it)||_sels[1].value) : n+' '+((_o&&_o.dataset.it)||_s.value); var _q=qtaDi(_nome); btn.classList.toggle('selected',_q>0); btn.textContent=_q>0?'✓ ×'+_q:'+ Aggiungi'; assicuraMeno(btn,_nome); }
   });
   // Aggiorna bottoni varianti
   document.querySelectorAll('.variant button').forEach(b=>{
     let key=b.dataset.key; if(!key){ var _el=b.closest('.item'); var _s=_el&&_el.querySelector('.variant-sel'); var _o=_s&&_s.selectedOptions&&_s.selectedOptions[0]; var _nome=_el?nomePiatto(_el)+' '+((_o&&_o.dataset.it)||(_s?_s.value:'')):''; var _q=qtaDi(_nome); b.classList.toggle('selected',_q>0); b.textContent=_q>0?'✓ Aggiunto ×'+_q+'':'+ Aggiungi'; return; } b.classList.toggle('selected', sel.some(s=>s.nome===key));
     if(b.classList.contains('pat')) b.textContent = qtaDi(key)>0 ? '✓ Aggiungi + Patatine ×'+qtaDi(key)+'' : '🥡 Aggiungi + Patatine — '+(b.dataset.price || '');
-    else b.textContent = qtaDi(key)>0 ? '✓ Aggiungi ×'+qtaDi(key)+'' : 'Aggiungi — '+(b.dataset.price || '');
+    else b.textContent = qtaDi(key)>0 ? '✓ Aggiungi ×'+qtaDi(key) : 'Aggiungi — '+(b.dataset.price || '');
+    assicuraMeno(b,key);
   });
 }
 function toggleVariant(btn){
