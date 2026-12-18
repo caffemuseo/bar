@@ -117,6 +117,7 @@ section{margin-top:26px}
 .etichetta-contorno{font-size:14px}.meno{width:30px;height:30px;margin-left:2px}
 .riga-piatto .variant-sel{padding-right:34px;font-size:15px}.riga-piatto .sel-freccia{right:8px;font-size:22px}
 .riga-piatto .variant-sel{font-size:14px;padding-left:8px}
+.variant .vrow{align-items:center}.variant .vrow .meno{flex:0 0 34px;width:34px;height:34px;background:#fff;color:#111;border:2px solid #111;border-radius:50%;padding:0;font-size:20px}
 </style>
 </head>
 <body>
@@ -380,6 +381,7 @@ function aggiorna(){
   });
   // Aggiorna bottoni varianti
   document.querySelectorAll('.variant button').forEach(b=>{
+    if(b.classList.contains('meno')) return;
     let key=b.dataset.key; if(!key){ var _el=b.closest('.item'); var _s=_el&&_el.querySelector('.variant-sel'); var _o=_s&&_s.selectedOptions&&_s.selectedOptions[0]; var _nome=_el?nomePiatto(_el)+' '+((_o&&_o.dataset.it)||(_s?_s.value:'')):''; var _q=qtaDi(_nome); b.classList.toggle('selected',_q>0); b.textContent=_q>0?'✓ Aggiunto ×'+_q+'':'+ Aggiungi'; return; } b.classList.toggle('selected', sel.some(s=>s.nome===key));
     if(b.classList.contains('pat')) b.textContent = qtaDi(key)>0 ? '✓ Aggiungi + Patatine ×'+qtaDi(key)+'' : '🥡 Aggiungi + Patatine — '+(b.dataset.price || '');
     else b.textContent = qtaDi(key)>0 ? '✓ Aggiungi ×'+qtaDi(key) : 'Aggiungi — '+(b.dataset.price || '');
