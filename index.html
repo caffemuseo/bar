@@ -12,6 +12,11 @@
 <meta name="apple-mobile-web-app-title" content="Caffè Museo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Menu Caffè Museo - Primi, Secondi, Toast, Wrap, Piadine, Panini, Insalatone, Bibite, Caffetteria">
+<script>
+var linguaVetrina='it';
+function tx(it,en,fr,de){ return linguaVetrina==='en'?en:linguaVetrina==='fr'?fr:linguaVetrina==='de'?de:it; }
+function nomeDisplay(n){ return (window.traduciNome && linguaVetrina!=='it') ? traduciNome(n,linguaVetrina) : n; }
+</script>
 <style>
 :root{--bg:#2713E7;--card:#FFFFFF;--ink:#111111;--muted:#5A5A5A;--accent:#FFD400;--accent2:#111111;--line:#E8DDD0;--blue:#2713E7}
 *{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:172px}
@@ -377,27 +382,27 @@ function assicuraMeno(btn, nome){
 }
 function aggiorna(){
   var pezzi=totPezzi();
-  document.getElementById('cartcount').textContent=pezzi+' piatt'+(pezzi==1?'o':'i')+' selezionat'+(pezzi==1?'o':'i');
+  document.getElementById('cartcount').textContent=pezzi+' '+tx(pezzi==1?'piatto selezionato':'piatti selezionati',pezzi==1?'dish selected':'dishes selected',pezzi==1?'plat sélectionné':'plats sélectionnés',pezzi==1?'Gericht ausgewählt':'Gerichte ausgewählt');
   document.getElementById('fabcount').textContent=pezzi;
   document.getElementById('cartlist').innerHTML = sel.length ? sel.map(function(s,i){
     var q=s.qta||1;
-    return '<div class="riga-ordine"><span class="ro-nome">'+s.nome+'<small>'+s.prezzo+' cad.</small></span>'
+    return '<div class="riga-ordine"><span class="ro-nome">'+nomeDisplay(s.nome)+'<small>'+s.prezzo+' '+tx('cad.','each','pièce','pro Stück')+'</small></span>'
       +'<span class="ro-qta"><button type="button" class="qbtn" onclick="cambiaQta('+i+',-1)" aria-label="Togli uno">−</button><b>'+q+'</b><button type="button" class="qbtn" onclick="cambiaQta('+i+',1)" aria-label="Aggiungi uno">+</button></span>'
       +'<span class="ro-tot">'+fmtEuro(prezzoNum(s.prezzo)*q)+'</span></div>';
-  }).join('') + '<div class="riga-totale"><span>Totale</span><span>'+fmtEuro(totEuro())+'</span></div>' : '';
+  }).join('') + '<div class="riga-totale"><span>'+tx('Totale','Total','Total','Gesamt')+'</span><span>'+fmtEuro(totEuro())+'</span></div>' : '';
   document.getElementById('cartbar').classList.toggle('show',sel.length>0);
   var _vo=document.getElementById('fabVaiOrdine'), _ts=document.getElementById('fabTornaSu'); if(_vo) _vo.style.display = sel.length>0 ? '' : 'none'; if(_ts) _ts.style.display = sel.length>0 ? 'none' : '';
   document.querySelectorAll('.item').forEach(el=>{
     let n=nomePiatto(el); let btn=el.querySelector('.add');
-    if(btn && !el.querySelector('.variant-sel')){ btn.classList.toggle('selected', qtaDi(n)>0); btn.textContent= qtaDi(n)>0 ? '✓ Aggiunto ×'+qtaDi(n) : '+ Aggiungi'; assicuraMeno(btn,n); }
-    else if(btn){ var _s=el.querySelector('.variant-sel'); var _o=_s.selectedOptions&&_s.selectedOptions[0]; var _sels=el.querySelectorAll('.variant-sel'); var _nome=_sels.length>1 ? n+' '+((_sels[0].selectedOptions[0]&&_sels[0].selectedOptions[0].dataset.it)||_sels[0].value)+' + '+((_sels[1].selectedOptions[0]&&_sels[1].selectedOptions[0].dataset.it)||_sels[1].value) : n+' '+((_o&&_o.dataset.it)||_s.value); var _q=qtaDi(_nome); btn.classList.toggle('selected',_q>0); btn.textContent=_q>0?'✓ ×'+_q:'+ Aggiungi'; assicuraMeno(btn,_nome); }
+    if(btn && !el.querySelector('.variant-sel')){ btn.classList.toggle('selected', qtaDi(n)>0); btn.textContent= qtaDi(n)>0 ? '✓ '+tx('Aggiunto','Added','Ajouté','Hinzugefügt')+' ×'+qtaDi(n) : '+ '+tx('Aggiungi','Add','Ajouter','Hinzufügen'); assicuraMeno(btn,n); }
+    else if(btn){ var _s=el.querySelector('.variant-sel'); var _o=_s.selectedOptions&&_s.selectedOptions[0]; var _sels=el.querySelectorAll('.variant-sel'); var _nome=_sels.length>1 ? n+' '+((_sels[0].selectedOptions[0]&&_sels[0].selectedOptions[0].dataset.it)||_sels[0].value)+' + '+((_sels[1].selectedOptions[0]&&_sels[1].selectedOptions[0].dataset.it)||_sels[1].value) : n+' '+((_o&&_o.dataset.it)||_s.value); var _q=qtaDi(_nome); btn.classList.toggle('selected',_q>0); btn.textContent=_q>0?'✓ '+tx('Aggiunto','Added','Ajouté','Hinzugefügt')+' ×'+_q:'+ '+tx('Aggiungi','Add','Ajouter','Hinzufügen'); assicuraMeno(btn,_nome); }
   });
   // Aggiorna bottoni varianti
   document.querySelectorAll('.variant button').forEach(b=>{
     if(b.classList.contains('meno')) return;
-    let key=b.dataset.key; if(!key){ var _el=b.closest('.item'); var _s=_el&&_el.querySelector('.variant-sel'); var _o=_s&&_s.selectedOptions&&_s.selectedOptions[0]; var _nome=_el?nomePiatto(_el)+' '+((_o&&_o.dataset.it)||(_s?_s.value:'')):''; var _q=qtaDi(_nome); b.classList.toggle('selected',_q>0); b.textContent=_q>0?'✓ Aggiunto ×'+_q+'':'+ Aggiungi'; return; } b.classList.toggle('selected', sel.some(s=>s.nome===key));
-    if(b.classList.contains('pat')) b.textContent = qtaDi(key)>0 ? '✓ Aggiungi + Patatine ×'+qtaDi(key)+'' : '🥡 Aggiungi + Patatine — '+(b.dataset.price || '');
-    else b.textContent = qtaDi(key)>0 ? '✓ Aggiungi ×'+qtaDi(key) : 'Aggiungi — '+(b.dataset.price || '');
+    let key=b.dataset.key; if(!key){ var _el=b.closest('.item'); var _s=_el&&_el.querySelector('.variant-sel'); var _o=_s&&_s.selectedOptions&&_s.selectedOptions[0]; var _nome=_el?nomePiatto(_el)+' '+((_o&&_o.dataset.it)||(_s?_s.value:'')):''; var _q=qtaDi(_nome); b.classList.toggle('selected',_q>0); b.textContent=_q>0?'✓ '+tx('Aggiunto','Added','Ajouté','Hinzugefügt')+' ×'+_q+'':'+ '+tx('Aggiungi','Add','Ajouter','Hinzufügen'); return; } b.classList.toggle('selected', sel.some(s=>s.nome===key));
+    if(b.classList.contains('pat')) b.textContent = qtaDi(key)>0 ? '✓ '+tx('Aggiungi + Patatine','Add + Chips','Ajouter + Frites','+ Pommes frites')+' ×'+qtaDi(key)+'' : '🥡 '+tx('Aggiungi + Patatine','Add + Chips','Ajouter + Frites','+ Pommes frites')+' — '+(b.dataset.price || '');
+    else b.textContent = qtaDi(key)>0 ? '✓ '+tx('Aggiungi','Add','Ajouter','Hinzufügen')+' ×'+qtaDi(key) : tx('Aggiungi','Add','Ajouter','Hinzufügen')+' — '+(b.dataset.price || '');
     assicuraMeno(b,key);
   });
 }
@@ -453,20 +458,20 @@ function creaLinkGestionale(){
   return 'https://caffemuseo.github.io/gestione/?i='+b64;
 }
 function copiaLink(){
-  if(sel.length===0){alert('Seleziona almeno un piatto');return;}
+  if(sel.length===0){alert(tx('Seleziona almeno un piatto','Select at least one dish','Sélectionnez au moins un plat','Wähle mindestens ein Gericht'));return;}
   let link=creaLinkGestionale();
   let box=document.getElementById('linkBox'); box.style.display='block'; box.innerHTML='Link creato — copialo e incollalo dove vuoi:<br><b>'+link+'</b>';
-  if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>alert('Link copiato!'));
+  if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>alert(tx('Link copiato!','Link copied!','Lien copié !','Link kopiert!')));
 }
 function inviaWA(){
-  if(sel.length===0){alert('Seleziona almeno un piatto con + Aggiungi');return;}
+  if(sel.length===0){alert(tx('Seleziona almeno un piatto con + Aggiungi','Select at least one dish with + Add','Sélectionnez au moins un plat avec + Ajouter','Wähle mindestens ein Gericht mit + Hinzufügen'));return;}
   let nome=document.getElementById('nomeCliente').value.trim();
   let ora=document.getElementById('orarioArrivo').value;
   let persone=document.getElementById('numPersone').value;
   let note=document.getElementById('noteOrdine').value.trim();
-  if(!nome){alert('Inserisci il tuo nome');var _cb=document.getElementById('cartbar'); if(_cb){ _cb.scrollIntoView({block:'start', behavior:'smooth'}); } setTimeout(function(){ document.getElementById('nomeCliente').focus(); }, 400); return;}
-  if(tipoOrdine==='locale' && !postoLocale){alert('Scegli se mangi dentro o fuori nel plateatico');var _cb3=document.getElementById('cartbar'); if(_cb3){ _cb3.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
-  if(!ora){alert('Inserisci orario di arrivo');var _cb2=document.getElementById('cartbar'); if(_cb2){ _cb2.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
+  if(!nome){alert(tx('Inserisci il tuo nome','Enter your name','Entrez votre nom','Gib deinen Namen ein'));var _cb=document.getElementById('cartbar'); if(_cb){ _cb.scrollIntoView({block:'start', behavior:'smooth'}); } setTimeout(function(){ document.getElementById('nomeCliente').focus(); }, 400); return;}
+  if(tipoOrdine==='locale' && !postoLocale){alert(tx('Scegli se mangi dentro o fuori nel plateatico','Choose inside or outside on the terrace','Choisissez dedans ou dehors en terrasse','Wähle drinnen oder draußen auf der Terrasse'));var _cb3=document.getElementById('cartbar'); if(_cb3){ _cb3.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
+  if(!ora){alert(tx('Inserisci orario di arrivo','Enter your arrival time','Entrez l\'heure d\'arrivée','Gib die Ankunftszeit ein'));var _cb2=document.getElementById('cartbar'); if(_cb2){ _cb2.scrollIntoView({block:'start', behavior:'smooth'}); } return;}
   let tipoTxt = tipoOrdine==='locale' ? '🍽️ MANGIO NEL LOCALE — '+(postoLocale==='fuori' ? 'FUORI (PLATEATICO)' : 'DENTRO') : '🥡 ASPORTO';
   let righe = sel.map((s,i)=> (i+1)+'. '+((s.qta||1)>1 ? (s.qta+' × ') : '')+s.nome+' — '+fmtEuro(prezzoNum(s.prezzo)*(s.qta||1))+((s.qta||1)>1 ? ' ('+s.prezzo+' cad.)' : '')).join('\n')+'\n\n💶 Totale: '+fmtEuro(totEuro());
   let link=creaLinkGestionale();
@@ -478,13 +483,13 @@ var _msgWA='';
 function mostraAnteprima(msg, tipoTxt, nome, ora, persone, note){
   _msgWA = msg;
   var righe = sel.map(function(s){ var q=s.qta||1;
-    return '<div class="riga-ordine"><span class="ro-nome">'+q+' × '+s.nome+'<small>'+s.prezzo+' cad.</small></span><span class="ro-tot">'+fmtEuro(prezzoNum(s.prezzo)*q)+'</span></div>';
+    return '<div class="riga-ordine"><span class="ro-nome">'+q+' × '+nomeDisplay(s.nome)+'<small>'+s.prezzo+' '+tx('cad.','each','pièce','pro Stück')+'</small></span><span class="ro-tot">'+fmtEuro(prezzoNum(s.prezzo)*q)+'</span></div>';
   }).join('');
   document.getElementById('anteprimaCorpo').innerHTML =
-    '<p class="ant-tipo">'+tipoTxt+'</p>'
-    +'<p class="ant-dati">👤 '+nome+' &nbsp;·&nbsp; 🕐 '+ora+(tipoOrdine==='locale' ? ' &nbsp;·&nbsp; 👥 '+persone+' persone' : '')+(note ? '<br>📝 '+note : '')+'</p>'
+    '<p class="ant-tipo">'+(tipoOrdine==='locale'?tx('🍽️ MANGIO NEL LOCALE — '+(postoLocale==='fuori'?'FUORI (PLATEATICO)':'DENTRO'),'🍽️ DINE IN — '+(postoLocale==='fuori'?'OUTSIDE (TERRACE)':'INSIDE'),'🍽️ SUR PLACE — '+(postoLocale==='fuori'?'DEHORS (TERRASSE)':'DEDANS'),'🍽️ IM LOKAL — '+(postoLocale==='fuori'?'DRAUSSEN (TERRASSE)':'DRINNEN')):tx('🥡 ASPORTO','🥡 TAKEAWAY','🥡 À EMPORTER','🥡 ZUM MITNEHMEN'))+'</p>'
+    +'<p class="ant-dati">👤 '+nome+' &nbsp;·&nbsp; 🕐 '+ora+(tipoOrdine==='locale' ? ' &nbsp;·&nbsp; 👥 '+persone+' '+tx('persone','people','personnes','Personen') : '')+(note ? '<br>📝 '+note : '')+'</p>'
     + righe
-    + '<div class="riga-totale"><span>Totale da pagare al banco</span><span>'+fmtEuro(totEuro())+'</span></div>';
+    + '<div class="riga-totale"><span>'+tx('Totale da pagare al banco','Total to pay at the counter','Total à payer au comptoir','Gesamt an der Theke zu zahlen')+'</span><span>'+fmtEuro(totEuro())+'</span></div>';
   document.getElementById('anteprima').style.display='flex';
 }
 function chiudiAnteprima(){ document.getElementById('anteprima').style.display='none'; }
@@ -581,16 +586,16 @@ document.querySelectorAll('.item').forEach(el=>{
     // Rimuovi pill vecchia, sostituisci con box varianti chiaro
     pill.remove();
     let box=document.createElement('div'); box.className='variant';
-    box.innerHTML='<div class="vtitle">Scegli la versione:</div><div class="vrow"></div><small>🥡 <b>Con patatine</b> = stesso piatto + <b>mezza porzione</b> di patate. Patatine: <b>martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</b>.</small>';
+    box.innerHTML='<div class="vtitle" data-vtitle="1">Scegli la versione:</div><div class="vrow"></div><small data-vsmall="1">🥡 <b>Con patatine</b> = stesso piatto + <b>mezza porzione</b> di patate. Patatine: <b>martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</b>.</small>';
     let row=box.querySelector('.vrow');
-    let b1=document.createElement('button'); b1.dataset.key=baseName; b1.dataset.price=basePrice; b1.textContent='Aggiungi — '+basePrice; b1.onclick=()=>toggleVariant(b1);
-    let b2=document.createElement('button'); b2.className='pat'; b2.dataset.key=baseName+' + Patatine fritte'; b2.dataset.price=pPrice; b2.textContent='🥡 Aggiungi + Patatine — '+pPrice; b2.onclick=()=>toggleVariant(b2);
+    let b1=document.createElement('button'); b1.dataset.key=baseName; b1.dataset.price=basePrice; b1.textContent=tx('Aggiungi','Add','Ajouter','Hinzufügen')+' — '+basePrice; b1.onclick=()=>toggleVariant(b1);
+    let b2=document.createElement('button'); b2.className='pat'; b2.dataset.key=baseName+' + Patatine fritte'; b2.dataset.price=pPrice; b2.textContent='🥡 '+tx('Aggiungi + Patatine','Add + Chips','Ajouter + Frites','+ Pommes frites')+' — '+pPrice; b2.onclick=()=>toggleVariant(b2);
     row.appendChild(b1); row.appendChild(b2);
     left.appendChild(box);
     // Aggiorna anche il prezzo in alto a destra per mostrare entrambi
-    let pr=el.querySelector('.price'); if(pr) pr.innerHTML='<span style="color:#fff;font-size:12px">Aggiungi</span> <b>'+basePrice+'</b><br><span style="font-size:12px">+ Patatine '+pPrice+'</span>';
+    let pr=el.querySelector('.price'); if(pr) pr.innerHTML='<span style="color:#fff;font-size:12px" >'+tx('Aggiungi','Add','Ajouter','Hinzufügen')+'</span> <b>'+basePrice+'</b><br><span style="font-size:12px">+ '+tx('Patatine','Chips','Frites','Pommes frites')+' '+pPrice+'</span>';
   } else {
-    let b=document.createElement('button'); b.className='add'; b.textContent='+ Aggiungi'; b.onclick=()=>toggle(el);
+    let b=document.createElement('button'); b.className='add'; b.textContent='+ '+tx('Aggiungi','Add','Ajouter','Hinzufügen'); b.onclick=()=>toggle(el);
     left.appendChild(b);
   }
 });
@@ -966,6 +971,7 @@ function traduciNomi(lingua){
 function cambiaLinguaVetrina(lingua){
   try{ localStorage.setItem('cm-lingua-vetrina', lingua); }catch(e){}
   var sel = document.getElementById('selLingua'); if(sel) sel.value = lingua;
+  linguaVetrina = lingua;
   if(lingua === 'it'){ location.reload(); return; }
   traduciNomi(lingua);
   document.querySelectorAll('[data-tr]').forEach(function(el){
@@ -1004,6 +1010,71 @@ function cambiaLinguaVetrina(lingua){
   var ln2 = document.querySelector('#legenda-fondo small'); if(ln2 && TR_TESTI.legenda_nota2[lingua]) ln2.textContent = TR_TESTI.legenda_nota2[lingua];
   var cta = document.querySelector('.hero .cta a.btn-light'); if(cta && TR_TESTI.vedi_primi[lingua]) cta.textContent = TR_TESTI.vedi_primi[lingua];
   var cta2 = document.querySelector('.hero .cta a.btn-accent'); if(cta2 && TR_TESTI.hero_ordina[lingua]) cta2.textContent = TR_TESTI.hero_ordina[lingua];
+
+  // --- Testi rimasti in italiano: dove mangi, carrello, versione patatine, piede pagina ---
+  var TR_EXTRA = {
+    'Dove mangi? *':{en:'Where will you eat? *',fr:'Où mangez-vous ? *',de:'Wo isst du? *'},
+    '🏠 Dentro':{en:'🏠 Inside',fr:'🏠 Dedans',de:'🏠 Drinnen'},
+    '☀️ Fuori — plateatico':{en:'☀️ Outside — terrace',fr:'☀️ Dehors — terrasse',de:'☀️ Draußen — Terrasse'},
+    'Scegli la versione:':{en:'Choose your version:',fr:'Choisissez la version :',de:'Version wählen:'},
+    'Alcuni prodotti sono stagionali, chiedere per la disponibilità':{en:'Some dishes are seasonal, ask for availability',fr:'Certains plats sont de saison, demandez la disponibilité',de:'Einige Gerichte sind saisonal, bitte Verfügbarkeit erfragen'},
+    'Con contorno':{en:'With side dish',fr:'Avec accompagnement',de:'Mit Beilage'},
+    'Freschi':{en:'Fresh',fr:'Frais',de:'Frisch'},
+    'Versione P = + mezza porzione patatine':{en:'P version = + half portion of chips',fr:'Version P = + demi-portion de frites',de:'P-Version = + halbe Portion Pommes frites'},
+    'Con o senza patatine':{en:'With or without chips',fr:'Avec ou sans frites',de:'Mit oder ohne Pommes frites'},
+    'Classiche':{en:'Classics',fr:'Classiques',de:'Klassiker'},
+    'Dal 20 al 37':{en:'From 20 to 37',fr:'Du 20 au 37',de:'Von 20 bis 37'},
+    'Fresche e complete':{en:'Fresh and complete',fr:'Fraîches et complètes',de:'Frisch und komplett'},
+    'Dolci':{en:'Sweet',fr:'Sucrées',de:'Süß'},
+    'Generosi':{en:'Generous',fr:'Généreux',de:'Großzügig'},
+    'Bar':{en:'Bar',fr:'Bar',de:'Bar'},
+    'Al banco':{en:'At the counter',fr:'Au comptoir',de:'An der Theke'},
+    'Colazione':{en:'Breakfast',fr:'Petit-déjeuner',de:'Frühstück'},
+    'Patatine: martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto':{en:'Chips: fried on Tuesday and Thursday, roasted on Monday, Wednesday and Friday',fr:'Frites : frites le mardi et le jeudi, rôties le lundi, mercredi et vendredi',de:'Pommes frites: Dienstag und Donnerstag frittiert, Montag, Mittwoch und Freitag geröstet'},
+    'Per la disponibilità di alcuni prodotti chiedere':{en:'Ask about availability of some dishes',fr:'Demandez la disponibilité de certains plats',de:'Verfügbarkeit einiger Gerichte erfragen'}
+  };
+  function traduciStatico(el){
+    if(!el) return;
+    if(!el.dataset.itTxt) el.dataset.itTxt = el.textContent.trim();
+    var d = TR_EXTRA[el.dataset.itTxt];
+    if(d && d[lingua]) el.textContent = d[lingua];
+  }
+  document.querySelectorAll('.sec-head span').forEach(traduciStatico);
+  document.querySelectorAll('[data-vtitle]').forEach(traduciStatico);
+  document.querySelectorAll('.item small.nota-disp').forEach(traduciStatico);
+  var labPosto = document.querySelector('#fieldPosto label'); traduciStatico(labPosto);
+  traduciStatico(document.getElementById('btnDentro'));
+  traduciStatico(document.getElementById('btnFuori'));
+  document.querySelectorAll('[data-vsmall]').forEach(function(el){
+    el.innerHTML = tx(el.innerHTML,
+      '🥡 <b>With chips</b> = same dish + <b>half portion</b> of potatoes. Chips: <b>fried on Tuesday and Thursday, roasted on Monday, Wednesday and Friday</b>.',
+      '🥡 <b>Avec frites</b> = même plat + <b>demi-portion</b> de pommes de terre. Frites : <b>frites le mardi et le jeudi, rôties le lundi, mercredi et vendredi</b>.',
+      '🥡 <b>Mit Pommes frites</b> = gleiches Gericht + <b>halbe Portion</b> Kartoffeln. Pommes frites: <b>Dienstag und Donnerstag frittiert, Montag, Mittwoch und Freitag geröstet</b>.');
+  });
+  // persone
+  document.querySelectorAll('#numPersone option').forEach(function(o){
+    o.textContent = o.value + ' ' + (o.value==='1' ? tx('Persona','Person','Personne','Person') : tx('Persone','People','Personnes','Personen'));
+    if(o.value==='10') o.textContent = '10+ ' + tx('Persone','People','Personnes','Personen');
+  });
+  // anteprima
+  var antH = document.querySelector('#anteprima h3'); if(antH) antH.textContent = tx(antH.textContent,'👀 Check your order','👀 Vérifiez votre commande','👀 Prüfe deine Bestellung');
+  var antP = document.querySelector('#anteprima p'); if(antP) antP.textContent = tx(antP.textContent,'This is what you send on WhatsApp. If it is right, confirm; otherwise go back and change it with the + and − buttons.','Voici ce que vous envoyez sur WhatsApp. Si tout est bon, confirmez ; sinon revenez en arrière et modifiez avec les boutons + et −.','Das sendest du per WhatsApp. Wenn alles stimmt, bestätige; sonst gehe zurück und ändere mit den Tasten + und −.');
+  document.querySelectorAll('#anteprima button').forEach(function(b){
+    if(b.textContent.indexOf('Modifica')>=0) b.textContent = tx(b.textContent,'✏️ Edit','✏️ Modifier','✏️ Ändern');
+    if(b.textContent.indexOf('Invia su WhatsApp')>=0) b.textContent = tx(b.textContent,'📲 Send on WhatsApp','📲 Envoyer sur WhatsApp','📲 Per WhatsApp senden');
+  });
+  // piede pagina
+  var footP = document.querySelectorAll('.foot p');
+  if(footP[0]) footP[0].innerHTML = tx(footP[0].innerHTML,'<b>Opening hours:</b> Mon - Fri 6:00 - 15:30 • Sat 6:00 - 13:00 • Sun closed','<b>Horaires :</b> Lun - Ven 6h00 - 15h30 • Sam 6h00 - 13h00 • Dim fermé','<b>Öffnungszeiten:</b> Mo - Fr 6:00 - 15:30 • Sa 6:00 - 13:00 • So geschlossen');
+  if(footP[1]) footP[1].innerHTML = tx(footP[1].innerHTML,'<b>Phone / WhatsApp:</b> <a href="tel:+393479053477">347 905 3477</a>','<b>Téléphone / WhatsApp :</b> <a href="tel:+393479053477">347 905 3477</a>','<b>Telefon / WhatsApp:</b> <a href="tel:+393479053477">347 905 3477</a>');
+  if(footP[2]) footP[2].textContent = tx(footP[2].textContent,'For allergens ask at the counter. Prices and availability may change during the day.','Pour les allergènes, demandez au comptoir. Les prix et la disponibilité peuvent varier selon le jour.','Bei Allergenen bitte an der Theke fragen. Preise und Verfügbarkeit können sich je nach Tag ändern.');
+  if(footP[3]) footP[3].innerHTML = tx(footP[3].innerHTML,'<b>Allergens:</b> check the allergen book on site.','<b>Allergènes :</b> consultez le livre des allergènes sur place.','<b>Allergene:</b> siehe Allergenbuch vor Ort.');
+  // rinfresca pulsanti Aggiungi e carrello nella nuova lingua
+  document.querySelectorAll('.price').forEach(function(pr){
+    if(pr.innerHTML.indexOf('Aggiungi')>=0 || pr.innerHTML.indexOf('Patatine')>=0)
+      pr.innerHTML = pr.innerHTML.replace('Aggiungi', tx('Aggiungi','Add','Ajouter','Hinzufügen')).replace('Patatine', tx('Patatine','Chips','Frites','Pommes frites'));
+  });
+  try{ aggiorna(); }catch(e){}
 }
 /* Ripristina la lingua scelta all'apertura */
 (function(){
