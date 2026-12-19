@@ -121,7 +121,7 @@ section{margin-top:26px}
         /* Box tendine: testo intero, se non ci sta va a capo */
         .riga-piatto{flex-wrap:wrap}
         .riga-piatto .sel-wrap{flex:1 1 170px;min-width:160px}
-        .riga-piatto .add{margin-left:auto}
+        .item .riga-singola{margin-top:8px}
         .item .nota-disp{max-width:none}
     </style>
 </head>
@@ -612,14 +612,13 @@ function sistemaRigheTendine(){
     // riga 1: nome + prima tendina (+ Aggiungi se tendina unica)
     var riga = document.createElement('div'); riga.className = 'riga-piatto';
     riga.appendChild(nome); riga.appendChild(wraps[0]);
-    if(wraps.length === 1 && addBtn) riga.appendChild(addBtn);
     left.insertBefore(riga, left.firstChild);
     // riga 2 (solo doppia tendina): etichetta + seconda tendina + Aggiungi
     if(wraps.length > 1){
       var riga2 = document.createElement('div'); riga2.className = 'riga-piatto riga-contorno';
       var et = document.createElement('span'); et.className = 'etichetta-contorno';
       et.textContent = (sels[1].getAttribute('aria-label') || '').replace(/^Scegli\s+(il|la|le|i)\s+/i,'').replace(/^./, function(c){ return c.toUpperCase(); }) || 'Contorno';
-      riga2.appendChild(et); riga2.appendChild(wraps[1]); if(addBtn) riga2.appendChild(addBtn);
+      riga2.appendChild(et); riga2.appendChild(wraps[1]);
       riga.after(riga2);
     }
     // via la scritta "Scegli il condimento:" (ora si capisce dalla riga)
@@ -627,7 +626,11 @@ function sistemaRigheTendine(){
     if(sc && !sc.classList.contains('nota-disp')) sc.remove();
     // note (disponibilita' / patatine) e allergeni sotto la riga
     note.forEach(function(n){ left.appendChild(n); });
-    if(alg) left.appendChild(alg);
+    // ultima riga come i piatti senza tendina: + Aggiungi a sinistra, allergeni di fianco
+    var rigaAdd = document.createElement('div'); rigaAdd.className = 'riga-singola';
+    if(addBtn) rigaAdd.appendChild(addBtn);
+    if(alg) rigaAdd.appendChild(alg);
+    left.appendChild(rigaAdd);
     box.remove();
   });
 }
