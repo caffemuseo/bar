@@ -136,7 +136,16 @@ section{margin-top:26px}
         .riga-piatto .sel-wrap{flex:1 1 170px;min-width:160px}
         .item .riga-singola{margin-top:8px}
         .item .nota-disp{max-width:none}
-    </style>
+    
+.foto-btn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid #111;background:#FFE135;font-size:14px;cursor:pointer;padding:0;line-height:1;margin-left:6px;vertical-align:middle}
+#fotoBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:1000;align-items:center;justify-content:center;padding:16px}
+#fotoBox .foto-card{background:#111;border:3px solid #FFD400;border-radius:18px;max-width:520px;width:100%;overflow:hidden;position:relative}
+#fotoBox img{width:100%;display:block;max-height:70vh;object-fit:cover}
+#fotoBox .foto-vuota{padding:52px 20px;text-align:center;color:#FFD400;font-weight:900;font-size:18px}
+#fotoBox .foto-vuota span{display:block;font-size:52px;margin-bottom:10px}
+#fotoBox .foto-nome{color:#fff;font-weight:900;font-size:18px;padding:12px 14px}
+#fotoBox .foto-chiudi{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:2px solid #111;background:#FFE135;font-size:18px;font-weight:900;cursor:pointer;z-index:2}
+</style>
 </head>
 <body>
 <header>
@@ -156,7 +165,7 @@ section{margin-top:26px}
 <span><b>11.</b> <span class="alg-nome" data-tr="alg_11">Semi Di Sesamo</span></span><span><b>12.</b> <span class="alg-nome" data-tr="alg_12">Anidride Solforosa / Solfiti</span></span>
 <span><b>13.</b> <span class="alg-nome" data-tr="alg_13">Lupini</span></span><span><b>14.</b> <span class="alg-nome" data-tr="alg_14">Molluschi</span></span>
 </div><small>👆 Tocca un numerino su un piatto per tornare qui e vedere cosa significa. Su ogni riga trovi i numeri degli allergeni presenti. Se su una riga non ci sono numeri, chiedi al banco. Per il libro allergeni completo chiedi al banco.</small></details>
-<p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Scegli dentro o fuori &nbsp; 4) Invia su WhatsApp.</p>
+<p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.</p>
 
 <section id="primi"><div class="sec-head"><h2 data-tr="sec_primi">Primi Piatti</h2><span>Alcuni prodotti sono stagionali, chiedere per la disponibilità</span></div><div class="card">
 <div class="item"><div><b>Lasagne</b><small>Scegli le lasagne:</small><div class="variant"><select class="variant-sel" aria-label="Scegli le lasagne:"><option data-price="8 €" data-allergeni="1,3,6,7,9,12">Ragù</option><option data-price="8 €" data-allergeni="1,3,6,7,9,12">Ai Funghi</option><option data-price="8 €" data-allergeni="1,3,7,8,9,12">Radicchio</option><option data-price="8 €" data-allergeni="1,3,7,8,9,12">Asparagi</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">8 € </div></div>
@@ -335,6 +344,15 @@ section{margin-top:26px}
 </div><small>Su ogni riga trovi i numeri degli allergeni presenti. Se su una riga non ci sono numeri, chiedi al banco. Per il libro allergeni completo chiedi al banco.</small></details>
 
 <div class="foot"><h3>Caffè Museo</h3><p><b>Orari:</b> Lun - Ven 6:00 - 15:30 • Sab 6:00 - 13:00 • Dom chiuso</p><p><b>Telefono / WhatsApp:</b> <a href="tel:+393479053477">347 905 3477</a></p><p>Per allergeni chiedi al banco. Prezzi e disponibilità possono variare in base alla giornata.</p><p><b>Allergeni:</b> consulta il libro allergeni in loco.</p></div>
+
+<div id="fotoBox" onclick="if(event.target===this)chiudiFoto()">
+  <div class="foto-card">
+    <button type="button" class="foto-chiudi" onclick="chiudiFoto()" aria-label="Chiudi">✕</button>
+    <img id="fotoImg" alt="" style="display:none">
+    <div class="foto-vuota" id="fotoVuota" style="display:none"><span>📷</span><div id="fotoVuotaTxt"></div></div>
+    <div class="foto-nome" id="fotoNome"></div>
+  </div>
+</div>
 </main>
 <div id="cartbar" class="cartbar"><b id="cartcount">0 piatti selezionati</b><div id="cartlist" style="font-size:13px;margin-top:6px;line-height:1.5"></div>
 <div class="orderbox"><h4>📋 Il tuo ordine</h4>
@@ -567,6 +585,7 @@ function mostraAllergeni(){
     span.title = 'Allergeni: ' + nums.join(', ') + ' — tocca per vedere la legenda';
     span.innerHTML = '';
     nums.forEach(function(n){ var i = document.createElement('i'); i.textContent = n; span.appendChild(i); });
+    if(window.sistemaFotoItem) sistemaFotoItem(el);
   });
 }
 mostraAllergeni();
@@ -698,9 +717,9 @@ var TR_TESTI = {
           fr:'Touchez une catégorie en haut et allez directement au plat. Touchez <b style="color:#FFD400">+ Ajouter</b> sur les plats souhaités et envoyez-les ensemble sur WhatsApp.', de:'Tippe oben auf eine Kategorie und gehe direkt zum Gericht. Tippe auf <b style="color:#FFD400">+ Hinzufügen</b> bei den Gerichten, die du möchtest, und sende sie alle zusammen per WhatsApp.'},
   hero_vedi:{it:'Vedi i Primi →', en:'See first courses →', fr:'Voir les plats →', de:'Erste Gerichte ansehen →'},
   hero_ordina:{it:'Ordina su WhatsApp', en:'Order on WhatsApp', fr:'Commander sur WhatsApp', de:'Per WhatsApp bestellen'},
-  come_ord:{it:'✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Scegli dentro o fuori &nbsp; 4) Invia su WhatsApp.',
-           en:'✅ <b>How to order:</b> 1) Choose <b>Add</b> or <b>+ Chips</b> &nbsp; 2) Choose Dine-in / Takeaway, name and time &nbsp; 3) Choose inside or outside &nbsp; 4) Send on WhatsApp.',
-           fr:'✅ <b>Comment commander :</b> 1) Choisissez <b>Ajouter</b> ou <b>+ Frites</b> &nbsp; 2) Choisissez Sur place / À emporter, nom et heure &nbsp; 3) Choisissez dedans ou dehors &nbsp; 4) Envoyez sur WhatsApp.', de:'✅ <b>So bestellst du:</b> 1) Wähle <b>Hinzufügen</b> oder <b>+ Pommes frites</b> &nbsp; 2) Wähle Im Lokal / Zum Mitnehmen, Name und Uhrzeit &nbsp; 3) Wähle drinnen oder draußen &nbsp; 4) Sende per WhatsApp.'},
+  come_ord:{it:'✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.',
+           en:'✅ <b>How to order:</b> 1) Choose <b>Alone</b> or <b>+ Chips</b> &nbsp; 2) Choose Dine-in / Takeaway, name and time &nbsp; 3) Send on WhatsApp.',
+           fr:'✅ <b>Comment commander :</b> 1) Choisissez <b>Seul</b> ou <b>+ Frites</b> &nbsp; 2) Choisissez Sur place / À emporter, nom et heure &nbsp; 3) Envoyez sur WhatsApp.', de:'✅ <b>So bestellst du:</b> 1) Wähle <b>Allein</b> oder <b>+ Pommes</b> &nbsp; 2) Wähle Im Lokal / Zum Mitnehmen, Name und Uhrzeit &nbsp; 3) Sende per WhatsApp.'},
   cerca:{it:'Cerca... es. carbonara, salmone, toast, insalata', en:'Search... e.g. carbonara, salmon, toast, salad', fr:'Rechercher... ex. carbonara, saumon, toast, salade', de:'Suchen... z. B. Carbonara, Lachs, Toast, Salat'},
   ordine_h4:{it:'📋 Il tuo ordine', en:'📋 Your order', fr:'📋 Votre commande', de:'📋 Deine Bestellung'},
   locale:{it:'🍽️ Mangio nel locale', en:'🍽️ Dine in', fr:'🍽️ Sur place', de:'🍽️ Im Lokal essen'},
@@ -1085,4 +1104,37 @@ function cambiaLinguaVetrina(lingua){
 
 
 
+
+<script>
+/* Foto vera del prodotto: la mette l'editor in data-foto. Senza foto: anteprima non disponibile. */
+function sistemaFotoItem(el){
+  var btn = el.querySelector('.foto-btn');
+  if(!btn){
+    btn = document.createElement('button');
+    btn.type='button'; btn.className='foto-btn'; btn.textContent='📷';
+    btn.setAttribute('aria-label','Foto');
+    btn.onclick=function(e){ e.stopPropagation(); apriFoto(el); };
+  }
+  var alg = el.querySelector('.alg');
+  if(alg){ if(alg.nextSibling !== btn) alg.after(btn); return; }
+  var add = el.querySelector('.riga-singola .add') || el.querySelector('.add');
+  if(add && add.parentNode){ if(add.nextSibling !== btn) add.after(btn); return; }
+  var left = el.querySelector('div'); if(left) left.appendChild(btn);
+}
+function apriFoto(el){
+  var b = el.querySelector('b');
+  var foto = el.getAttribute('data-foto');
+  var img = document.getElementById('fotoImg');
+  var vuota = document.getElementById('fotoVuota');
+  document.getElementById('fotoNome').textContent = b ? b.textContent : '';
+  if(foto){ img.src = foto; img.style.display='block'; vuota.style.display='none'; }
+  else{
+    img.removeAttribute('src'); img.style.display='none'; vuota.style.display='block';
+    document.getElementById('fotoVuotaTxt').textContent = tx('Anteprima non disponibile','Preview not available','Aperçu non disponible','Vorschau nicht verfügbar');
+  }
+  document.getElementById('fotoBox').style.display='flex';
+}
+function chiudiFoto(){ document.getElementById('fotoBox').style.display='none'; }
+document.querySelectorAll('.item').forEach(sistemaFotoItem);
+</script>
 </body></html>
