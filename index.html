@@ -378,6 +378,16 @@ section{margin-top:26px}
 <button type="button" onclick="chiudiAnteprima()" style="flex:1;background:#fff;color:#111;border:2px solid #111;border-radius:10px;padding:12px;font-weight:900">✏️ Modifica</button>
 <button type="button" onclick="confermaInvio()" style="flex:2;background:#FFD400;color:#111;border:2px solid #111;border-radius:10px;padding:12px;font-weight:900">📲 Conferma e invia</button>
 </div></div></div>
+
+<div style="text-align:center;padding:18px 12px 90px">
+<a href="#" id="privacyLink" onclick="apriPrivacy(event)" style="color:#FFD400;font-weight:800;text-decoration:underline">Privacy</a>
+<div style="color:#fff;opacity:.85;font-size:13px;margin-top:6px">Caffè Museo · Borgo Cavour 14, 31110 Treviso</div>
+</div>
+<div id="privacyBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;padding:16px;overflow:auto">
+<div style="background:#fff;color:#111;max-width:560px;margin:30px auto;border:3px solid #111;border-radius:16px;padding:20px;line-height:1.5">
+<div id="privacyTesto"></div>
+<button type="button" onclick="document.getElementById('privacyBox').style.display='none'" style="width:100%;margin-top:16px;background:#FFD400;color:#111;border:2px solid #111;border-radius:10px;padding:12px;font-weight:900">OK</button>
+</div></div>
 <div class="fab" id="fabBar"><a class="btn btn-light" href="#cartbar" id="fabVaiOrdine" style="display:none">Vai al modulo ordine</a><a class="btn btn-light" href="#primi" id="fabTornaSu">↑ Torna su</a><button class="btn btn-accent" onclick="inviaWA()">📲 Invia su WhatsApp (<span id="fabcount">0</span>)</button></div> <script>
 let sel=[];
 function prezzoNum(s){ var n=parseFloat(String(s||'').replace(',','.').replace(/[^0-9.]/g,'')); return isNaN(n)?0:n; }
@@ -1139,5 +1149,16 @@ function apriFoto(el){
 }
 function chiudiFoto(){ document.getElementById('fotoBox').style.display='none'; }
 document.querySelectorAll('.item').forEach(sistemaFotoItem);
+</script>
+
+<script>
+function apriPrivacy(e){ if(e)e.preventDefault();
+ var it='<h3>Informativa privacy</h3><p><b>Titolare:</b> Caffè Museo, Borgo Cavour 14, 31110 Treviso (TV). Telefono/WhatsApp: +39 347 905 3477.</p><p><b>Dati raccolti:</b> quando ordini o prenoti ci invii tramite WhatsApp nome, numero di telefono, orario di arrivo o ritiro, numero di persone e i prodotti scelti.</p><p><b>Perché:</b> solo per gestire la tua prenotazione o il tuo asporto. Non usiamo i dati per pubblicità e non li cediamo a terzi.</p><p><b>Dove finiscono:</b> la pagina è ospitata su GitHub Pages (GitHub registra gli indirizzi IP per motivi tecnici) e le prenotazioni sono gestite con Firebase di Google, con server in Europa. Il messaggio viaggia su WhatsApp (Meta).</p><p><b>Cookie:</b> questa pagina non usa cookie né strumenti di tracciamento. Salva solo la lingua scelta sul tuo telefono.</p><p><b>Conservazione:</b> teniamo i dati il tempo necessario a gestire l\'ordine, poi vengono cancellati.</p><p><b>I tuoi diritti:</b> puoi chiedere in qualsiasi momento di vedere, correggere o cancellare i tuoi dati scrivendoci su WhatsApp al numero qui sopra.</p>';
+ var en='<h3>Privacy notice</h3><p><b>Owner:</b> Caffè Museo, Borgo Cavour 14, 31110 Treviso, Italy. Phone/WhatsApp: +39 347 905 3477.</p><p><b>Data we collect:</b> when you order or book, you send us via WhatsApp your name, phone number, arrival or pick-up time, number of people and the items chosen.</p><p><b>Why:</b> only to manage your booking or takeaway. We do not use your data for advertising and do not share it with third parties.</p><p><b>Where it goes:</b> this page is hosted on GitHub Pages (GitHub logs IP addresses for technical reasons) and bookings are managed with Google Firebase, on servers in Europe. Your message travels via WhatsApp (Meta).</p><p><b>Cookies:</b> this page uses no cookies and no tracking tools. It only saves your chosen language on your phone.</p><p><b>Retention:</b> we keep your data only as long as needed to manage your order, then it is deleted.</p><p><b>Your rights:</b> you can ask at any time to see, correct or delete your data by messaging us on WhatsApp at the number above.</p>';
+ var fr='<h3>Confidentialité</h3><p><b>Responsable :</b> Caffè Museo, Borgo Cavour 14, 31110 Trévise, Italie. Téléphone/WhatsApp : +39 347 905 3477.</p><p><b>Données collectées :</b> lorsque vous commandez ou réservez, vous nous envoyez via WhatsApp votre nom, votre numéro de téléphone, l\'heure d\'arrivée ou de retrait, le nombre de personnes et les produits choisis.</p><p><b>Pourquoi :</b> uniquement pour gérer votre réservation ou votre commande à emporter. Nous n\'utilisons pas vos données à des fins publicitaires et ne les cédons pas à des tiers.</p><p><b>Où vont-elles :</b> cette page est hébergée sur GitHub Pages (GitHub enregistre les adresses IP pour des raisons techniques) et les réservations sont gérées avec Firebase de Google, sur des serveurs en Europe. Votre message transite par WhatsApp (Meta).</p><p><b>Cookies :</b> cette page n\'utilise ni cookies ni outils de suivi. Elle enregistre seulement la langue choisie sur votre téléphone.</p><p><b>Conservation :</b> nous gardons vos données le temps nécessaire à la gestion de la commande, puis elles sont supprimées.</p><p><b>Vos droits :</b> vous pouvez à tout moment demander à voir, corriger ou supprimer vos données en nous écrivant sur WhatsApp au numéro ci-dessus.</p>';
+ var de='<h3>Datenschutz</h3><p><b>Verantwortlicher:</b> Caffè Museo, Borgo Cavour 14, 31110 Treviso, Italien. Telefon/WhatsApp: +39 347 905 3477.</p><p><b>Erhobene Daten:</b> Wenn Sie bestellen oder reservieren, senden Sie uns per WhatsApp Ihren Namen, Ihre Telefonnummer, Ankunfts- oder Abholzeit, Personenzahl und die gewählten Produkte.</p><p><b>Zweck:</b> nur zur Verwaltung Ihrer Reservierung oder Abholung. Wir nutzen Ihre Daten nicht für Werbung und geben sie nicht an Dritte weiter.</p><p><b>Wo sie landen:</b> Diese Seite wird auf GitHub Pages gehostet (GitHub speichert IP-Adressen aus technischen Gründen), Reservierungen werden mit Google Firebase auf Servern in Europa verwaltet. Ihre Nachricht läuft über WhatsApp (Meta).</p><p><b>Cookies:</b> Diese Seite verwendet keine Cookies und kein Tracking. Sie speichert nur die gewählte Sprache auf Ihrem Handy.</p><p><b>Speicherdauer:</b> Wir behalten Ihre Daten nur so lange, wie es für Ihre Bestellung nötig ist, danach werden sie gelöscht.</p><p><b>Ihre Rechte:</b> Sie können jederzeit Auskunft, Korrektur oder Löschung Ihrer Daten verlangen, indem Sie uns per WhatsApp an die obige Nummer schreiben.</p>';
+ document.getElementById('privacyTesto').innerHTML = (typeof tx==='function') ? tx(it,en,fr,de) : it;
+ document.getElementById('privacyBox').style.display='block';
+}
 </script>
 </body></html>
