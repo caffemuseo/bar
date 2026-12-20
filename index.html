@@ -167,7 +167,7 @@ section{margin-top:26px}
 <span><b>9.</b> <span class="alg-nome" data-tr="alg_9">Sedano</span></span><span><b>10.</b> <span class="alg-nome" data-tr="alg_10">Senape</span></span>
 <span><b>11.</b> <span class="alg-nome" data-tr="alg_11">Semi Di Sesamo</span></span><span><b>12.</b> <span class="alg-nome" data-tr="alg_12">Anidride Solforosa / Solfiti</span></span>
 <span><b>13.</b> <span class="alg-nome" data-tr="alg_13">Lupini</span></span><span><b>14.</b> <span class="alg-nome" data-tr="alg_14">Molluschi</span></span>
-</div><small>👆 Tocca un numerino su un piatto per tornare qui e vedere cosa significa. Su ogni riga trovi i numeri degli allergeni presenti. Se su una riga non ci sono numeri, chiedi al banco. Per il libro allergeni completo chiedi al banco.</small></details>
+</div><small>👆 Tocca un numerino su un piatto per tornare qui e vedere cosa significa. Su ogni riga trovi i numeri degli allergeni presenti. Se su una riga non ci sono numeri, chiedi al banco. Per il libro allergeni completo chiedi al banco. <b>⚠️ <span data-tr="nota_contaminazioni">I piatti sono preparati in una cucina dove sono presenti tutti gli allergeni: non si possono escludere tracce. Se hai un'allergia, avvisaci prima di ordinare.</span></b></small></details>
 <p class="note">✅ <b>Come ordinare:</b> 1) Scegli <b>Aggiungi</b> oppure <b>+ Patatine fritte</b> &nbsp; 2) Scegli Locale / Asporto, nome e orario &nbsp; 3) Invia su WhatsApp. &nbsp;•&nbsp; Niente più codici P: ora sono due bottoni chiari.</p>
 
 <section id="primi"><div class="sec-head"><h2 data-tr="sec_primi">Primi Piatti</h2><span>Alcuni prodotti sono stagionali, chiedere per la disponibilità</span></div><div class="card">
@@ -307,22 +307,22 @@ section{margin-top:26px}
 <div class="item"><div><b>Vino</b><small>Scegli il vino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il vino:"><option data-price="2,70 €">Bianco</option><option data-price="2,70 €">Rosso</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">2,70 € </div></div>
 <div class="item"><div><b>Spremuta Di Arancia</b></div><div class="price">4 € </div></div>
 <div class="item"><div><b>Succhi Di Frutta</b></div><div class="price">2,80 € </div></div>
-<div class="item"><div><b>Birra In Bottiglia</b><small>Scegli la birra:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la birra:"><option data-price="3,50 €">Becks</option><option data-price="3,50 €">Peroni</option><option data-price="3,50 €">Heineken</option><option data-price="3,50 €">Leffe Rossa</option><option data-price="3,50 €">Ichnusa</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,50 € </div></div>
-<div class="item"><div><b>Birra Alla Spina Piccola</b></div><div class="price">3,50 € </div></div>
-<div class="item"><div><b>Birra Alla Spina Media</b></div><div class="price">5 € </div></div>
+<div class="item" data-allergeni="1"><div><b>Birra In Bottiglia</b><small>Scegli la birra:</small><div class="variant"><select class="variant-sel" aria-label="Scegli la birra:"><option data-price="3,50 €">Becks</option><option data-price="3,50 €">Peroni</option><option data-price="3,50 €">Heineken</option><option data-price="3,50 €">Leffe Rossa</option><option data-price="3,50 €">Ichnusa</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">3,50 € </div></div>
+<div class="item" data-allergeni="1"><div><b>Birra Alla Spina Piccola</b></div><div class="price">3,50 € </div></div>
+<div class="item" data-allergeni="1"><div><b>Birra Alla Spina Media</b></div><div class="price">5 € </div></div>
 <div class="item"><div><b>Bottiglia Acqua 1/2</b></div><div class="price">1,20 € </div></div>
 <div class="item"><div><b>Acqua Menta</b></div><div class="price">2,50 € </div></div>
 </div></section>
 
 <section id="caffe"><div class="sec-head"><h2 data-tr="sec_caffe">Caffetteria</h2><span>Al banco</span></div><div class="card">
 <div class="item"><div><b>Caffè</b><small>Scegli il caffè:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il caffè:"><option data-price="1,30 €">Caffè</option><option data-price="1,30 €">Caffè Macchiato</option><option data-price="1,50 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,30 € </div></div>
-<div class="item"><div><b>Macchiatone</b><small>Scegli il macchiatone:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il macchiatone:"><option data-price="1,60 €">Macchiatone</option><option data-price="1,80 €">Orzo</option><option data-price="1,90 €">Ginseng</option><option data-price="1,80 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 € </div></div>
-<div class="item"><div><b>Cappuccino</b><small>Scegli il cappuccino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il cappuccino:"><option data-price="1,80 €">Cappuccino</option><option data-price="2 €">Orzo</option><option data-price="2,20 €">Ginseng</option><option data-price="2 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,80 € </div></div>
-<div class="item"><div><b>Latte Macchiato</b></div><div class="price">2 € </div></div>
+<div class="item" data-allergeni="7"><div><b>Macchiatone</b><small>Scegli il macchiatone:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il macchiatone:"><option data-price="1,60 €">Macchiatone</option><option data-price="1,80 €">Orzo</option><option data-price="1,90 €">Ginseng</option><option data-price="1,80 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,60 € </div></div>
+<div class="item" data-allergeni="7"><div><b>Cappuccino</b><small>Scegli il cappuccino:</small><div class="variant"><select class="variant-sel" aria-label="Scegli il cappuccino:"><option data-price="1,80 €">Cappuccino</option><option data-price="2 €">Orzo</option><option data-price="2,20 €">Ginseng</option><option data-price="2 €">Decaffeinato</option></select><button class="add" type="button" onclick="aggiungiVariante(this)">+ Aggiungi</button></div></div><div class="price">1,80 € </div></div>
+<div class="item" data-allergeni="7"><div><b>Latte Macchiato</b></div><div class="price">2 € </div></div>
 <div class="item"><div><b>Americano</b></div><div class="price">1,50 € </div></div>
 <div class="item"><div><b>Caffè Corretto</b></div><div class="price">1,90 € </div></div>
 <div class="item"><div><b>Caffè Shakerato</b></div><div class="price">3 € </div></div>
-<div class="item"><div><b>Cioccolata Calda</b></div><div class="price">4 € </div></div>
+<div class="item" data-allergeni="7"><div><b>Cioccolata Calda</b></div><div class="price">4 € </div></div>
 <div class="item"><div><b>Thè / Tisane</b></div><div class="price">2,80 € </div></div>
 <div class="item"><div><b>Brullè Caldo Alle Mele E Spezie</b></div><div class="price">3 € </div></div>
 </div></section>
@@ -344,7 +344,7 @@ section{margin-top:26px}
 <span><b>9.</b> <span class="alg-nome" data-tr="alg_9">Sedano</span></span><span><b>10.</b> <span class="alg-nome" data-tr="alg_10">Senape</span></span>
 <span><b>11.</b> <span class="alg-nome" data-tr="alg_11">Semi Di Sesamo</span></span><span><b>12.</b> <span class="alg-nome" data-tr="alg_12">Anidride Solforosa / Solfiti</span></span>
 <span><b>13.</b> <span class="alg-nome" data-tr="alg_13">Lupini</span></span><span><b>14.</b> <span class="alg-nome" data-tr="alg_14">Molluschi</span></span>
-</div><small>Su ogni riga trovi i numeri degli allergeni presenti. Se su una riga non ci sono numeri, chiedi al banco. Per il libro allergeni completo chiedi al banco.</small></details>
+</div><small>Su ogni riga trovi i numeri degli allergeni presenti. Se su una riga non ci sono numeri, chiedi al banco. Per il libro allergeni completo chiedi al banco. <b>⚠️ <span data-tr="nota_contaminazioni">I piatti sono preparati in una cucina dove sono presenti tutti gli allergeni: non si possono escludere tracce. Se hai un'allergia, avvisaci prima di ordinare.</span></b></small></details>
 
 <div class="foot"><h3>Caffè Museo</h3><p><b>Orari:</b> Lun - Ven 6:00 - 15:30 • Sab 6:00 - 13:00 • Dom chiuso</p><p><b>Telefono / WhatsApp:</b> <a href="tel:+393479053477">347 905 3477</a></p><p>Per allergeni chiedi al banco. Prezzi e disponibilità possono variare in base alla giornata.</p><p><b>Allergeni:</b> consulta il libro allergeni in loco.</p></div>
 
@@ -380,6 +380,7 @@ section{margin-top:26px}
 </div></div></div>
 
 <div style="text-align:center;padding:18px 12px 90px">
+<div style="color:#fff;font-weight:800;margin-bottom:10px">🔞 <span data-tr="nota_alcol">Vendita di alcolici vietata ai minori di 18 anni.</span></div>
 <a href="#" id="privacyLink" onclick="apriPrivacy(event)" style="color:#FFD400;font-weight:800;text-decoration:underline">Privacy</a>
 <div style="color:#fff;opacity:.85;font-size:13px;margin-top:6px">Caffè Museo · Borgo Cavour 14, 31110 Treviso</div>
 </div>
@@ -710,6 +711,8 @@ var TR_VETRINA = {
   alg_5:{en:'Peanuts',fr:'Arachides',de:'Erdnüsse'}, alg_6:{en:'Soy',fr:'Soja',de:'Soja'}, alg_7:{en:'Milk',fr:'Lait',de:'Milch'}, alg_8:{en:'Tree nuts',fr:'Fruits à coque',de:'Schalenfrüchte'},
   alg_9:{en:'Celery',fr:'Céleri',de:'Sellerie'}, alg_10:{en:'Mustard',fr:'Moutarde',de:'Senf'}, alg_11:{en:'Sesame seeds',fr:'Graines de sésame',de:'Sesamsamen'},
   alg_12:{en:'Sulphur dioxide / Sulphites',fr:'Anhydride sulfureux / Sulfites',de:'Schwefeldioxid / Sulfite'}, alg_13:{en:'Lupin',fr:'Lupin',de:'Lupinen'}, alg_14:{en:'Molluscs',fr:'Mollusques',de:'Weichtiere'},
+  nota_contaminazioni:{en:'Dishes are prepared in a kitchen where all allergens are present: traces cannot be ruled out. If you have an allergy, please tell us before ordering.',fr:'Les plats sont préparés dans une cuisine où tous les allergènes sont présents : des traces ne peuvent pas être exclues. Si vous avez une allergie, prévenez-nous avant de commander.',de:'Die Gerichte werden in einer Küche zubereitet, in der alle Allergene vorkommen: Spuren können nicht ausgeschlossen werden. Bei einer Allergie bitte vor der Bestellung Bescheid geben.'},
+  nota_alcol:{en:'Alcoholic drinks are not sold to under-18s.',fr:'Vente de boissons alcoolisées interdite aux moins de 18 ans.',de:'Alkoholische Getränke werden nicht an unter 18-Jährige verkauft.'},
   cat_primi:{en:'First courses',fr:'Plats principaux',de:'Erste Gerichte'}, cat_stagionali:{en:'Seasonal',fr:'De saison',de:'Saisonale'},
   cat_secondi:{en:'Main courses',fr:'Plats',de:'Hauptgerichte'}, cat_riso:{en:'Rice & Cous Cous',fr:'Riz & Couscous',de:'Reis & Couscous'},
   cat_toast:{en:'Toast',fr:'Toast',de:'Toast'}, cat_wrap:{en:'Wraps',fr:'Wraps',de:'Wraps'}, cat_piadine:{en:'Piadine',fr:'Piadine',de:'Piadine'},
