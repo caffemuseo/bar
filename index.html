@@ -164,6 +164,15 @@ body{background:#D9CFBE}
 .riga-manuale input{flex:1;min-width:0;padding:11px;border:2px solid #111;border-radius:10px;font-size:16px;background:#fff;color:#111}
 .riga-manuale .togli-manuale{flex:0 0 40px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;font-weight:900;font-size:16px;cursor:pointer}
 #btnAggiungiManuale{width:100%;border:2px dashed #111;border-radius:10px;background:#fff;color:#111;font-weight:900;padding:11px;font-size:14px;cursor:pointer}
+
+/* versione con patatine: riquadro a tutta larghezza, scelte in orizzontale */
+.item-versione{flex-wrap:wrap}
+.item-versione>div:first-child{flex:1 1 100%}
+.item-versione>.price{display:none}
+.item-versione .variant{width:100%;box-sizing:border-box}
+.item-versione .vrow{align-items:stretch}
+.item-versione .vrow button{flex:1 1 0;min-height:52px}
+.variant small b{display:inline;font-size:inherit;color:inherit}
 </style>
 </head>
 <body>
@@ -700,7 +709,7 @@ document.querySelectorAll('.item').forEach(el=>{
     let m=txt.match(/([0-9]+[.,]?[0-9]*)\s*€/);
     let pPrice=m? m[1]+' €' : '';
     // Rimuovi pill vecchia, sostituisci con box varianti chiaro
-    pill.remove();
+    pill.remove(); el.classList.add('item-versione');
     let box=document.createElement('div'); box.className='variant';
     box.innerHTML='<div class="vtitle" data-vtitle="1">Scegli la versione:</div><div class="vrow"></div><small data-vsmall="1">🥡 <b>Con patatine</b> = stesso piatto + <b>mezza porzione</b> di patate. Patatine: <b>martedì e giovedì fritte, lunedì, mercoledì e venerdì arrosto</b>.</small>';
     let row=box.querySelector('.vrow');
