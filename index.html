@@ -1243,9 +1243,16 @@ function sistemaFotoItem(el){
 function apriFoto(el){
   var b = el.querySelector('b');
   var foto = el.getAttribute('data-foto');
+  var nomeFoto = b ? b.textContent : '';
+  var selFoto = el.querySelector('.variant-sel');
+  if(selFoto && selFoto.selectedOptions && selFoto.selectedOptions[0]){
+    var optFoto = selFoto.selectedOptions[0];
+    if(optFoto.getAttribute('data-foto')) foto = optFoto.getAttribute('data-foto');
+    nomeFoto = nomeFoto + ' ' + (optFoto.dataset.it || optFoto.textContent.trim());
+  }
   var img = document.getElementById('fotoImg');
   var vuota = document.getElementById('fotoVuota');
-  document.getElementById('fotoNome').textContent = b ? b.textContent : '';
+  document.getElementById('fotoNome').textContent = nomeFoto;
   if(foto){ img.src = foto; img.style.display='block'; vuota.style.display='none'; }
   else{
     img.removeAttribute('src'); img.style.display='none'; vuota.style.display='block';
