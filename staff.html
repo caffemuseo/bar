@@ -138,7 +138,7 @@ $('cerca').addEventListener('input',function(){
     return c.nome.toLowerCase().indexOf(q)!==-1||String(c.telefono).indexOf(q)!==-1||c.id_carta.toLowerCase()===q;
   }).slice(0,8).forEach(function(c){
     var d=document.createElement('div');d.className='cliente'+((c.prepagati||0)>0?' attiva':'');
-    d.innerHTML='<b></b><br>Timbri '+c.timbri+'/'+c.necessari+' · Prepagati '+(c.prepagati||0);
+    d.innerHTML='<b></b><br>'+((c.prepagati||0)>0||(c.timbri_tessera||0)>0?'Timbri tessera '+(c.timbri_tessera||0)+'/'+c.necessari+' · Bloccati '+c.timbri+' · Prepagati '+(c.prepagati||0):'Timbri '+c.timbri+'/'+c.necessari+' · Prepagati '+(c.prepagati||0));
     d.querySelector('b').textContent=c.nome;
     d.onclick=function(){mostra(c);box.innerHTML='';$('cerca').value='';};
     box.appendChild(d);
@@ -146,8 +146,12 @@ $('cerca').addEventListener('input',function(){
 });
 function mostra(c){
   attuale=c;
+  var tessera=(c.prepagati||0)>0||(c.timbri_tessera||0)>0;
   var h='<div class="card"><div class="nome"></div>'
-    +'<div class="riga"><span>Timbri</span><b>'+c.timbri+' / '+c.necessari+'</b></div>'
+    +(tessera
+      ?'<div class="riga"><span>Timbri tessera</span><b>'+(c.timbri_tessera||0)+' / '+c.necessari+'</b></div>'
+       +'<div class="riga"><span>Timbri bloccati</span><b>'+c.timbri+'</b></div>'
+      :'<div class="riga"><span>Timbri</span><b>'+c.timbri+' / '+c.necessari+'</b></div>')
     +'<div class="riga"><span>Prepagati rimasti</span><b>'+(c.prepagati||0)+'</b></div>';
   if(c.premioPronto)h+='<button class="verde" id="bRiscatta">🎁 RISCATTA CAFFÈ OMAGGIO</button>';
   if(c.compleanno)h+='<button class="verde" id="bCompleanno">🎂 OMAGGIO COMPLEANNO</button>';
@@ -163,7 +167,7 @@ function mostra(c){
   $('bCarica').onclick=function(){
     var t=c.timbri, mancano=Math.max(0,c.necessari-t);
     var testo='Carico 10 prepagati a '+c.nome+'? Ha pagato?';
-    if(t>0&&mancano<=10)testo+=' Ha già '+t+' timbri: il caffè omaggio arriva dopo '+mancano+' prepagati, e i '+(10-mancano)+' prepagati restanti ripartono sulla carta dopo.';
+    if(t>0)testo+=' I suoi '+t+' timbri restano bloccati e separati: la tessera parte da 0 e fa i suoi 10 timbri.';
     azione('carica',testo);
   };
   if($('bRiscatta'))$('bRiscatta').onclick=function(){azione('riscatta','Caffè omaggio per '+c.nome+'?');};
@@ -178,14 +182,14 @@ function azione(action,testo,extra){
     if(extra)Object.keys(extra).forEach(function(k){p[k]=extra[k];});
     var prima=attuale, previsto=Object.assign({},attuale);
     if(action==='timbro')previsto.timbri=Math.max(0,previsto.timbri+Number(extra.delta));
-    if(action==='usa'){previsto.prepagati=Math.max(0,(previsto.prepagati||0)-1);previsto.timbri++;}
+    if(action==='usa'){previsto.prepagati=Math.max(0,(previsto.prepagati||0)-1);previsto.timbri_tessera=(previsto.timbri_tessera||0)+1;}
     if(action==='carica')previsto.prepagati=(previsto.prepagati||0)+10;
-    if(action==='riscatta')previsto.timbri=Math.max(0,previsto.timbri-previsto.necessari);
+    if(action==='riscatta'){if((previsto.timbri_tessera||0)>=previsto.necessari)previsto.timbri_tessera=0;else previsto.timbri=Math.max(0,previsto.timbri-previsto.necessari);}
     if(action==='compleanno')previsto.compleanno=false;
-    previsto.premioPronto=previsto.timbri>=previsto.necessari;
+    previsto.premioPronto=previsto.timbri>=previsto.necessari||(previsto.timbri_tessera||0)>=previsto.necessari;
     mostra(previsto);msg('Salvo...');
     chiama(p).then(function(d){
-      if(attuale&&attuale.id_carta===d.id_carta)mostra(d);msg('Fatto: '+d.nome+', timbri '+d.timbri+'/'+d.necessari+', prepagati '+(d.prepagati||0));
+      if(attuale&&attuale.id_carta===d.id_carta)mostra(d);msg('Fatto: '+d.nome+', timbri tessera '+(d.timbri_tessera||0)+'/'+d.necessari+', bloccati '+d.timbri+', prepagati '+(d.prepagati||0));
       var i=clienti.findIndex(function(x){return x.id_carta===d.id_carta;});
       if(i!==-1)clienti[i]=d; else clienti.push(d);
       setTimeout(function(){chiama({action:'sincronizza',id_carta:d.id_carta}).catch(function(){});},600);
