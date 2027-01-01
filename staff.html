@@ -84,14 +84,9 @@ function msg(t){$('msg').textContent=t||'';}
 function auth(){return token?('TOKEN:'+token):pin;}
 function chiama(params){
   params.auth=auth();
-  var qs=new URLSearchParams(params).toString();
-  return fetch(API+'?'+qs).then(function(r){return r.text();}).then(function(t){
-    var j=JSON.parse(t); if(!j.ok) throw new Error(j.errore||'Errore'); return j.dati;
-  }).catch(function(e){
-    if(e&&e.message&&e.message!=='Failed to fetch'&&!(e instanceof SyntaxError)) throw e;
-    return jsonp(params);
-  });
+  return jsonp(params);
 }
+var codaSalvataggi=Promise.resolve(), salvataggiInCorso=0;
 function jsonp(params){return new Promise(function(resolve,reject){
   var cb='cb'+Date.now()+Math.floor(Math.random()*100000),s=document.createElement('script');
   var timer=setTimeout(function(){cleanup();reject(new Error('Connessione lenta'));},25000);
@@ -195,13 +190,21 @@ function azione(action,testo,extra){
     if(action==='riscatta'){if((previsto.timbri_tessera||0)>=previsto.necessari)previsto.timbri_tessera=0;else previsto.timbri=Math.max(0,previsto.timbri-previsto.necessari);}
     if(action==='compleanno')previsto.compleanno=false;
     previsto.premioPronto=previsto.timbri>=previsto.necessari||(previsto.timbri_tessera||0)>=previsto.necessari;
-    mostra(previsto);msg('Salvo...');
-    chiama(p).then(function(d){
-      if(attuale&&attuale.id_carta===d.id_carta)mostra(d);msg('Fatto: '+d.nome+', timbri tessera '+(d.timbri_tessera||0)+'/'+d.necessari+', bloccati '+d.timbri+', prepagati '+(d.prepagati||0));
+    mostra(previsto);salvataggiInCorso++;msg('Salvo in sottofondo...');
+    codaSalvataggi=codaSalvataggi.then(function(){return chiama(p);}).then(function(d){
+      salvataggiInCorso--;
       var i=clienti.findIndex(function(x){return x.id_carta===d.id_carta;});
       if(i!==-1)clienti[i]=d; else clienti.push(d);
-      setTimeout(function(){chiama({action:'sincronizza',id_carta:d.id_carta}).catch(function(){});},600);
-    }).catch(function(e){if(attuale&&attuale.id_carta===prima.id_carta)mostra(prima);msg('Non salvato '+prima.nome+': '+e.message);});
+      if(salvataggiInCorso===0){
+        if(attuale&&attuale.id_carta===d.id_carta)mostra(d);
+        msg('Fatto: '+d.nome+', consumati '+(d.timbri_tessera||0)+'/'+d.necessari+', rimanenti '+(d.prepagati||0)+', timbri '+d.timbri);
+        setTimeout(function(){chiama({action:'sincronizza',id_carta:d.id_carta}).catch(function(){});},300);
+      }
+    }).catch(function(e){
+      salvataggiInCorso--;
+      if(attuale&&attuale.id_carta===prima.id_carta&&salvataggiInCorso===0)mostra(prima);
+      msg('Non salvato '+prima.nome+': '+e.message);
+    });
   });
 }
 // scansione QR
