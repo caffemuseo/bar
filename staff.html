@@ -27,6 +27,9 @@ input{width:100%;padding:16px;font-size:19px;border:2px solid #DAA33E;border-rad
 #msg{text-align:center;font-size:17px;font-weight:bold;color:#8A5A00;min-height:26px;margin-top:16px;line-height:1.4}
 .card{background:#fff;border:2px solid #DAA33E;border-radius:16px;padding:18px;margin-top:16px}
 .nome{font-size:27px;font-weight:bold}
+.nome.attiva{background:#B3261E;color:#fff;padding:10px 14px;border-radius:12px}
+.cliente.attiva{background:#FDECEA;border-color:#B3261E}
+.cliente.attiva b{background:#B3261E;color:#fff;padding:3px 10px;border-radius:8px}
 .riga{display:flex;justify-content:space-between;font-size:20px;margin-top:12px}
 .riga b{font-size:24px}
 .due{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -134,7 +137,7 @@ $('cerca').addEventListener('input',function(){
   clienti.filter(function(c){
     return c.nome.toLowerCase().indexOf(q)!==-1||String(c.telefono).indexOf(q)!==-1||c.id_carta.toLowerCase()===q;
   }).slice(0,8).forEach(function(c){
-    var d=document.createElement('div');d.className='cliente';
+    var d=document.createElement('div');d.className='cliente'+((c.prepagati||0)>0?' attiva':'');
     d.innerHTML='<b></b><br>Timbri '+c.timbri+'/'+c.necessari+' · Prepagati '+(c.prepagati||0);
     d.querySelector('b').textContent=c.nome;
     d.onclick=function(){mostra(c);box.innerHTML='';$('cerca').value='';};
@@ -153,7 +156,7 @@ function mostra(c){
     +'<button class="chiaro" id="bMeno">−1 TIMBRO</button></div>'
     +'<button class="chiaro" id="bCarica">+10 PAGATI (carica prepagata)</button></div>';
   $('scheda').innerHTML=h;
-  $('scheda').querySelector('.nome').textContent=c.nome;
+  var elNome=$('scheda').querySelector('.nome');elNome.textContent=c.nome;if((c.prepagati||0)>0)elNome.classList.add('attiva');
   $('bUsa').onclick=function(){azione('usa','Scalo 1 prepagato a '+c.nome+'?');};
   $('bPiu').onclick=function(){azione('timbro','Aggiungo 1 timbro a '+c.nome+'?',{delta:1});};
   $('bMeno').onclick=function(){azione('timbro','Tolgo 1 timbro a '+c.nome+'?',{delta:-1});};
