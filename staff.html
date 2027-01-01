@@ -61,7 +61,7 @@ input{width:100%;padding:16px;font-size:19px;border:2px solid #DAA33E;border-rad
 </head>
 <body>
 <div class="wrap">
-<h1>STAFF CAFFÈ MUSEO</h1>
+<h1 id="titolo">STAFF CAFFÈ MUSEO</h1>
 
 <div id="schermoPin">
 <div id="pinDots"></div>
@@ -138,12 +138,12 @@ function sblocca(){
   }).catch(function(e){msg(e.message);pin='';$('pinDots').textContent='';});
 }
 function entra(){
-  $('schermoPin').classList.add('nascosto');$('schermoStaff').classList.remove('nascosto');msg('');
+  $('schermoPin').classList.add('nascosto');$('schermoStaff').classList.remove('nascosto');$('titolo').classList.add('nascosto');msg('');
   chiama({action:'elenco'}).then(function(d){clienti=d;}).catch(function(e){msg(e.message);});
 }
 $('btnBlocca').onclick=function(){
   token='';pin='';localStorage.removeItem('staffToken');localStorage.removeItem('staffScadenza');
-  $('schermoStaff').classList.add('nascosto');$('schermoPin').classList.remove('nascosto');
+  $('schermoStaff').classList.add('nascosto');$('schermoPin').classList.remove('nascosto');$('titolo').classList.remove('nascosto');
   $('pinDots').textContent='';$('scheda').innerHTML='';stopScan();
 };
 if(token&&Date.now()<scadenza)entra();
@@ -157,7 +157,7 @@ $('cerca').addEventListener('input',function(){
     var d=document.createElement('div');d.className='cliente'+(((c.prepagati||0)>0||(c.timbri_tessera||0)>0)?' attiva':'');
     d.innerHTML='<b></b><br>'+((c.prepagati||0)>0||(c.timbri_tessera||0)>0?'Prepagata: consumati '+(c.timbri_tessera||0)+'/'+c.necessari+' · Rimanenti '+(c.prepagati||0)+' · Timbri bloccati '+c.timbri:'Timbri '+c.timbri+'/'+c.necessari+' · Prepagati '+(c.prepagati||0));
     d.querySelector('b').textContent=c.nome;
-    d.onclick=function(){mostra(c);box.innerHTML='';$('cerca').value='';};
+    d.onclick=function(){mostra(c);box.innerHTML='';$('cerca').value='';$('scheda').scrollIntoView();};
     box.appendChild(d);
   });
 });
@@ -199,7 +199,6 @@ function mostra(c){
   if($('bChiudi'))$('bChiudi').onclick=function(){azione('timbro','Chiudo la tessera di '+c.nome+'? I '+(c.timbri_tessera||0)+' timbri tessera si azzerano e ripartono i '+c.timbri+' timbri bloccati.',{delta:-100});};
   if($('bRiscatta'))$('bRiscatta').onclick=function(){azione('riscatta','Caffè omaggio per '+c.nome+'?');};
   if($('bCompleanno'))$('bCompleanno').onclick=function(){azione('compleanno','Omaggio compleanno per '+c.nome+'?');};
-  window.scrollTo(0,document.body.scrollHeight);
 }
 function azione(action,testo,extra){
   var chiedi=!((action==='timbro'&&extra&&Number(extra.delta)>0)||action==='usa');
@@ -256,8 +255,8 @@ function stopScan(){
 $('btnStopScan').onclick=stopScan;
 function cercaId(id){
   var c=clienti.find(function(x){return x.id_carta===id;});
-  if(c){mostra(c);msg('');return;}
-  chiama({action:'cerca',testo:id}).then(mostra).catch(function(e){msg(e.message);});
+  if(c){mostra(c);msg('');$('scheda').scrollIntoView();return;}
+  chiama({action:'cerca',testo:id}).then(function(c){mostra(c);$('scheda').scrollIntoView();}).catch(function(e){msg(e.message);});
 }
 </script>
 </body>
