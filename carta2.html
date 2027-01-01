@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta sconto Caffè Museo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1a0f08;color:#fff;font-family:Arial,Helvetica,sans-serif;padding:28px 20px 40px}
+.wrap{max-width:520px;margin:0 auto}
+h1{color:#e8b96a;text-align:center;font-size:38px;line-height:1.15;margin:10px 0 14px}
+.sub{text-align:center;color:#e8dcc8;font-size:19px;line-height:1.4;margin-bottom:30px}
+label{display:block;font-weight:bold;font-size:19px;margin:20px 0 8px}
+input[type=text],input[type=tel],input[type=email],input[type=date]{width:100%;padding:16px;font-size:18px;border:2px solid #a97c3f;border-radius:12px;background:#fff8ea;color:#222}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:16px;line-height:1.4;color:#e8dcc8}
+.check input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
+button{width:100%;margin-top:28px;padding:18px;font-size:20px;font-weight:bold;border:0;border-radius:12px;background:#e8b96a;color:#1a0f08;cursor:pointer}
+button:disabled{opacity:.55}
+#msg{margin-top:20px;text-align:center;font-size:17px;line-height:1.45;color:#ffd9a0;min-height:24px}
+#wallet{display:none;background:#fff;color:#111}
+.small{text-align:center;color:#bfae94;font-size:14px;margin-top:18px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>IL 10° CAFFÈ È OFFERTO</h1>
+<div class="sub">Carta sconto Caffè Museo<br>Ogni bevanda calda = 1 timbro</div>
+<form id="form">
+<label for="nome">Nome e cognome</label>
+<input id="nome" type="text" autocomplete="name" required>
+<label for="telefono">Telefono</label>
+<input id="telefono" type="tel" autocomplete="tel" required>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email">
+<label for="nascita">Data di nascita (facoltativa)</label>
+<input id="nascita" type="date">
+<label class="check"><input id="consenso" type="checkbox"><span>Accetto di ricevere offerte e novità dal Caffè Museo</span></label>
+<button id="invia" type="submit">Crea la mia carta</button>
+</form>
+<button id="wallet" type="button">Aggiungi al Wallet</button>
+<div id="msg"></div>
+<div class="small">9 timbri = 1 caffè espresso liscio o macchiato in omaggio.<br>Borgo Cavour 14, Treviso</div>
+</div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbwiivB0XqZAK-qPyd-CYOKM9CNVBNcUep15jM-RL4cr9ayNuEpaMvZ4C7YsFoi44TS9Iw/exec';
+var idCarta='';
+function piattaforma(){var ua=navigator.userAgent||'';if(/iPhone|iPad|iPod/i.test(ua))return 'apple';if(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)return 'apple';return 'android';}
+function chiama(params){var qs=new URLSearchParams(params).toString();return fetch(API+'?'+qs,{method:'GET',redirect:'follow'}).then(function(r){return r.text();}).then(function(t){var j=JSON.parse(t);if(!j.ok)throw new Error(j.errore||'Errore, riprova');return j.dati;}).catch(function(e){if(e&&e.message&&e.message!=='Failed to fetch'&&!(e instanceof SyntaxError))throw e;return jsonp(params);});}
+function jsonp(params){return new Promise(function(resolve,reject){var cb='cb'+Date.now()+Math.floor(Math.random()*100000);var s=document.createElement('script');var timer=setTimeout(function(){cleanup();reject(new Error('Connessione lenta, riprova'));},25000);function cleanup(){clearTimeout(timer);delete window[cb];s.remove();}window[cb]=function(j){cleanup();if(j.ok)resolve(j.dati);else reject(new Error(j.errore||'Errore, riprova'));};params.callback=cb;s.src=API+'?'+new URLSearchParams(params).toString();s.onerror=function(){cleanup();reject(new Error('Connessione non riuscita, riprova'));};document.body.appendChild(s);});}
+document.getElementById('form').addEventListener('submit',function(ev){ev.preventDefault();var btn=document.getElementById('invia'),msg=document.getElementById('msg');btn.disabled=true;btn.textContent='Un attimo...';msg.textContent='';chiama({action:'registra',nome:document.getElementById('nome').value.trim(),telefono:document.getElementById('telefono').value.trim(),email:document.getElementById('email').value.trim(),data_nascita:document.getElementById('nascita').value,consenso_offerte:document.getElementById('consenso').checked?'SI':'NO',piattaforma:piattaforma()}).then(function(d){idCarta=d.id_carta;document.getElementById('form').style.display='none';var w=document.getElementById('wallet');w.style.display='block';w.textContent=(piattaforma()==='apple'?'Aggiungi ad Apple Wallet':'Aggiungi a Google Wallet');msg.textContent=(d.giaRegistrato?'Bentornato, ':'Carta creata, ')+d.nome+'. Tocca il pulsante qui sopra per salvarla nel telefono.';}).catch(function(e){btn.disabled=false;btn.textContent='Crea la mia carta';msg.textContent=e.message;});});
+document.getElementById('wallet').addEventListener('click',function(){var w=this,msg=document.getElementById('msg');w.disabled=true;w.textContent='Preparo la carta...';chiama({action:'carta',id_carta:idCarta}).then(function(d){window.location.href=d.url;}).catch(function(e){w.disabled=false;w.textContent='Aggiungi al Wallet';msg.textContent=e.message;});});
+</script>
+</body>
+</html>
