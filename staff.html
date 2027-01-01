@@ -41,6 +41,11 @@ input{width:100%;padding:16px;font-size:19px;border:2px solid #DAA33E;border-rad
 #conferma{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
 #conferma .box{background:#fff;border-radius:18px;padding:24px;max-width:440px;width:100%;text-align:center}
 #conferma p{font-size:21px;font-weight:bold;line-height:1.4}
+.riquadro{border:2px solid #DAA33E;border-radius:16px;padding:12px 14px;margin:12px 0;background:#FFFDF6}
+.riquadro .titolo{font-weight:800;letter-spacing:.5px;font-size:19px;margin-bottom:6px;color:#1B3A2B}
+.riquadro.rosso{border-color:#B3261E;background:#FDECEA}
+.riquadro.rosso .titolo,.riquadro.rosso .riga,.riquadro.rosso .riga b{color:#B3261E}
+.riquadro.spento{opacity:.55}
 </style>
 </head>
 <body>
@@ -138,7 +143,7 @@ $('cerca').addEventListener('input',function(){
     return c.nome.toLowerCase().indexOf(q)!==-1||String(c.telefono).indexOf(q)!==-1||c.id_carta.toLowerCase()===q;
   }).slice(0,8).forEach(function(c){
     var d=document.createElement('div');d.className='cliente'+(((c.prepagati||0)>0||(c.timbri_tessera||0)>0)?' attiva':'');
-    d.innerHTML='<b></b><br>'+((c.prepagati||0)>0||(c.timbri_tessera||0)>0?'Timbri tessera '+(c.timbri_tessera||0)+'/'+c.necessari+' · Bloccati '+c.timbri+' · Prepagati '+(c.prepagati||0):'Timbri '+c.timbri+'/'+c.necessari+' · Prepagati '+(c.prepagati||0));
+    d.innerHTML='<b></b><br>'+((c.prepagati||0)>0||(c.timbri_tessera||0)>0?'Prepagata: consumati '+(c.timbri_tessera||0)+'/'+c.necessari+' · Rimanenti '+(c.prepagati||0)+' · Timbri bloccati '+c.timbri:'Timbri '+c.timbri+'/'+c.necessari+' · Prepagati '+(c.prepagati||0));
     d.querySelector('b').textContent=c.nome;
     d.onclick=function(){mostra(c);box.innerHTML='';$('cerca').value='';};
     box.appendChild(d);
@@ -147,18 +152,21 @@ $('cerca').addEventListener('input',function(){
 function mostra(c){
   attuale=c;
   var tessera=(c.prepagati||0)>0||(c.timbri_tessera||0)>0;
+  var consumati=c.timbri_tessera||0, rimanenti=c.prepagati||0;
   var h='<div class="card"><div class="nome"></div>'
-    +(tessera
-      ?'<div class="riga"><span>Timbri tessera</span><b>'+(c.timbri_tessera||0)+' / '+c.necessari+'</b></div>'
-       +'<div class="riga"><span>Timbri bloccati</span><b>'+c.timbri+'</b></div>'
-      :'<div class="riga"><span>Timbri</span><b>'+c.timbri+' / '+c.necessari+'</b></div>')
-    +'<div class="riga"><span>Prepagati rimasti</span><b>'+(c.prepagati||0)+'</b></div>';
+    +'<div class="riquadro'+(tessera?' rosso':' spento')+'"><div class="titolo">☕ TESSERA PREPAGATA'+(tessera?' · ATTIVA':'')+'</div>'
+    +'<div class="riga"><span>Caffè consumati</span><b>'+consumati+' / '+c.necessari+'</b></div>'
+    +'<div class="riga"><span>Rimanenti</span><b>'+rimanenti+'</b></div></div>'
+    +'<div class="riquadro'+(tessera?' spento':'')+'"><div class="titolo">🎟️ TESSERA TIMBRI'+(tessera?' · BLOCCATA':'')+'</div>'
+    +'<div class="riga"><span>Timbri</span><b>'+c.timbri+' / '+c.necessari+'</b></div></div>';
   if(c.premioPronto)h+='<button class="verde" id="bRiscatta">🎁 RISCATTA CAFFÈ OMAGGIO</button>';
   if(c.compleanno)h+='<button class="verde" id="bCompleanno">🎂 OMAGGIO COMPLEANNO</button>';
-  h+='<button id="bUsa"'+((c.prepagati||0)>0?'':' disabled')+'>☕ USA PREPAGATO (+1 timbro)</button>'
+  h+='<button id="bUsa"'+((c.prepagati||0)>0?'':' disabled')+'>☕ TIMBRO TESSERA (scala 1 prepagato)</button>'
     +'<div class="due"><button class="verde" id="bPiu"'+(tessera?' disabled':'')+'>'+(tessera?'TESSERA ATTIVA':'+1 TIMBRO')+'</button>'
     +'<button class="chiaro" id="bMeno">−1 TIMBRO</button></div>'
-    +'<button class="chiaro" id="bCarica"'+(tessera?' disabled':'')+'>'+(tessera?'TESSERA IN CORSO':'+10 PAGATI (carica prepagata)')+'</button></div>';
+    +'<button class="chiaro" id="bCarica"'+(tessera?' disabled':'')+'>'+(tessera?'TESSERA IN CORSO':'+10 PAGATI (carica prepagata)')+'</button>'
+    +(((c.prepagati||0)===0&&(c.timbri_tessera||0)>0&&(c.timbri_tessera||0)<c.necessari)?'<button class="chiaro" id="bChiudi">CHIUDI TESSERA (correzione)</button>':'')
+    +'</div>';
   $('scheda').innerHTML=h;
   var elNome=$('scheda').querySelector('.nome');elNome.textContent=c.nome;if((c.prepagati||0)>0||(c.timbri_tessera||0)>0)elNome.classList.add('attiva');
   $('bUsa').onclick=function(){azione('usa','Scalo 1 prepagato a '+c.nome+'?');};
@@ -170,6 +178,7 @@ function mostra(c){
     if(t>0)testo+=' I suoi '+t+' timbri restano bloccati e separati: la tessera parte da 0 e fa i suoi 10 timbri.';
     azione('carica',testo);
   };
+  if($('bChiudi'))$('bChiudi').onclick=function(){azione('timbro','Chiudo la tessera di '+c.nome+'? I '+(c.timbri_tessera||0)+' timbri tessera si azzerano e ripartono i '+c.timbri+' timbri bloccati.',{delta:-100});};
   if($('bRiscatta'))$('bRiscatta').onclick=function(){azione('riscatta','Caffè omaggio per '+c.nome+'?');};
   if($('bCompleanno'))$('bCompleanno').onclick=function(){azione('compleanno','Omaggio compleanno per '+c.nome+'?');};
   window.scrollTo(0,document.body.scrollHeight);
@@ -181,7 +190,7 @@ function azione(action,testo,extra){
     var p={action:action,id_carta:attuale.id_carta};
     if(extra)Object.keys(extra).forEach(function(k){p[k]=extra[k];});
     var prima=attuale, previsto=Object.assign({},attuale);
-    if(action==='timbro')previsto.timbri=Math.max(0,previsto.timbri+Number(extra.delta));
+    if(action==='timbro'){var dl=Number(extra.delta);if(dl<=-100)previsto.timbri_tessera=0;else if(dl<0&&(previsto.timbri_tessera||0)>0)previsto.timbri_tessera--;else previsto.timbri=Math.max(0,previsto.timbri+dl);}
     if(action==='usa'){previsto.prepagati=Math.max(0,(previsto.prepagati||0)-1);previsto.timbri_tessera=(previsto.timbri_tessera||0)+1;}
     if(action==='carica')previsto.prepagati=(previsto.prepagati||0)+10;
     if(action==='riscatta'){if((previsto.timbri_tessera||0)>=previsto.necessari)previsto.timbri_tessera=0;else previsto.timbri=Math.max(0,previsto.timbri-previsto.necessari);}
