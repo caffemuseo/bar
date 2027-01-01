@@ -137,7 +137,7 @@ $('cerca').addEventListener('input',function(){
   clienti.filter(function(c){
     return c.nome.toLowerCase().indexOf(q)!==-1||String(c.telefono).indexOf(q)!==-1||c.id_carta.toLowerCase()===q;
   }).slice(0,8).forEach(function(c){
-    var d=document.createElement('div');d.className='cliente'+((c.prepagati||0)>0?' attiva':'');
+    var d=document.createElement('div');d.className='cliente'+(((c.prepagati||0)>0||(c.timbri_tessera||0)>0)?' attiva':'');
     d.innerHTML='<b></b><br>'+((c.prepagati||0)>0||(c.timbri_tessera||0)>0?'Timbri tessera '+(c.timbri_tessera||0)+'/'+c.necessari+' · Bloccati '+c.timbri+' · Prepagati '+(c.prepagati||0):'Timbri '+c.timbri+'/'+c.necessari+' · Prepagati '+(c.prepagati||0));
     d.querySelector('b').textContent=c.nome;
     d.onclick=function(){mostra(c);box.innerHTML='';$('cerca').value='';};
@@ -155,12 +155,12 @@ function mostra(c){
     +'<div class="riga"><span>Prepagati rimasti</span><b>'+(c.prepagati||0)+'</b></div>';
   if(c.premioPronto)h+='<button class="verde" id="bRiscatta">🎁 RISCATTA CAFFÈ OMAGGIO</button>';
   if(c.compleanno)h+='<button class="verde" id="bCompleanno">🎂 OMAGGIO COMPLEANNO</button>';
-  h+='<button id="bUsa">☕ USA PREPAGATO (+1 timbro)</button>'
-    +'<div class="due"><button class="verde" id="bPiu"'+((c.prepagati||0)>0?' disabled':'')+'>'+((c.prepagati||0)>0?'TESSERA ATTIVA':'+1 TIMBRO')+'</button>'
+  h+='<button id="bUsa"'+((c.prepagati||0)>0?'':' disabled')+'>☕ USA PREPAGATO (+1 timbro)</button>'
+    +'<div class="due"><button class="verde" id="bPiu"'+(tessera?' disabled':'')+'>'+(tessera?'TESSERA ATTIVA':'+1 TIMBRO')+'</button>'
     +'<button class="chiaro" id="bMeno">−1 TIMBRO</button></div>'
-    +'<button class="chiaro" id="bCarica">+10 PAGATI (carica prepagata)</button></div>';
+    +'<button class="chiaro" id="bCarica"'+(tessera?' disabled':'')+'>'+(tessera?'TESSERA IN CORSO':'+10 PAGATI (carica prepagata)')+'</button></div>';
   $('scheda').innerHTML=h;
-  var elNome=$('scheda').querySelector('.nome');elNome.textContent=c.nome;if((c.prepagati||0)>0)elNome.classList.add('attiva');
+  var elNome=$('scheda').querySelector('.nome');elNome.textContent=c.nome;if((c.prepagati||0)>0||(c.timbri_tessera||0)>0)elNome.classList.add('attiva');
   $('bUsa').onclick=function(){azione('usa','Scalo 1 prepagato a '+c.nome+'?');};
   $('bPiu').onclick=function(){azione('timbro','Aggiungo 1 timbro a '+c.nome+'?',{delta:1});};
   $('bMeno').onclick=function(){azione('timbro','Tolgo 1 timbro a '+c.nome+'?',{delta:-1});};
