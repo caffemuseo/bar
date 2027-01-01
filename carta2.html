@@ -6,10 +6,10 @@
 <title>Carta sconto Caffè Museo</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F3EAD3;color:#1B3A2B;font-family:Arial,Helvetica,sans-serif;padding:28px 20px 40px}
+body{margin:0;background:#F3EAD3;color:#1B3A2B;font-family:Arial,Helvetica,sans-serif;padding:20px 16px 40px}
 .wrap{max-width:520px;margin:0 auto}
 h1{color:#1B3A2B;text-align:center;font-size:38px;line-height:1.15;margin:10px 0 14px}
-.sub{text-align:center;color:#1B3A2B;font-size:19px;line-height:1.4;margin-bottom:30px}
+.sub{text-align:center;color:#1B3A2B;font-size:19px;line-height:1.4;margin-bottom:16px}
 label{display:block;font-weight:bold;font-size:19px;margin:20px 0 8px}
 input[type=text],input[type=tel],input[type=email],input[type=date]{width:100%;padding:16px;font-size:18px;border:2px solid #DAA33E;border-radius:12px;background:#fff8ea;color:#222}
 .check{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:16px;line-height:1.4;color:#1B3A2B}
@@ -19,12 +19,25 @@ button:disabled{opacity:.55}
 #msg{margin-top:20px;text-align:center;font-size:17px;line-height:1.45;color:#8A5A00;min-height:24px}
 #wallet{display:none;background:#fff;color:#111}
 .small{text-align:center;color:#6B5D43;font-size:14px;margin-top:18px;line-height:1.4}
+.logo{display:block;width:110px;height:110px;border-radius:50%;margin:0 auto;border:3px solid #DAA33E;box-shadow:0 4px 14px rgba(27,58,43,.25)}
+h1 .ambra{color:#B97A0A}
+.striscia{background:#fff;border:2px solid #DAA33E;border-radius:16px;padding:14px 16px;text-align:center;font-weight:bold;font-size:18px;color:#1B3A2B}
+.cerchi{display:flex;justify-content:space-between;margin-top:12px}
+.cerchio{width:9%;aspect-ratio:1;border-radius:50%;border:2px dashed #DAA33E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#8A5A00;background:#FFF8EA}
+.cerchio.pieno{background:#DAA33E;border-style:solid;color:#1B3A2B}
+form{background:#fff;border:2px solid #E4D6B8;border-radius:18px;padding:6px 18px 22px;margin-top:18px}
+.cerchio img{width:100%;height:100%;border-radius:50%;display:block}
+.cerchio.pieno{border:0;padding:0;background:transparent}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>L'11° CAFFÈ È OFFERTO</h1>
-<div class="sub">Carta sconto Caffè Museo<br>Ogni bevanda calda = 1 timbro</div>
+<img class="logo" src="logo.png" alt="Caffè Museo">
+<h1>L'11° CAFFÈ<br><span class="ambra">È OFFERTO</span></h1>
+<div class="sub">Carta sconto Caffè Museo</div>
+<div class="striscia">☕ Ogni bevanda calda = 1 timbro
+<div class="cerchi"><div class="cerchio pieno"><img src="logo.png" alt=""></div><div class="cerchio pieno"><img src="logo.png" alt=""></div><div class="cerchio pieno"><img src="logo.png" alt=""></div><div class="cerchio">4</div><div class="cerchio">5</div><div class="cerchio">6</div><div class="cerchio">7</div><div class="cerchio">8</div><div class="cerchio">9</div><div class="cerchio">10</div></div>
+<div style="margin-top:10px;font-size:15px;color:#8A5A00">10 timbri e l'11° caffè è offerto</div></div>
 <form id="form">
 <label for="nome">Nome e cognome</label>
 <input id="nome" type="text" autocomplete="name" required>
