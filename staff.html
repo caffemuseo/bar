@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Staff Caffè Museo</title>
+<link rel="manifest" href="manifest-staff.webmanifest">
+<link rel="icon" href="icon-staff-192.png">
+<link rel="apple-touch-icon" href="icon-staff-192.png">
+<meta name="theme-color" content="#1B3A2B">
+<meta name="mobile-web-app-capable" content="yes">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#F3EAD3;color:#1B3A2B;font-family:Arial,Helvetica,sans-serif;padding:20px 16px 40px}
@@ -145,13 +151,13 @@ function mostra(c){
   h+='<button id="bUsa">☕ USA PREPAGATO (+1 timbro)</button>'
     +'<div class="due"><button class="verde" id="bPiu">+1 TIMBRO</button>'
     +'<button class="chiaro" id="bMeno">−1 TIMBRO</button></div>'
-    +'<button class="chiaro" id="bCarica">+9 PAGATI (carica prepagata)</button></div>';
+    +'<button class="chiaro" id="bCarica">+10 PAGATI (carica prepagata)</button></div>';
   $('scheda').innerHTML=h;
   $('scheda').querySelector('.nome').textContent=c.nome;
   $('bUsa').onclick=function(){azione('usa','Scalo 1 prepagato a '+c.nome+'?');};
   $('bPiu').onclick=function(){azione('timbro','Aggiungo 1 timbro a '+c.nome+'?',{delta:1});};
   $('bMeno').onclick=function(){azione('timbro','Tolgo 1 timbro a '+c.nome+'?',{delta:-1});};
-  $('bCarica').onclick=function(){azione('carica','Carico 9 prepagati a '+c.nome+'? Ha pagato?');};
+  $('bCarica').onclick=function(){azione('carica','Carico 10 prepagati a '+c.nome+'? Ha pagato?');};
   if($('bRiscatta'))$('bRiscatta').onclick=function(){azione('riscatta','Caffè omaggio per '+c.nome+'?');};
   if($('bCompleanno'))$('bCompleanno').onclick=function(){azione('compleanno','Omaggio compleanno per '+c.nome+'?');};
   window.scrollTo(0,document.body.scrollHeight);
