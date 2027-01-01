@@ -166,7 +166,8 @@ function mostra(c){
   window.scrollTo(0,document.body.scrollHeight);
 }
 function azione(action,testo,extra){
-  conferma(testo).then(function(ok){
+  var chiedi=!(action==='timbro'&&extra&&Number(extra.delta)>0);
+  (chiedi?conferma(testo):Promise.resolve(true)).then(function(ok){
     if(!ok)return;
     var p={action:action,id_carta:attuale.id_carta};
     if(extra)Object.keys(extra).forEach(function(k){p[k]=extra[k];});
