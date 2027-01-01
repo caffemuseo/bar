@@ -152,7 +152,7 @@ function mostra(c){
   if(c.premioPronto)h+='<button class="verde" id="bRiscatta">🎁 RISCATTA CAFFÈ OMAGGIO</button>';
   if(c.compleanno)h+='<button class="verde" id="bCompleanno">🎂 OMAGGIO COMPLEANNO</button>';
   h+='<button id="bUsa">☕ USA PREPAGATO (+1 timbro)</button>'
-    +'<div class="due"><button class="verde" id="bPiu">+1 TIMBRO</button>'
+    +'<div class="due"><button class="verde" id="bPiu"'+((c.prepagati||0)>0?' disabled':'')+'>'+((c.prepagati||0)>0?'TESSERA ATTIVA':'+1 TIMBRO')+'</button>'
     +'<button class="chiaro" id="bMeno">−1 TIMBRO</button></div>'
     +'<button class="chiaro" id="bCarica">+10 PAGATI (carica prepagata)</button></div>';
   $('scheda').innerHTML=h;
@@ -160,13 +160,18 @@ function mostra(c){
   $('bUsa').onclick=function(){azione('usa','Scalo 1 prepagato a '+c.nome+'?');};
   $('bPiu').onclick=function(){azione('timbro','Aggiungo 1 timbro a '+c.nome+'?',{delta:1});};
   $('bMeno').onclick=function(){azione('timbro','Tolgo 1 timbro a '+c.nome+'?',{delta:-1});};
-  $('bCarica').onclick=function(){azione('carica','Carico 10 prepagati a '+c.nome+'? Ha pagato?');};
+  $('bCarica').onclick=function(){
+    var t=c.timbri, mancano=Math.max(0,c.necessari-t);
+    var testo='Carico 10 prepagati a '+c.nome+'? Ha pagato?';
+    if(t>0&&mancano<=10)testo+=' Ha già '+t+' timbri: il caffè omaggio arriva dopo '+mancano+' prepagati, e i '+(10-mancano)+' prepagati restanti ripartono sulla carta dopo.';
+    azione('carica',testo);
+  };
   if($('bRiscatta'))$('bRiscatta').onclick=function(){azione('riscatta','Caffè omaggio per '+c.nome+'?');};
   if($('bCompleanno'))$('bCompleanno').onclick=function(){azione('compleanno','Omaggio compleanno per '+c.nome+'?');};
   window.scrollTo(0,document.body.scrollHeight);
 }
 function azione(action,testo,extra){
-  var chiedi=!(action==='timbro'&&extra&&Number(extra.delta)>0);
+  var chiedi=!((action==='timbro'&&extra&&Number(extra.delta)>0)||action==='usa');
   (chiedi?conferma(testo):Promise.resolve(true)).then(function(ok){
     if(!ok)return;
     var p={action:action,id_carta:attuale.id_carta};
