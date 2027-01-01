@@ -170,13 +170,20 @@ function azione(action,testo,extra){
     if(!ok)return;
     var p={action:action,id_carta:attuale.id_carta};
     if(extra)Object.keys(extra).forEach(function(k){p[k]=extra[k];});
-    msg('Salvo...');
+    var prima=attuale, previsto=Object.assign({},attuale);
+    if(action==='timbro')previsto.timbri=Math.max(0,previsto.timbri+Number(extra.delta));
+    if(action==='usa'){previsto.prepagati=Math.max(0,(previsto.prepagati||0)-1);previsto.timbri++;}
+    if(action==='carica')previsto.prepagati=(previsto.prepagati||0)+10;
+    if(action==='riscatta')previsto.timbri=Math.max(0,previsto.timbri-previsto.necessari);
+    if(action==='compleanno')previsto.compleanno=false;
+    previsto.premioPronto=previsto.timbri>=previsto.necessari;
+    mostra(previsto);msg('Salvo...');
     chiama(p).then(function(d){
       mostra(d);msg('Fatto: '+d.nome+', timbri '+d.timbri+'/'+d.necessari+', prepagati '+(d.prepagati||0));
       var i=clienti.findIndex(function(x){return x.id_carta===d.id_carta;});
       if(i!==-1)clienti[i]=d; else clienti.push(d);
       setTimeout(function(){chiama({action:'sincronizza',id_carta:d.id_carta}).catch(function(){});},600);
-    }).catch(function(e){msg(e.message);});
+    }).catch(function(e){mostra(prima);msg('Non salvato: '+e.message);});
   });
 }
 // scansione QR
