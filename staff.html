@@ -80,7 +80,13 @@ function msg(t){$('msg').textContent=t||'';}
 function auth(){return token?('TOKEN:'+token):pin;}
 function chiama(params){
   params.auth=auth();
-  return jsonp(params);
+  var qs=new URLSearchParams(params).toString();
+  return fetch(API+'?'+qs).then(function(r){return r.text();}).then(function(t){
+    var j=JSON.parse(t); if(!j.ok) throw new Error(j.errore||'Errore'); return j.dati;
+  }).catch(function(e){
+    if(e&&e.message&&e.message!=='Failed to fetch'&&!(e instanceof SyntaxError)) throw e;
+    return jsonp(params);
+  });
 }
 function jsonp(params){return new Promise(function(resolve,reject){
   var cb='cb'+Date.now()+Math.floor(Math.random()*100000),s=document.createElement('script');
